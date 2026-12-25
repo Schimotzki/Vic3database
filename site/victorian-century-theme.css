@@ -1,0 +1,147 @@
+/* Victorian Century: Royal Burgundy & Pure Charcoal (synced with site-1.8.001). */
+:root {
+  --vc-bg: var(--vic-bg-page, #1a1919);
+  --vc-surface: var(--vic-bg-card, #252424);
+  --vc-surface-raised: var(--vic-bg-hover, #302e2e);
+  --vc-line: var(--vic-border-subtle, #3c3939);
+  --vc-ink: var(--vic-text-primary, #f0eadc);
+  --vc-muted: var(--vic-text-muted, #a6a09d);
+  --vc-wine: var(--vic-title-bar, #451e25);
+  --vc-wine-deep: var(--vic-sub-header, #381a20);
+  --vc-plum: color-mix(in srgb, var(--vc-wine) 70%, var(--vic-secondary, #c4727a));
+  --vc-evergreen: var(--vic-nav-bar, #262424);
+  --vc-evergreen-deep: var(--vic-sub-header, #381a20);
+  --vc-evergreen-light: var(--vic-bg-hover, #302e2e);
+  --vc-gold: var(--vic-accent, #c8a258);
+  --vc-gold-pale: var(--vic-num-accent, #d9b56a);
+  --vc-bg-rgb: 26, 25, 25;
+  --vc-surface-rgb: 37, 36, 36;
+  --vc-evergreen-rgb: 38, 36, 36;
+  --vc-gold-rgb: 200, 162, 88;
+  --gold: var(--vc-gold);
+  --bg: var(--vc-bg);
+  --surface: var(--vc-surface);
+  --surface-raised: var(--vc-surface-raised);
+  --panel: var(--vc-evergreen-deep);
+  --line: var(--vc-line);
+  --ink: var(--vc-ink);
+  --muted: var(--vc-muted);
+  --accent: var(--vc-gold);
+  --accent-2: var(--vic-secondary, #c4727a);
+  --accent-blue: var(--vc-evergreen);
+  --good: var(--vic-positive, #78b37c);
+  --warn: var(--vc-gold-pale);
+  --chip-bg: rgba(var(--vc-gold-rgb), 0.14);
+  --panel-glass: rgba(var(--vc-surface-rgb), 0.94);
+  --panel-glass-strong: rgba(var(--vc-surface-rgb), 0.98);
+}
+
+* {
+  scrollbar-color: var(--vic-border-accent, #8f754c) var(--vic-bg-pill, #1e1d1d);
+}
+
+*::-webkit-scrollbar-track,
+*::-webkit-scrollbar-corner {
+  background: var(--vic-bg-pill, #1e1d1d);
+}
+
+*::-webkit-scrollbar-thumb {
+  border-color: var(--vic-bg-pill, #1e1d1d);
+  background: var(--vic-border-accent, #8f754c);
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--vc-gold);
+}
+
+body {
+  background: var(--bg);
+}
+
+.topbar {
+  background: linear-gradient(180deg, var(--vc-wine), var(--vc-wine-deep));
+}
+
+.topbar-nav-item:hover,
+.topbar-nav-item[aria-current="true"] {
+  border-color: rgba(var(--vc-gold-rgb), 0.48);
+  background: var(--vc-evergreen);
+  color: var(--vc-gold-pale);
+}
+
+.topbar-icon-button:hover,
+.dialog-close-button:hover,
+.detail-back-button:hover,
+.topbar-link:hover {
+  border-color: rgba(var(--vc-gold-rgb), 0.58);
+  color: var(--vc-gold-pale);
+}
+
+.country-row[aria-current="true"],
+.culture-row[aria-current="true"],
+.global-search-dialog-results .country-row[aria-selected="true"] {
+  box-shadow: 0 0 0 2px rgba(var(--vc-evergreen-rgb), 0.26);
+}
+
+.home-news-tab[aria-pressed="true"],
+.news-board-tab[aria-pressed="true"],
+.list-mode-button[aria-pressed="true"] {
+  border-color: rgba(var(--vc-gold-rgb), 0.64);
+  background: var(--vc-evergreen);
+  color: var(--vc-gold-pale);
+}
+
+.mobile-country-filter-category[aria-selected="true"],
+.mobile-country-filter-option[aria-pressed="true"],
+.mobile-culture-filter-category[aria-selected="true"],
+.mobile-culture-filter-option[aria-pressed="true"] {
+  background: var(--vc-plum);
+  color: var(--vc-ink);
+}
+
+body[data-view="building"] .results,
+body[data-view="goods"] .results {
+  background: var(--surface);
+}
+
+.economy-toolbar {
+  background: linear-gradient(180deg, var(--surface) 76%, rgba(var(--vc-surface-rgb), 0));
+}
+
+.economy-search input {
+  border-color: rgba(var(--vc-gold-rgb), 0.4);
+  background: rgba(var(--vc-bg-rgb), 0.78);
+}
+
+.economy-search button,
+.economy-resource-map {
+  border-color: rgba(var(--vc-gold-rgb), 0.58);
+  background: rgba(var(--vc-evergreen-rgb), 0.9);
+}
+
+.economy-change-filters button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--vc-wine) 62%, var(--vc-surface));
+  color: var(--vc-gold-pale);
+}
+
+.economy-card:hover,
+.economy-card:focus-visible,
+.economy-card[aria-pressed="true"] {
+  box-shadow: 0 0 0 1px rgba(var(--vc-gold-rgb), 0.42), 0 12px 24px rgba(0, 0, 0, 0.34);
+}
+
+.production-method-row.is-selected {
+  background: color-mix(in srgb, var(--vc-wine) 48%, var(--vc-surface));
+  box-shadow: inset 3px 0 0 var(--accent), inset 0 0 0 1px rgba(var(--vc-gold-rgb), 0.32);
+}
+
+.technology-controls button[aria-pressed="true"],
+.technology-node[aria-pressed="true"] {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(var(--vc-gold-rgb), 0.2);
+}
+
+.technology-graph-viewport {
+  border-color: rgba(var(--vc-gold-rgb), 0.34);
+  background: var(--panel-glass-strong);
+}

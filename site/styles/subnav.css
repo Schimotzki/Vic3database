@@ -1,0 +1,342 @@
+/* ==========================================================================
+   全站统一双层子导航原语（L2 底线轨 + L3 凹槽分段器）与统一加载态
+   - 配色严格继承四站 --vic-* 语义令牌，零硬编码单站色值
+   ========================================================================== */
+
+[data-site] {
+  --v3-subnav-active-fg: var(--vic-num-accent, var(--vic-accent, var(--accent)));
+  --v3-subnav-active-line: var(--vic-accent, var(--accent));
+  --v3-subnav-line: var(--vic-border-subtle, var(--line));
+  --v3-subnav-muted: var(--vic-text-muted, var(--muted));
+  --v3-subnav-ink: var(--vic-text-primary, var(--ink));
+  --v3-subnav-max-width: 1680px;
+}
+
+[data-site="erwr"] {
+  --v3-subnav-active-fg: var(--vic-positive, #7fb883);
+  --v3-subnav-active-line: var(--vic-accent, #6f9c74);
+}
+
+/* ---------- L2：容器对齐黄铜底线轨 ---------- */
+.v3-subnav-rail[hidden] {
+  display: none !important;
+}
+
+.v3-subnav-rail {
+  position: relative;
+  z-index: 15;
+  padding: 12px 12px 0;
+  background: var(--vic-bg-page, var(--bg));
+}
+
+.military-shell > .v3-subnav-rail {
+  padding: 0;
+  background: transparent;
+}
+
+body[data-view="company"] #boardSubnav,
+body[data-view="culture"] #boardSubnav,
+body[data-view="region"] #boardSubnav,
+body[data-view="technology"] #boardSubnav,
+body[data-view="building"] #boardSubnav {
+  --v3-subnav-max-width: none;
+}
+
+.news-board-panel > .news-board-tabs.v3-subnav-rail {
+  padding: 0;
+  background: transparent;
+  --v3-subnav-max-width: none;
+}
+
+.economy-shell > .v3-subnav-rail,
+.needs-shell > .v3-subnav-rail,
+.pop-qual-shell > .v3-subnav-rail {
+  padding: 0;
+  background: transparent;
+  --v3-subnav-max-width: none;
+}
+
+.economy-shell > .v3-subnav-rail,
+.needs-shell > .v3-subnav-rail {
+  margin-bottom: 14px;
+}
+
+.economy-shell > .v3-subnav-rail {
+  margin-top: -8px;
+}
+
+.v3-subnav-rail-inner {
+  position: relative;
+  width: 100%;
+  max-width: var(--v3-subnav-max-width, none);
+  margin-inline: auto;
+  border-bottom: 1px solid var(--v3-subnav-line);
+}
+
+.v3-subnav-rail-scroll {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.v3-subnav-rail-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.v3-subnav-rail-scroll[data-overflow-right="true"]:not([data-overflow-left="true"]) {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent 100%);
+  mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent 100%);
+}
+
+.v3-subnav-rail-scroll[data-overflow-left="true"]:not([data-overflow-right="true"]) {
+  -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 28px), transparent 100%);
+  mask-image: linear-gradient(to left, #000 calc(100% - 28px), transparent 100%);
+}
+
+.v3-subnav-rail-scroll[data-overflow-left="true"][data-overflow-right="true"] {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 24px, #000 calc(100% - 24px), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 24px, #000 calc(100% - 24px), transparent 100%);
+}
+
+.v3-subnav-tabs {
+  display: inline-flex;
+  align-items: stretch;
+  gap: 2px;
+  min-width: max-content;
+}
+
+.v3-subnav-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 41px;
+  min-height: 40px;
+  padding: 0 16px;
+  margin-bottom: -1px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 6px 6px 0 0;
+  background: transparent;
+  color: var(--v3-subnav-muted);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+  word-break: keep-all;
+  overflow-wrap: normal;
+  cursor: pointer;
+  flex: 0 0 auto;
+  box-shadow: none;
+  transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.v3-subnav-tab:hover {
+  color: var(--v3-subnav-ink);
+  border-bottom-color: color-mix(in srgb, var(--v3-subnav-active-line) 38%, transparent);
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--v3-subnav-active-line) 6%, transparent) 0%,
+    transparent 74%
+  );
+}
+
+.v3-subnav-tab:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--v3-subnav-active-line) 68%, transparent);
+  outline-offset: -2px;
+}
+
+.v3-subnav-tab[aria-selected="true"],
+.v3-subnav-tab.is-active {
+  color: var(--v3-subnav-active-fg);
+  border-bottom-color: var(--v3-subnav-active-line);
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--v3-subnav-active-line) 12%, transparent) 0%,
+    transparent 84%
+  );
+}
+
+.v3-subnav-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 19px;
+  padding: 1px 7px;
+  border: 1px solid color-mix(in srgb, var(--v3-subnav-line) 78%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--vic-bg-card, var(--surface)) 78%, var(--vic-bg-pill, var(--chip-bg)));
+  color: var(--v3-subnav-muted);
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.v3-subnav-tab[aria-selected="true"] .v3-subnav-count,
+.v3-subnav-tab.is-active .v3-subnav-count {
+  border-color: color-mix(in srgb, var(--v3-subnav-active-line) 46%, transparent);
+  background: color-mix(in srgb, var(--v3-subnav-active-line) 22%, transparent);
+  color: var(--v3-subnav-active-fg);
+}
+
+/* ---------- L3：工具栏内嵌凹槽分段器 ---------- */
+.v3-segmented-track[hidden] {
+  display: none !important;
+}
+
+.v3-segmented-track {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 8px;
+  border: 1px solid var(--v3-subnav-line);
+  background: color-mix(in srgb, var(--vic-bg-page, #141413) 76%, var(--vic-bg-pill, #1e1e1d));
+  max-width: 100%;
+  flex-shrink: 0;
+}
+
+.v3-segmented-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 4px 12px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--v3-subnav-muted);
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+  word-break: keep-all;
+  overflow-wrap: normal;
+  cursor: pointer;
+  flex: 0 0 auto;
+  box-shadow: none;
+  transition: color 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
+}
+
+a.v3-segmented-btn {
+  text-decoration: none;
+}
+
+.v3-segmented-btn:hover {
+  color: var(--v3-subnav-ink);
+}
+
+.v3-segmented-btn:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--v3-subnav-active-line) 65%, transparent);
+  outline-offset: -1px;
+}
+
+.v3-segmented-btn[aria-pressed="true"],
+.v3-segmented-btn[aria-selected="true"],
+.v3-segmented-btn.is-active {
+  border-color: color-mix(in srgb, var(--v3-subnav-active-line) 56%, transparent);
+  background: color-mix(in srgb, var(--v3-subnav-active-line) 18%, var(--vic-bg-card, var(--surface)));
+  color: var(--v3-subnav-active-fg);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--v3-subnav-active-line) 24%, transparent);
+}
+
+.v3-segmented-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--vic-bg-card, var(--surface)) 76%, transparent);
+  color: var(--v3-subnav-muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.v3-segmented-btn[aria-pressed="true"] .v3-segmented-count,
+.v3-segmented-btn[aria-selected="true"] .v3-segmented-count,
+.v3-segmented-btn.is-active .v3-segmented-count {
+  background: color-mix(in srgb, var(--v3-subnav-active-line) 24%, transparent);
+  color: var(--v3-subnav-active-fg);
+}
+
+/* ---------- 人物 / 法律容器宽屏居中对齐对齐轨 ---------- */
+@media (min-width: 1400px) {
+  body[data-view="character"] .layout,
+  body[data-view="law"] .layout {
+    width: 100%;
+    max-width: calc(var(--v3-subnav-max-width) + 24px);
+    margin-inline: auto;
+  }
+
+  body[data-view="law"] .layout {
+    --ideology-left-width: calc(20% - 10px);
+    --ideology-results-width: calc(40% - 17px);
+  }
+}
+
+@media (max-width: 960px) {
+  .v3-subnav-rail {
+    padding: 10px 10px 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .economy-shell > .v3-subnav-rail {
+    margin-top: -4px;
+  }
+}
+
+/* ---------- 跨模块切换统一加载占位态 ---------- */
+.v3-loading-placeholder {
+  display: grid;
+  gap: 12px;
+  padding: 20px;
+  border: 1px solid var(--vic-border-subtle, var(--line));
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--vic-bg-card, var(--surface)) 86%, var(--vic-bg-page, var(--bg)));
+  color: var(--vic-text-muted, var(--muted));
+}
+
+.v3-loading-placeholder-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--vic-text-primary, var(--ink));
+}
+
+.v3-loading-skeleton-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.v3-loading-skeleton-bar {
+  height: 54px;
+  border-radius: 8px;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--vic-bg-pill, #1e1e1d) 88%, transparent) 25%,
+    color-mix(in srgb, var(--vic-bg-hover, #30302e) 76%, transparent) 50%,
+    color-mix(in srgb, var(--vic-bg-pill, #1e1e1d) 88%, transparent) 75%
+  );
+  background-size: 200% 100%;
+  animation: v3-skeleton-shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes v3-skeleton-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}

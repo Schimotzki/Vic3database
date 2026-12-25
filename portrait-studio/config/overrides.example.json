@@ -1,0 +1,29 @@
+{
+  "schema_version": 2,
+  "defaults": {
+    "adult_birth_date": "1801.1.1",
+    "elder_birth_date": "1786.1.1",
+    "late_birth_year_threshold": 1816,
+    "elder_birth_year_threshold": 1756
+  },
+  "entries": {
+    "dna_queen_victoria": {
+      "birth_date": "1815.5.24",
+      "reason": "保留年轻时期面容（20 岁），避免过早显老",
+      "recapture": false
+    },
+    "dna_example_general": {
+      "canonical_template": "pru_example_general_template",
+      "extra_flags": {
+        "is_general": true
+      },
+      "thumb_crop_offset_y": -0.05,
+      "recapture": true,
+      "reason": "高军帽需要缩略图裁切略微上移"
+    },
+    "dna_example_skip": {
+      "skip": true,
+      "reason": "测试占位模板，不纳入前端展示"
+    }
+  }
+}

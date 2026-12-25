@@ -1,0 +1,1510 @@
+/* ==========================================================================
+   Map Tools Unified Design Language (site-1.14.011)
+   - Culture Incorporation Calculator (/culture/incorporation)
+   - State Resource & Population Statistics (/region/statistics)
+   - Inherits four-site --vic-* & --pdx-c* tokens seamlessly
+   ========================================================================== */
+
+body[data-view="culture"][data-culture-incorporation="true"] .filters > :not(#cultureIncorporationPanel),
+body[data-view="region"][data-state-statistics="true"] .filters > :not(#stateStatisticsPanel) {
+  display: none !important;
+}
+
+@media (min-width: 1200px) {
+  body[data-view="culture"][data-culture-incorporation="true"],
+  body[data-view="region"][data-state-statistics="true"] {
+    --left-panel-width: clamp(360px, 27vw, 450px);
+  }
+}
+
+body[data-view="culture"][data-culture-incorporation="true"] .filters,
+body[data-view="region"][data-state-statistics="true"] .filters {
+  padding: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+#cultureIncorporationPanel,
+#stateStatisticsPanel {
+  margin-top: 0;
+  border-top: 0;
+}
+
+#cultureIncorporationPanel[hidden],
+#stateStatisticsPanel[hidden] {
+  display: none !important;
+}
+
+/* ---------- Shell & Header ---------- */
+.mt-shell,
+.culture-incorporation-calculator,
+.state-statistics-calculator {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  padding: 12px;
+  min-width: 0;
+  font-family: var(--font-ui);
+  font-size: 14.5px;
+  line-height: 1.4;
+  color: var(--vic-text-primary, var(--ink));
+}
+
+.mt-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  width: 100%;
+  padding: 2px 0 8px;
+  border-bottom: 1px solid var(--vic-border-subtle, var(--line));
+}
+
+.culture-incorporation-calculator-title,
+.state-statistics-calculator-title {
+  position: static;
+  top: auto;
+  z-index: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1 1 auto;
+  margin: 0;
+  padding: 0;
+  border-bottom: 0;
+  min-height: 36px;
+}
+
+.culture-incorporation-calculator-title .detail-back-button,
+.state-statistics-calculator-title .detail-back-button {
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  min-height: 34px;
+}
+
+.culture-incorporation-calculator-title .detail-title-main,
+.state-statistics-calculator-title .detail-title-main {
+  min-width: 0;
+}
+
+.culture-incorporation-calculator-title h2,
+.state-statistics-calculator-title h2 {
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--vic-text-primary, var(--ink));
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  white-space: normal;
+}
+
+.mt-header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+
+.mt-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  min-height: 34px;
+  padding: 0;
+  border: 1px solid var(--vic-border-subtle, var(--line));
+  border-radius: 6px;
+  background: var(--vic-bg-pill, var(--chip-bg));
+  color: var(--vic-text-muted, var(--muted));
+  cursor: pointer;
+  transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+  flex: 0 0 34px;
+}
+
+.mt-icon-btn:hover,
+.mt-icon-btn:focus-visible {
+  border-color: var(--vic-border-accent, var(--accent));
+  background: var(--vic-bg-hover, var(--surface-raised));
+  color: var(--vic-text-primary, var(--ink));
+}
+
+.mt-icon-btn[aria-expanded="true"],
+.mt-icon-btn[aria-pressed="true"],
+.mt-icon-btn.is-active {
+  border-color: var(--vic-accent, var(--accent));
+  background: color-mix(in srgb, var(--vic-accent, var(--accent)) 18%, var(--vic-bg-pill, var(--chip-bg)));
+  color: var(--vic-num-accent, var(--accent));
+}
+
+.mt-icon-btn .lucide-icon {
+  width: 15px;
+  height: 15px;
+}
+
+.mt-share-toast {
+  font-size: 13px;
+  color: var(--vic-positive, #78b37c);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ---------- Collapsible Guide Card ---------- */
+.mt-guide-card {
+  display: grid;
+  gap: 6px;
+  padding: 10px 11px;
+  border: 1px solid color-mix(in srgb, var(--vic-border-accent, var(--accent)) 45%, var(--vic-border-subtle, var(--line)));
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--vic-accent, var(--accent)) 6%, var(--vic-bg-card, var(--surface)));
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--vic-text-muted, var(--muted));
+}
+
+.mt-guide-card[hidden] {
+  display: none;
+}
+
+.mt-guide-card p {
+  margin: 0;
+}
+
+.mt-guide-card ol {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 4px;
+}
+
+/* ---------- Sticky / Top Action Bar ---------- */
+.mt-action-bar {
+  display: grid;
+  gap: 6px;
+}
+
+.mt-primary-btn,
+.culture-incorporation-start {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 38px;
+  padding: 8px 14px;
+  border: 1px solid color-mix(in srgb, var(--vic-border-accent, var(--accent)) 68%, transparent);
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--vic-accent, var(--accent)) 16%, var(--vic-bg-card, var(--surface)));
+  color: var(--vic-num-accent, var(--ink));
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.mt-primary-btn:hover,
+.culture-incorporation-start:hover {
+  border-color: var(--vic-accent, var(--accent));
+  background: color-mix(in srgb, var(--vic-accent, var(--accent)) 26%, var(--vic-bg-card, var(--surface)));
+  color: var(--vic-text-primary, var(--ink));
+}
+
+.mt-primary-btn.is-dirty,
+.culture-incorporation-start.is-dirty {
+  border-color: var(--vic-accent, #c49f56);
+  background: var(--vic-accent, #c49f56);
+  color: var(--vic-accent-text, #19150f);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--vic-accent, #c49f56) 24%, transparent);
+}
+
+.mt-primary-btn.is-dirty:hover,
+.culture-incorporation-start.is-dirty:hover {
+  background: color-mix(in srgb, var(--vic-accent, #c49f56) 86%, #fff);
+  color: var(--vic-accent-text, #19150f);
+}
+
+.mt-primary-btn.is-idle-empty:not(.is-dirty),
+.culture-incorporation-start.is-idle-empty:not(.is-dirty),
+[data-site] .culture-incorporation-start.is-idle-empty:not(.is-dirty) {
+  border-color: var(--vic-border-subtle, var(--line));
+  background: var(--vic-bg-card, var(--surface));
+  color: var(--vic-text-primary, var(--ink));
+  font-weight: 700;
+  opacity: 1;
+}
+
+[data-site] .culture-incorporation-start.is-idle-empty:not(.is-dirty):hover:not(:disabled) {
+  border-color: var(--vic-accent, var(--accent));
+  background: color-mix(in srgb, var(--vic-accent, var(--accent)) 18%, var(--vic-bg-card, var(--surface)));
+}
+
+.mt-dirty-note,
+.state-statistics-dirty {
+  margin: 0;
+  padding: 4px 8px;
+  border-left: 2px solid var(--vic-accent, #c49f56);
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--vic-accent, #c49f56) 10%, transparent);
+  color: var(--vic-num-accent, var(--accent));
+  font-size: 13.5px;
+  line-height: 1.35;
+}
+
+/* ---------- Unified Section & Card Containers ---------- */
+.mt-card,
+.culture-incorporation-calculator-section,
+.state-statistics-section {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  padding: 10px 11px;
+  border: 1px solid var(--vic-border-subtle, var(--line));
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--vic-bg-pill, #1e1e1d) 72%, var(--vic-bg-card, #252524));
+}
+
+.mt-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.mt-card-title-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.mt-shell h3,
+.mt-card h3,
+details.mt-details h3,
+.culture-incorporation-calculator-section h3,
+.state-statistics-section h3 {
+  margin: 0;
+  color: var(--vic-text-primary, var(--ink));
+  font-family: var(--font-ui);
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.mt-shell h4,
+.culture-incorporation-filter-results-title {
+  margin: 0;
+  color: var(--vic-text-muted, var(--muted));
+  font-family: var(--font-ui);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.mt-shell .empty {
+  display: block;
+  margin: 0;
+  padding: 2px 0;
+  color: var(--vic-text-muted, var(--muted));
+  font-family: var(--font-ui);
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+.mt-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 20px;
+  padding: 1px 7px;
+  border: 1px solid color-mix(in srgb, var(--vic-border-accent, var(--accent)) 45%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--vic-accent, var(--accent)) 12%, transparent);
+  color: var(--vic-num-accent, var(--accent));
+  font-size: 12.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.mt-inline-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 28px;
+  padding: 3px 10px;
+  border: 1px solid var(--vic-border-subtle, var(--line));
+  border-radius: 5px;
+  background: var(--vic-bg-card, var(--surface));
+  color: var(--vic-text-muted, var(--muted));
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+}
+
+.mt-inline-btn:hover {
+  border-color: var(--vic-border-accent, var(--accent));
+  background: var(--vic-bg-hover, var(--surface-raised));
+  color: var(--vic-text-primary, var(--ink));
+}
+
+.mt-inline-btn[aria-pressed="true"],
+.mt-inline-btn.is-active {
+  border-color: var(--vic-accent, var(--accent));
+  background: color-mix(in srgb, var(--vic-accent, var(--accent)) 18%, var(--vic-bg-pill, var(--chip-bg)));
+  color: var(--vic-num-accent, var(--accent));
+}
+
+/* ---------- Collapsible <details> Cards ---------- */
+details.mt-details {
+  display: grid;
+  gap: 0;
+  min-width: 0;
+  border: 1px solid var(--vic-border-subtle, var(--line));
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--vic-bg-pill, #1e1e1d) 72%, var(--vic-bg-card, #252524));
+  overflow: hidden;
+}
+
+details.mt-details > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 36px;
+  padding: 8px 11px;
+  cursor: pointer;
+  list-style: none;
+  transition: background-color 0.14s ease;
+}
+
+details.mt-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+details.mt-details > summary:hover {
+  background: color-mix(in srgb, var(--vic-bg-hover, #30302e) 60%, transparent);
+}
+
+details.mt-details > summary .mt-summary-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+details.mt-details > summary .mt-summary-chevron {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 14px;
+  color: var(--vic-text-muted, var(--muted));
+  transition: transform 0.16s ease;
+}
+
+details.mt-details[open] > summary .mt-summary-chevron,
+details.state-statistics-section[open] > summary .mt-summary-chevron,
+.mt-collapsible > summary .mt-summary-chevron,
+details.culture-incorporation-filter-panel[open] > summary .mt-summary-chevron,
+details.culture-incorporation-filter-group[open] > summary .mt-summary-chevron,
+details.state-statistics-split-population[open] > summary .mt-summary-chevron {
+  transform: rotate(90deg);
+}
+
+.mt-summary-chevron {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 14px;
+  color: var(--vic-text-muted, var(--muted));
+  transition: transform 0.16s ease;
+}
+
+.mt-summary-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+details.state-statistics-section > summary,
+details.culture-incorporation-filter-panel > summary,
+details.culture-incorporation-filter-group > summary,
+details.state-statistics-split-population > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  list-style: none;
+  cursor: pointer;
+}
+
+details.state-statistics-section > summary::-webkit-details-marker,
+details.culture-incorporation-filter-panel > summary::-webkit-details-marker,
+details.culture-incorporation-filter-group > summary::-webkit-details-marker,
+details.state-statistics-split-population > summary::-webkit-details-marker {
+  display: none;
+}
+
+details[data-state-statistics-batch-section][open] > summary .mt-badge {
+  display: none;
+}
+
+details.mt-details > summary .mt-summary-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+
+details.mt-details > .mt-details-body {
+  display: grid;
+  gap: 8px;
+  padding: 8px 11px 11px;
+  border-top: 1px solid color-mix(in srgb, var(--vic-border-subtle, var(--line)) 70%, transparent);
+}
+
+details.state-statistics-section {
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+details.state-statistics-section:not([open]) {
+  gap: 0;
+  padding: 0;
+}
+
+details.state-statistics-section > summary {
+  min-height: 36px;
+  padding: 8px 11px;
+  transition: background-color 0.14s ease;
+}
+
+details.state-statistics-section > summary:hover {
+  background: color-mix(in srgb, var(--vic-bg-hover, #30302e) 60%, transparent);
+}
+
+details.state-statistics-section > .mt-details-body {
+  display: grid;
+  gap: 8px;
+  padding: 8px 11px 11px;
+  border-top: 1px solid color-mix(in srgb, var(--vic-border-subtle, var(--line)) 70%, transparent);
+}
+
+details.state-statistics-section > .mt-details-body.state-statistics-selected {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.state-statistics-reset-button {
+  width: 30px;
+  height: 30px;
+  min-width: 30px;
+  min-height: 30px;
+  flex: 0 0 30px;
+  padding: 0;
+  border-color: var(--vic-border-subtle, var(--line));
+  background: var(--vic-bg-card, var(--surface));
+  color: var(--vic-text-muted, var(--muted));
+}
+
+.state-statistics-reset-button .lucide-icon {
+  width: 13px;
+  height: 13px;
+}
+
+.state-statistics-reset-button:disabled {
+  opacity: 0.5;
+  color: var(--vic-text-muted, var(--muted));
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.mt-search-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.mt-search-row .mt-search-input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.mt-scroll-list {
+  max-height: 320px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.state-statistics-split-note {
+  margin: 4px 0 6px;
+  padding: 5px 8px;
+  border-left: 2px solid color-mix(in srgb, var(--vic-border-accent, var(--accent)) 60%, transparent);
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--vic-text-muted, var(--muted));
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+/* ---------- Search Inputs ---------- */
+.mt-search-input,
+.culture-incorporation-search {
+  width: 100%;
+  min-height: 34px;
+  padding: 6px 10px;
+  border: 1px solid var(--vic-border-subtle, var(--line));
+  border-radius: 6px;
+  background: var(--vic-bg-page, var(--surface));
+  color: var(--vic-text-primary, var(--ink));
+  font: inherit;
+  font-size: 14.5px;
+  box-sizing: border-box;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.mt-search-input:focus,
+.culture-incorporation-search:focus {
+  outline: none;
+  border-color: var(--vic-border-accent, var(--accent));
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--vic-accent, var(--accent)) 18%, transparent);
+}
+
+.mt-search-input::placeholder,
+.culture-incorporation-search::placeholder {
+  color: var(--vic-text-disabled, var(--muted));
+}
+
+/* ---------- Entity Pills & Concept Colors (DESIGN_LANGUAGE.md) ---------- */
+.mt-pill-wrap,
+.culture-incorporation-selected,
+.culture-incorporation-candidates,
+.state-statistics-selected {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  min-width: 0;
+}
+
+.mt-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  min-height: 26px;
+  max-width: 100%;
+  padding: 0 8px;
+  border-radius: 5px;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  text-decoration: none;
+  transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+}
+
+.mt-pill-icon {
+  height: 19px;
+  width: 19px;
+  max-width: 24px;
+  object-fit: contain;
+  flex: none;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  image-rendering: auto;
+}
+
+/* c1 Country terracotta red */
+.mt-pill-country {
+  border: 1px solid rgba(var(--pdx-c1, 217, 128, 106), 0.42);
+  background: rgba(var(--pdx-c1, 217, 128, 106), 0.16);
+  color: color-mix(in srgb, rgb(var(--pdx-c1, 217, 128, 106)) 55%, rgb(var(--pdx-warm-white, 238, 232, 221)));
+}
+
+.mt-pill-country:hover {
+  border-color: rgba(var(--pdx-c1, 217, 128, 106), 0.72);
+  background: rgba(var(--pdx-c1, 217, 128, 106), 0.28);
+  color: #fff8e6;
+}
+
+.mt-tag-mono {
+  font-family: var(--font-mono, monospace);
+  font-size: 12.5px;
+  font-weight: 700;
+  opacity: 0.92;
+}
+
+/* c10 Culture warm lilac */
+.culture-incorporation-selected-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  min-height: 26px;
+  padding: 0 8px;
+  border: 1px solid rgba(var(--pdx-c10, 199, 154, 169), 0.56);
+  border-radius: 5px;
+  background: rgba(var(--pdx-c10, 199, 154, 169), 0.22);
+  color: color-mix(in srgb, rgb(var(--pdx-c10, 199, 154, 169)) 48%, #f5efe6);
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.culture-incorporation-selected-tag:hover {
+  border-color: rgba(var(--pdx-c10, 199, 154, 169), 0.85);
+  background: rgba(var(--pdx-c10, 199, 154, 169), 0.34);
+  color: #fff8e6;
+}
+
+.culture-incorporation-candidate {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 27px;
+  padding: 3px 8px;
+  border: 1px solid var(--vic-border-subtle, var(--line));
+  border-radius: 5px;
+  background: var(--vic-bg-card, var(--surface));
+  color: var(--vic-text-primary, var(--ink));
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.culture-incorporation-candidate:hover {
+  border-color: rgba(var(--pdx-c10, 199, 154, 169), 0.55);
+  background: rgba(var(--pdx-c10, 199, 154, 169), 0.12);
+}
+
+.culture-incorporation-candidate[aria-pressed="true"] {
+  border-color: rgba(var(--pdx-c10, 199, 154, 169), 0.72);
+  background: rgba(var(--pdx-c10, 199, 154, 169), 0.24);
+  color: #fff8e6;
+  font-weight: 600;
+}
+
+.mt-candidate-tag {
+  padding: 0 4px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--vic-text-muted, var(--muted));
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* Culture trait filters: Heritage / Language / Tradition 3-color */
+.culture-incorporation-filter {
+  min-height: 26px;
+  padding: 3px 8px;
+  border: 1px solid var(--vic-border-subtle, var(--line));
+  border-radius: 5px;
+  background: var(--vic-bg-card, var(--surface));
+  color: var(--vic-text-primary, var(--ink));
+  cursor: pointer;
+  font: inherit;
+  font-size: 13.5px;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+[data-incorporation-filter-heritage-group] {
+  border-color: rgba(199, 154, 169, 0.54);
+  background: rgba(199, 154, 169, 0.14);
+  font-weight: 700;
+}
+
+[data-incorporation-filter-heritage] {
+  border-color: rgba(199, 154, 169, 0.32);
+}
+
+[data-incorporation-filter-language-group] {
+  border-color: rgba(120, 168, 176, 0.54);
+  background: rgba(120, 168, 176, 0.14);
+  font-weight: 700;
+}
+
+[data-incorporation-filter-language] {
+  border-color: rgba(120, 168, 176, 0.32);
+}
+
+[data-incorporation-filter-tradition] {
+  border-color: rgba(162, 169, 110, 0.34);
+}
+
+.culture-incorporation-filter[aria-pressed="true"] {
+  border-color: var(--vic-accent, var(--accent));
+  background: color-mix(in srgb, var(--vic-accent, var(--accent)) 24%, var(--vic-bg-pill, var(--surface)));
+  color: #fff8e6;
+  font-weight: 700;
+}
+
+/* c2 State Region sage green */
+.state-statistics-selected-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 26px;
+  min-height: 26px;
+  padding: 0 8px;
+  border: 1px solid rgba(var(--pdx-c2, 127, 176, 138), 0.54);
+  border-radius: 5px;
+  background: rgba(var(--pdx-c2, 127, 176, 138), 0.2);
+  color: color-mix(in srgb, rgb(var(--pdx-c2, 127, 176, 138)) 48%, #f4f6ee);
+  cursor: pointer;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.state-statistics-selected-tag:hover {
+  border-color: rgba(var(--pdx-c2, 127, 176, 138), 0.85);
+  background: rgba(var(--pdx-c2, 127, 176, 138), 0.32);
+  color: #fff8e6;
+}
+
+/* ---------- Country Selector & Batch Picker ---------- */
+.mt-country-row {
+  display: grid;
+  gap: 6px;
+}
+
+.mt-country-selected {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.mt-country-candidates {
+  display: grid;
+  gap: 4px;
+}
+
+.mt-country-candidates:empty {
+  display: none;
+}
+
+.v3-segmented-track.mt-batch-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 100%;
+}
+
+.v3-segmented-track.mt-batch-tabs.is-two-col {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.v3-segmented-track.mt-batch-tabs .v3-segmented-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  min-height: 28px;
+  padding: 3px 6px;
+  font-size: 13.5px;
+}
+
+.mt-tab-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mt-batch-list {
+  display: grid;
+  gap: 5px;
+  max-height: 230px;
+  overflow-y: auto;
+}
+
+.mt-batch-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  border: 1px solid var(--vic-border-subtle, var(--line));
+  border-radius: 6px;
+  background: var(--vic-bg-card, var(--surface));
+  min-width: 0;
+}
+
+.mt-batch-item-info {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+
+.mt-batch-item-name {
+  color: var(--vic-text-primary, var(--ink));
+  font-size: 14px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mt-batch-item-meta {
+  color: var(--vic-text-muted, var(--muted));
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.mt-batch-item-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 auto;
+}
+
+/* ---------- KPI & Tier Distribution Dashboard ---------- */
+.mt-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.mt-kpi-card {
+  display: grid;
+  gap: 3px;
+  padding: 8px 10px;
+  border: 1px solid var(--vic-border-subtle, var(--line));
+  border-radius: 7px;
+  background: var(--vic-bg-card, var(--surface));
+  min-width: 0;
+}
+
+.mt-kpi-label {
+  color: var(--vic-text-muted, var(--muted));
+  font-size: 13px;
+  line-height: 1.25;
+}
+
+.mt-kpi-value {
+  color: var(--vic-num-accent, var(--accent));
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.mt-kpi-sub {
+  color: var(--vic-text-muted, var(--muted));
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.mt-tier-list {
+  display: grid;
+  gap: 5px;
+}
+
+.mt-tier-row {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  padding: 7px 9px;
+  border: 1px solid var(--vic-border-subtle, var(--line));
+  border-radius: 6px;
+  background: var(--vic-bg-card, var(--surface));
+  color: var(--vic-text-primary, var(--ink));
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.mt-tier-row:hover {
+  border-color: var(--vic-border-accent, var(--accent));
+  background: var(--vic-bg-hover, var(--surface-raised));
+}
+
+.mt-tier-row.is-active,
+.mt-tier-row[aria-pressed="true"] {
+  border-color: var(--vic-accent, var(--accent));
+  background: color-mix(in srgb, var(--vic-accent, var(--accent)) 14%, var(--vic-bg-card, var(--surface)));
+}
+
+.mt-tier-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.mt-tier-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  min-width: 0;
+}
+
+.mt-tier-swatch {
+  width: 11px;
+  height: 11px;
+  flex: 0 0 11px;
+  border-radius: 2px;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+}
+
+.mt-tier-metrics {
+  color: var(--vic-num-base, var(--ink));
+  font-size: 13.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.mt-tier-bar {
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.mt-tier-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+.mt-tier-sub {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 8px;
+  color: var(--vic-text-muted, var(--muted));
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- State Inspector & Mini Lists ---------- */
+.mt-inspector-card {
+  border-color: color-mix(in srgb, var(--vic-border-accent, var(--accent)) 72%, var(--vic-border-subtle, var(--line)));
+  background: var(--vic-bg-card, #252524);
+}
+
+.mt-state-list {
+  display: grid;
+  gap: 4px;
+  max-height: 240px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.mt-inspect-row {
+  display: grid;
+  gap: 2px;
+  padding: 6px 8px;
+  border: 1px solid color-mix(in srgb, var(--vic-border-subtle, var(--line)) 75%, transparent);
+  border-radius: 5px;
+  background: var(--vic-bg-card, var(--surface));
+  min-width: 0;
+  font-size: 13.5px;
+}
+
+.mt-inspect-row-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.mt-inspect-row-sub {
+  color: var(--vic-text-muted, var(--muted));
+  font-size: 12.5px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.mt-state-mini-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 8px;
+  border: 1px solid color-mix(in srgb, var(--vic-border-subtle, var(--line)) 75%, transparent);
+  border-radius: 5px;
+  background: var(--vic-bg-card, var(--surface));
+  min-width: 0;
+  font-size: 13.5px;
+}
+
+.mt-state-mini-row button.mt-state-link-btn,
+.mt-state-mini-row a {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--vic-text-primary, var(--ink));
+  font-weight: 600;
+  text-decoration: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
+.mt-state-mini-row a:hover,
+.mt-state-mini-row button.mt-state-link-btn:hover {
+  color: var(--vic-num-accent, var(--accent));
+  text-decoration: underline;
+}
+
+.mt-state-mini-meta {
+  color: var(--vic-text-muted, var(--muted));
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ---------- Homeland Effects & Highlight Chips ---------- */
+.culture-incorporation-effect,
+label.culture-incorporation-effect {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px;
+  align-items: start;
+  padding: 7px 9px;
+  border: 1px solid color-mix(in srgb, var(--vic-border-subtle, var(--line)) 85%, transparent);
+  border-radius: 6px;
+  background: var(--vic-bg-card, var(--surface));
+  cursor: pointer;
+}
+
+.culture-incorporation-effect input[type="checkbox"],
+label.culture-incorporation-effect input[type="checkbox"] {
+  margin: 2px 0 0;
+}
+
+.culture-incorporation-effect.is-relevant {
+  border-color: color-mix(in srgb, var(--vic-border-accent, var(--accent)) 65%, transparent);
+  background: color-mix(in srgb, var(--vic-accent, var(--accent)) 8%, var(--vic-bg-card, var(--surface)));
+}
+
+.mt-relevant-pill {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 5px;
+  border: 1px solid color-mix(in srgb, var(--vic-accent, var(--accent)) 45%, transparent);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--vic-accent, var(--accent)) 14%, transparent);
+  color: var(--vic-num-accent, var(--accent));
+  font-size: 12px;
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+/* ---------- State Statistics Result & Resource Breakdown ---------- */
+.state-statistics-section.state-statistics-result-emphasis {
+  border: 1px solid color-mix(in srgb, var(--vic-border-accent, #c8a45b) 38%, var(--vic-border-subtle, #3a3a38));
+  background: var(--vic-bg-card, #252524);
+  box-shadow: none;
+  border-left: 3px solid var(--vic-accent, #c8a45b);
+}
+
+.state-statistics-section.state-statistics-result-emphasis.is-empty {
+  border: 1px solid var(--vic-border-subtle, #3a3a38);
+  background: color-mix(in srgb, var(--vic-bg-pill, #1e1e1d) 72%, var(--vic-bg-card, #252524));
+  box-shadow: none;
+  border-left: 3px solid color-mix(in srgb, var(--vic-border-subtle, #3a3a38) 70%, transparent);
+}
+
+.mt-highlight-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 9px;
+  border: 1px solid rgba(var(--pdx-c3, 217, 152, 90), 0.42);
+  border-radius: 6px;
+  background: rgba(var(--pdx-c3, 217, 152, 90), 0.1);
+  color: #f1dcc2;
+  font-size: 14px;
+}
+
+.mt-resource-group-label {
+  margin: 0 0 4px;
+  color: var(--vic-text-muted, var(--muted));
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+.mt-resource-item {
+  display: grid;
+  gap: 4px;
+}
+
+.state-statistics-resource-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  padding: 5px 6px;
+  border-radius: 5px;
+  transition: background-color 0.12s ease;
+}
+
+.state-statistics-resource-row:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.mt-resource-row-main {
+  display: inline-flex;
+  align-items: center;
+  min-width: 7.5em;
+  flex: 1 1 0;
+}
+
+.mt-resource-row-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 1 auto;
+  max-width: 54%;
+}
+
+.mt-resource-value strong {
+  max-width: 9.5em;
+  white-space: normal;
+  word-break: keep-all;
+  text-wrap: balance;
+}
+
+.mt-resource-sub {
+  display: block;
+  color: var(--vic-text-muted, var(--muted));
+  font-size: 12.5px;
+  font-weight: 400;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.state-statistics-overview > div {
+  align-items: baseline;
+  padding: 6px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--vic-border-subtle, var(--line)) 65%, transparent);
+}
+
+.state-statistics-overview > div > span {
+  font-size: 14px;
+  color: var(--vic-text-muted, var(--muted));
+}
+
+.state-statistics-overview > div > strong,
+.mt-resource-value {
+  display: grid;
+  justify-items: end;
+  gap: 1px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.state-statistics-overview > div > strong {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--vic-text-primary, var(--ink));
+}
+
+.state-statistics-result-emphasis.is-empty .state-statistics-overview > div > strong {
+  color: var(--vic-text-muted, var(--muted));
+  font-weight: 600;
+}
+
+body[data-view="culture"][data-culture-incorporation="true"] .country-incorporation-map-legend {
+  right: 16px;
+  width: fit-content;
+  max-width: calc(100% - var(--left-panel-width) - 40px);
+  margin-inline: auto;
+  gap: 4px 6px;
+  padding: 5px 8px;
+}
+
+.mt-resource-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  min-width: 0;
+}
+
+.mt-resource-toggle-btn:hover {
+  color: var(--vic-num-accent, var(--accent));
+}
+
+.mt-resource-map-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid var(--vic-border-subtle, var(--line));
+  border-radius: 5px;
+  background: var(--vic-bg-pill, var(--chip-bg));
+  color: var(--vic-text-muted, var(--muted));
+  cursor: pointer;
+  min-width: 30px;
+  min-height: 30px;
+  flex: 0 0 30px;
+}
+
+.mt-resource-map-btn:hover {
+  border-color: rgba(var(--pdx-c3, 217, 152, 90), 0.7);
+  color: rgb(var(--pdx-c3, 217, 152, 90));
+}
+
+.mt-resource-map-btn.is-active,
+.mt-resource-map-btn[aria-pressed="true"] {
+  border-color: rgba(var(--pdx-c3, 217, 152, 90), 0.85);
+  background: rgba(var(--pdx-c3, 217, 152, 90), 0.22);
+  color: #fff6e4;
+}
+
+.mt-resource-map-btn .lucide-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.mt-resource-breakdown {
+  display: grid;
+  gap: 3px;
+  margin: 0 0 4px 10px;
+  padding: 6px 8px;
+  border-left: 2px solid color-mix(in srgb, var(--vic-border-accent, var(--accent)) 55%, transparent);
+  border-radius: 0 5px 5px 0;
+  background: rgba(0, 0, 0, 0.16);
+}
+
+.mt-split-bar {
+  width: 100%;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  margin-top: 2px;
+}
+
+.mt-split-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+}
+
+.mt-switch-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 32px;
+  padding: 6px 9px;
+  border: 1px solid var(--vic-border-subtle, var(--line));
+  border-radius: 6px;
+  background: var(--vic-bg-card, var(--surface));
+  color: var(--vic-text-muted, var(--muted));
+  font: inherit;
+  font-size: 13.5px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.mt-switch-pill[aria-pressed="true"] {
+  border-color: color-mix(in srgb, var(--vic-accent, var(--accent)) 68%, transparent);
+  background: color-mix(in srgb, var(--vic-accent, var(--accent)) 16%, var(--vic-bg-card, var(--surface)));
+  color: var(--vic-num-accent, var(--ink));
+}
+
+.mt-switch-indicator {
+  flex: none;
+  align-self: center;
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  border: 1px solid var(--vic-border-accent, var(--line));
+  background: rgba(0, 0, 0, 0.28);
+  position: relative;
+}
+
+.mt-switch-pill[aria-pressed="true"] .mt-switch-indicator {
+  border-color: var(--vic-accent, var(--accent));
+  background: var(--vic-accent, var(--accent));
+}
+
+.mt-switch-pill[aria-pressed="true"] .mt-switch-indicator::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 1px;
+  width: 4px;
+  height: 7px;
+  border-right: 2px solid var(--vic-accent-text, #19150f);
+  border-bottom: 2px solid var(--vic-accent-text, #19150f);
+  transform: rotate(40deg);
+}
+
+.mt-export-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+/* ==========================================================================
+   Round 3: larger type, 1:1 icon controls, crisp icons, calmer palette
+   ========================================================================== */
+:where(.mt-shell) button,
+:where(.mt-shell) input,
+:where(.mt-shell) select {
+  font-size: 14px;
+}
+
+:where(.mt-shell) summary {
+  font-size: 14.5px;
+}
+
+.state-statistics-selected-tag,
+.state-statistics-region-row,
+.culture-incorporation-selected-tag,
+.culture-incorporation-candidate,
+.culture-incorporation-filter,
+.mt-pill-btn {
+  font-size: 14px;
+  line-height: 1.2;
+}
+
+.state-statistics-region-row small,
+.mt-candidate-tag {
+  font-size: 12px;
+}
+
+.culture-incorporation-effect strong {
+  font-size: 14.5px;
+}
+
+.culture-incorporation-effect small,
+.culture-incorporation-dynamic-effect small {
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* 1:1 icon-only controls. Global `button { min-height }` must not stretch them. */
+.mt-icon-btn,
+.culture-incorporation-calculator-title .detail-back-button,
+.state-statistics-calculator-title .detail-back-button,
+.mt-resource-map-btn,
+.state-statistics-reset-button {
+  aspect-ratio: 1 / 1;
+  box-sizing: border-box;
+  padding: 0;
+  align-self: center;
+}
+
+.state-statistics-reset-button .lucide-icon,
+.mt-icon-btn .lucide-icon,
+.detail-back-button .lucide-icon {
+  width: 17px;
+  height: 17px;
+}
+
+/* Crisp resource icons: transparent, larger, no box (design language section 1/3). */
+.state-statistics-resource-icon,
+.state-statistics-resource-fallback {
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  margin-right: 8px;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  object-fit: contain;
+  image-rendering: auto;
+}
+
+.state-statistics-resource-name {
+  font-size: 15px;
+  font-weight: 600;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+}
+
+/* Calmer neutral cards (no muddy brown wash); accent used only as a thin rail. */
+details.mt-details,
+details.state-statistics-section,
+.mt-card,
+.culture-incorporation-calculator-section,
+.state-statistics-section {
+  background: var(--vic-bg-card, #252524);
+  border-color: color-mix(in srgb, var(--vic-border-subtle, #3a3a38) 85%, transparent);
+}
+
+/* Map context pill (statistics tool): larger readable type. */
+body[data-state-statistics="true"] .map-country-context,
+body[data-culture-incorporation="true"] .map-culture-context {
+  font-size: 15px;
+  min-height: 34px;
+}
+
+.state-statistics-resource-row .state-statistics-resource-name {
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.mt-dup-index {
+  color: var(--vic-text-muted, var(--muted));
+  font-size: 0.9em;
+  font-weight: 400;
+}
+
+.culture-incorporation-filter-panel {
+  border-top: 1px solid color-mix(in srgb, var(--vic-border-subtle, var(--line)) 70%, transparent);
+}
+
+.culture-incorporation-filter-panel > summary {
+  padding: 6px 0 2px;
+  color: var(--vic-text-primary, var(--ink));
+}
+
+.culture-incorporation-filter-results-divider {
+  margin: 2px 0 0;
+  border-top: 1px solid color-mix(in srgb, var(--vic-border-subtle, var(--line)) 70%, transparent);
+}

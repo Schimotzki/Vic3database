@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vicdata-portrait-studio"
+version = "2.0.0"
+description = "Offline automated historical portrait studio CLI for Victoria 3 and Vicdata"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "Pillow>=10.0.0",
+    "mss>=9.0.1",
+    "numpy>=1.26.0",
+    "python-dotenv>=1.0.1",
+    "pywin32>=308; sys_platform == 'win32'",
+]
+
+[project.scripts]
+vicdata-portrait = "portrait_studio.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,1645 @@
+body[data-view="military"] .layout {
+  padding-top: 0 !important;
+}
+
+body[data-view="military"]:not(.detail-page) .results {
+  margin: 0;
+}
+
+body[data-view="military"] .map-panel,
+body[data-view="military"] .filters,
+body[data-view="military"] .results > .result-head {
+  display: none;
+}
+
+body[data-view="military"] .results {
+  inset: 0;
+  width: auto;
+  padding: 0;
+  overflow: auto;
+  background: var(--vic-bg-page, var(--bg));
+}
+
+body[data-view="military"]:not(.detail-page) .detail {
+  display: none;
+}
+
+body.detail-page[data-view="military"] {
+  --military-list-width: clamp(280px, 30%, 580px);
+}
+
+body.detail-page[data-view="military"] .results {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--military-list-width);
+  margin: 0;
+  border-right: 1px solid var(--vic-border-subtle, var(--line));
+}
+
+body.detail-page[data-view="military"] .detail {
+  position: absolute;
+  inset: 0 0 0 var(--military-list-width);
+  width: auto;
+  margin: 0;
+  padding: 22px 26px;
+  overflow: auto;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--vic-sub-header, var(--panel)) 82%, var(--vic-bg-card, var(--surface))),
+    var(--vic-bg-page, var(--bg))
+  );
+}
+
+.military-shell {
+  width: 100%;
+  max-width: 1680px;
+  margin-inline: auto;
+  min-height: 100%;
+  padding: 14px clamp(14px, 2.4vw, 36px) 48px;
+  display: grid;
+  align-content: start;
+  gap: 14px;
+}
+
+.military-shell .technology-reference-icon,
+.military-detail .technology-reference-icon {
+  display: none;
+}
+
+.military-toolbar-container {
+  container-type: inline-size;
+  container-name: military-toolbar;
+  min-width: 0;
+}
+
+.military-toolbar-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+}
+
+.military-topic-bar {
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.military-topic-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.military-nav-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-left: auto;
+  min-width: 0;
+}
+
+.military-inline-search {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.military-inline-search input {
+  width: min(240px, 48vw);
+  min-width: 0;
+  min-height: 34px;
+  padding: 4px 10px;
+  border: 1px solid var(--vic-border-subtle, var(--line));
+  border-radius: 7px;
+  background: var(--vic-bg-pill, var(--chip-bg));
+  color: var(--vic-text-primary, var(--ink));
+  font: inherit;
+  font-size: var(--text-sm);
+}
+
+.military-inline-search button {
+  min-height: 34px;
+  padding: 4px 12px;
+  border: 1px solid var(--vic-border-subtle, var(--line));
+  border-radius: 7px;
+  background: var(--vic-bg-card, var(--surface));
+  color: var(--vic-text-primary, var(--ink));
+  font: inherit;
+  font-size: var(--text-sm);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.military-inline-search button:hover {
+  border-color: var(--vic-border-accent, var(--accent));
+  background: var(--vic-bg-hover, var(--surface-raised));
+}
+
+.military-count-wrap {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+
+.military-count {
+  font-size: var(--text-sm);
+  color: var(--vic-text-primary, var(--ink));
+  white-space: nowrap;
+}
+
+.military-count-note {
+  color: var(--vic-text-muted, var(--muted));
+  font-size: var(--text-xs);
+  white-space: nowrap;
+}
+
+@container military-toolbar (max-width: 680px) {
+  .military-toolbar-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .military-topic-bar {
+    width: fit-content;
+    max-width: 100%;
+  }
+
+  .military-nav-tools {
+    margin-left: 0;
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .military-inline-search {
+    flex: 1 1 220px;
+  }
+
+  .military-inline-search input {
+    flex: 1 1 auto;
+    width: 0;
+  }
+}
+
+/* 文化视觉立绘组互斥切换栏 */
+.military-culture-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 10px 14px;
+  border: 1px solid var(--vic-border-subtle, var(--line));
+  border-radius: 6px;
+  background: var(--vic-bg-card, var(--surface));
+}
+
+.military-culture-switcher-label {
+  color: var(--vic-text-muted, var(--muted));
+  font-size: var(--text-xs);
+  white-space: nowrap;
+}
+
+.military-culture-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.military-culture-btn {
+  min-height: 28px;
+  padding: 3px 10px;
+  border: 1px solid var(--vic-border-subtle, var(--line));
+  border-radius: 4px;
+  background: var(--vic-bg-pill, var(--chip-bg));
+  color: var(--vic-text-muted, var(--muted));
+  font: inherit;
+  font-size: var(--text-xs);
+  cursor: pointer;
+  box-shadow: none;
+  transition: border-color .14s ease, background-color .14s ease, color .14s ease;
+}
+
+.military-culture-btn:hover {
+  border-color: var(--vic-border-accent, var(--accent));
+  color: var(--vic-text-primary, var(--ink));
+}
+
+.military-culture-btn[aria-checked="true"] {
+  border-color: var(--vic-border-accent, var(--accent));
+  background: color-mix(in srgb, var(--vic-accent, var(--accent)) 18%, var(--vic-bg-pill, var(--chip-bg)));
+  color: var(--vic-num-accent, var(--vic-text-primary, var(--ink)));
+  font-weight: 600;
+  box-shadow: none;
+}
+
+.military-culture-select {
+  display: none;
+  min-width: 0;
+  flex: 1 1 160px;
+  min-height: 28px;
+  padding: 4px 8px;
+  border: 1px solid var(--vic-border-subtle, var(--line));
+  border-radius: 4px;
+  background: var(--vic-bg-pill, var(--chip-bg));
+  color: var(--vic-text-primary, var(--ink));
+  font: inherit;
+  font-size: var(--text-xs);
+  cursor: pointer;
+}
+
+.military-culture-select:focus-visible {
+  border-color: var(--vic-border-accent, var(--accent));
+  outline: 0;
+}
+
+.military-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px 16px;
+}
+
+.military-groups {
+  display: grid;
+  gap: 26px;
+}
+
+.military-groups.is-mob-two-col {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 24px;
+  align-items: start;
+}
+
+.military-groups.is-mob-two-col > .military-group-section {
+  padding: 14px;
+  border: 1px solid var(--vic-border-subtle, var(--line));
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--vic-bg-card, var(--surface)) 55%, transparent);
+}
+
+.military-groups.is-mob-two-col .military-mob-grid {
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 10px;
+}
+
+.military-group-section {
+  display: grid;
+  gap: 12px;
+}
+
+.military-group-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.military-group-icon {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  background: transparent;
+}
+
+.military-group-head h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+  font-size: var(--text-lg);
+}
+
+.military-group-head small {
+  color: var(--vic-text-muted, var(--muted));
+  font-size: var(--text-sm);
+  font-weight: normal;
+}
+
+.military-card-grid {
+  display: grid;
+  gap: 14px;
+}
+
+.military-unit-grid {
+  grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+  gap: 16px;
+}
+
+.military-mob-grid {
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 12px;
+}
+
+.military-ship-grid {
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 16px;
+}
+
+.military-card {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--vic-border-subtle, var(--line));
+  border-radius: 6px;
+  background: var(--vic-bg-card, var(--surface));
+  color: var(--vic-text-primary, var(--ink));
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: none;
+  transition: transform .14s ease, border-color .14s ease, background-color .14s ease;
+}
+
+.military-card:hover,
+.military-card:focus-visible {
+  border-color: var(--vic-border-accent, var(--accent));
+  background: var(--vic-bg-hover, var(--surface-raised));
+  transform: translateY(-2px);
+  box-shadow: none;
+  outline: 0;
+}
+
+.military-card[aria-pressed="true"] {
+  border-color: var(--vic-border-accent, var(--accent));
+  background: color-mix(in srgb, var(--vic-accent, var(--accent)) 14%, var(--vic-bg-card, var(--surface)));
+  box-shadow: none;
+  outline: 0;
+}
+
+/* 陆军兵种：竖向大图照片墙卡片 */
+.military-unit-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+}
+
+.military-card-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 200px;
+  background: transparent;
+}
+
+.military-card-visual img {
+  display: block;
+  width: 100%;
+  height: 200px;
+  object-fit: contain;
+  background: transparent;
+}
+
+.military-mob-card {
+  grid-template-columns: 52px minmax(0, 1fr);
+  align-items: start;
+}
+
+.military-mob-icon img {
+  display: block;
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  background: transparent;
+}
+
+/* 海军舰型：放大剪影照片墙 */
+.military-ship-card {
+  grid-template-rows: auto auto;
+  align-content: start;
+}
+
+.military-ship-silhouette {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 92px;
+  padding: 10px 6px;
+  background: transparent;
+}
+
+.military-ship-silhouette[hidden],
+.military-card-visual[hidden],
+.military-ship-detail-silhouette[hidden] {
+  display: none !important;
+}
+
+.military-ship-silhouette.is-emblem-fallback {
+  min-height: 56px;
+  padding: 6px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--vic-bg-pill, var(--chip-bg)) 58%, transparent);
+}
+
+.military-ship-silhouette img {
+  display: block;
+  height: 76px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  background: transparent;
+}
+
+.military-ship-silhouette.is-emblem-fallback img,
+.military-ship-detail-silhouette.is-emblem-fallback img {
+  height: 40px;
+  opacity: 0.72;
+}
+
+.military-card-body {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+}
+
+.military-ship-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.military-card-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--text-md);
+}
+
+.military-flagship-icon {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+}
+
+.military-stat-icon {
+  width: 17px;
+  height: 17px;
+  object-fit: contain;
+  flex: none;
+  background: transparent;
+}
+
+.military-card-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+  color: var(--vic-text-muted, var(--muted));
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+  align-items: center;
+}
+
+.military-stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.military-card-stats b {
+  color: var(--vic-num-base, var(--ink));
+  font-weight: 600;
+}
+
+.military-card-tech-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.military-card-tech-row .pill {
+  max-width: 100%;
+}
+
+.military-base-tag {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  justify-self: start;
+  white-space: nowrap;
+  padding: 2px 9px;
+  border: 1px solid var(--vic-border-subtle, var(--line));
+  border-radius: 999px;
+  background: var(--vic-bg-pill, var(--chip-bg));
+  color: var(--vic-text-muted, var(--muted));
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.military-card-goods {
+  min-height: 22px;
+}
+
+.military-penalty-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border: 1px solid color-mix(in srgb, var(--vic-negative, #d6746a) 45%, transparent);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--vic-negative, #d6746a) 12%, transparent);
+  color: var(--vic-negative, #eb8c83);
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.military-penalty-badge.is-locked {
+  border-color: var(--vic-border-subtle, var(--line));
+  background: var(--vic-bg-pill, var(--chip-bg));
+  color: var(--vic-text-muted, var(--muted));
+}
+
+/* 详情页打开后：左侧折叠为单列紧凑列表（3:7 分栏） */
+body.detail-page[data-view="military"] .military-shell {
+  padding: 14px 14px 32px;
+  gap: 12px;
+}
+
+body.detail-page[data-view="military"] .military-culture-switcher {
+  padding: 6px 10px;
+}
+
+body.detail-page[data-view="military"] .military-culture-options {
+  display: none;
+}
+
+body.detail-page[data-view="military"] .military-culture-select {
+  display: block;
+}
+
+body.detail-page[data-view="military"] .military-nav-tools,
+body.detail-page[data-view="military"] .military-inline-search {
+  width: 100%;
+  min-width: 0;
+}
+
+body.detail-page[data-view="military"] .military-inline-search input {
+  flex: 1 1 auto;
+  width: 0;
+}
+
+body.detail-page[data-view="military"] .military-groups,
+body.detail-page[data-view="military"] .military-groups.is-mob-two-col {
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+body.detail-page[data-view="military"] .military-groups.is-mob-two-col > .military-group-section {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+body.detail-page[data-view="military"] .military-group-section {
+  gap: 6px;
+}
+
+body.detail-page[data-view="military"] .military-group-head h2 {
+  font-size: var(--text-sm);
+  color: var(--vic-text-muted, var(--muted));
+}
+
+body.detail-page[data-view="military"] .military-card-grid {
+  grid-template-columns: 1fr;
+  gap: 5px;
+}
+
+body.detail-page[data-view="military"] .military-card {
+  display: grid;
+  flex-direction: initial;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: none;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 5px;
+}
+
+body.detail-page[data-view="military"] .military-card:hover {
+  transform: none;
+}
+
+body.detail-page[data-view="military"] .military-card-visual {
+  width: 40px;
+  height: 40px;
+}
+
+body.detail-page[data-view="military"] .military-card-visual img {
+  width: 40px;
+  height: 40px;
+}
+
+body.detail-page[data-view="military"] .military-mob-icon img {
+  width: 32px;
+  height: 32px;
+}
+
+body.detail-page[data-view="military"] .military-ship-silhouette {
+  min-height: 0;
+  padding: 0;
+  width: 84px;
+  justify-content: center;
+}
+
+body.detail-page[data-view="military"] .military-ship-silhouette img {
+  height: 24px;
+  width: auto;
+  max-width: 84px;
+}
+
+body.detail-page[data-view="military"] .military-card-body {
+  gap: 4px;
+}
+
+body.detail-page[data-view="military"] .military-ship-title-row {
+  justify-content: flex-start;
+  gap: 6px;
+}
+
+body.detail-page[data-view="military"] .military-card-tech-row,
+body.detail-page[data-view="military"] .military-card-goods {
+  display: none;
+}
+
+body.detail-page[data-view="military"] .military-ship-stats-preview {
+  gap: 3px 9px;
+  font-size: 11px;
+}
+
+body.detail-page[data-view="military"] .military-ship-stats-preview .military-stat-icon {
+  width: 14px;
+  height: 14px;
+}
+
+body.detail-page[data-view="military"] .military-card-title {
+  font-size: var(--text-sm);
+}
+
+/* 舰船改装独立专题 */
+.military-utility-section {
+  display: grid;
+  gap: 12px;
+}
+
+.military-utility-hint {
+  margin: 0;
+  color: var(--vic-text-muted, var(--muted));
+  font-size: var(--text-sm);
+}
+
+.military-utility-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+  gap: 14px;
+}
+
+.military-utility-card {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--vic-border-subtle, var(--line));
+  border-radius: 6px;
+  background: var(--vic-bg-card, var(--surface));
+}
+
+.military-utility-card.is-focused {
+  border-color: var(--vic-border-accent, var(--accent));
+  background: color-mix(in srgb, var(--vic-accent, var(--accent)) 14%, var(--vic-bg-card, var(--surface)));
+  box-shadow: none;
+}
+
+.military-utility-head {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+}
+
+.military-utility-head img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  background: transparent;
+}
+
+.military-utility-head h3 {
+  margin: 0;
+  font-size: var(--text-md);
+}
+
+.military-utility-head p {
+  margin: 3px 0 0;
+  color: var(--vic-text-muted, var(--muted));
+  font-size: var(--text-xs);
+  line-height: 1.45;
+}
+
+.military-utility-goods-wrap,
+.military-utility-ships-wrap {
+  display: grid;
+  gap: 6px;
+}
+
+.military-utility-ships {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+/* Detail panel */
+.military-detail {
+  display: grid;
+  gap: 18px;
+  max-width: 1120px;
+}
+
+.military-detail.military-ship-detail {
+  max-width: none;
+  width: 100%;
+}
+
+.military-ship-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(360px, 430px);
+  gap: 20px;
+  align-items: start;
+}
+
+.military-ship-main-col {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+}
+
+.military-ship-stats-aside {
+  position: sticky;
+  top: 0;
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--vic-border-subtle, var(--line));
+  border-radius: 6px;
+  background: var(--vic-bg-card, var(--surface));
+}
+
+.military-ship-stats-aside .military-detail-section {
+  gap: 4px;
+}
+
+.military-ship-stats-aside > h3 {
+  font-size: var(--text-lg);
+  color: var(--vic-text-primary, var(--ink));
+}
+
+.military-ship-stats-aside .military-sub-heading {
+  font-size: var(--text-sm);
+  color: var(--vic-text-primary, var(--ink));
+  opacity: 0.85;
+  margin-top: 0;
+  line-height: 1.25;
+}
+
+.military-ship-stats-aside .military-bonus-section {
+  padding: 6px 9px;
+}
+
+.military-ship-stats-aside .military-goods-split {
+  gap: 5px 14px;
+}
+
+.military-ship-stats-aside .military-goods-block {
+  gap: 3px;
+}
+
+.military-detail h2,
+.military-detail h3,
+.military-detail h4,
+.military-detail p {
+  margin: 0;
+}
+
+.military-detail h2 {
+  color: var(--vic-text-primary, var(--ink));
+}
+
+.military-detail-head {
+  display: grid;
+  grid-template-columns: auto 96px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+
+.military-detail-head.is-ship-head {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 14px 18px;
+  align-items: center;
+}
+
+.military-detail-head.is-ship-head .military-ship-detail-silhouette {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 4px 0;
+  background: transparent;
+}
+
+.military-ship-detail-silhouette img {
+  height: 58px;
+  width: auto;
+  max-width: 230px;
+  object-fit: contain;
+  background: transparent;
+}
+
+.military-detail-thumb img {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+  background: transparent;
+}
+
+.military-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+
+.military-detail-key {
+  margin-top: 3px !important;
+  color: var(--vic-text-muted, var(--muted));
+  font-size: var(--text-xs);
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  overflow-wrap: anywhere;
+}
+
+.military-detail-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+  align-items: center;
+}
+
+.military-detail-badges .tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.military-detail-desc {
+  color: var(--vic-text-muted, var(--muted));
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+
+.military-detail-section {
+  display: grid;
+  gap: 8px;
+}
+
+.military-detail-section h3 {
+  font-size: var(--text-md);
+  color: var(--vic-text-primary, var(--ink));
+}
+
+.military-section-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+.military-config-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.military-config-actions button {
+  min-height: 28px;
+  padding: 3px 10px;
+  border: 1px solid var(--vic-border-subtle, var(--line));
+  border-radius: 4px;
+  background: var(--vic-bg-card, var(--surface));
+  color: var(--vic-text-primary, var(--ink));
+  font: inherit;
+  font-size: var(--text-xs);
+  cursor: pointer;
+}
+
+.military-config-actions button:hover {
+  border-color: var(--vic-border-accent, var(--accent));
+  background: var(--vic-bg-hover, var(--surface-raised));
+}
+
+.military-config-actions button:disabled {
+  opacity: 0.42;
+  cursor: default;
+  pointer-events: none;
+}
+
+.military-slot-quota {
+  color: var(--vic-text-primary, var(--ink));
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.military-inline-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* 紧凑高密度 KPI 与属性网格 */
+.military-ship-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 5px;
+}
+
+.military-ship-secondary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 5px;
+  opacity: 0.92;
+}
+
+.military-ship-stats-aside .military-ship-kpi-grid,
+.military-ship-stats-aside .military-ship-secondary-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.military-kpi-card {
+  display: grid;
+  gap: 1px;
+  align-content: start;
+  min-width: 0;
+  padding: 4px 8px;
+  border: 1px solid var(--vic-border-subtle, var(--line));
+  border-radius: 5px;
+  background: var(--vic-bg-pill, var(--chip-bg));
+  font-size: var(--text-xs);
+}
+
+.military-kpi-card .military-stat-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.military-kpi-card .military-mod-label {
+  color: var(--vic-text-muted, var(--muted));
+  font-size: 13px;
+  line-height: 1.2;
+}
+
+.military-kpi-card .military-mod-val {
+  font-size: 15px;
+  line-height: 1.2;
+}
+
+.military-kpi-card .military-stat-delta {
+  font-size: 12px;
+}
+
+.military-mod-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 6px 10px;
+}
+
+.military-utility-toggle .military-mod-list,
+.military-utility-card .military-mod-list,
+.military-bonus-section .military-mod-list {
+  grid-template-columns: 1fr;
+  gap: 4px;
+}
+
+.military-mod-row:not(.military-kpi-card),
+.military-against-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+  padding: 7px 11px;
+  border: 1px solid var(--vic-border-subtle, var(--line));
+  border-radius: 5px;
+  background: var(--vic-bg-pill, var(--chip-bg));
+  font-size: var(--text-sm);
+}
+
+.military-utility-toggle .military-mod-row,
+.military-utility-card .military-mod-row,
+.military-bonus-section .military-mod-row {
+  padding: 3px 0;
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--vic-border-subtle, var(--line)) 45%, transparent);
+  border-radius: 0;
+  background: transparent;
+}
+
+.military-utility-toggle .military-mod-row:last-child,
+.military-utility-card .military-mod-row:last-child,
+.military-bonus-section .military-mod-row:last-child {
+  border-bottom: 0;
+}
+
+.military-mod-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 7px;
+}
+
+.military-mod-title-row .pill {
+  font-size: 11px;
+  padding: 2px 7px;
+  line-height: 1.3;
+  max-width: 100%;
+  height: auto;
+  min-height: 20px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  box-sizing: border-box;
+}
+
+.military-mod-label-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.military-mod-label {
+  overflow-wrap: anywhere;
+}
+
+.military-mod-val-group {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.military-stat-delta {
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.military-against-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 6px 10px;
+}
+
+.military-against-row {
+  justify-content: flex-start;
+}
+
+.military-against-stat {
+  color: var(--vic-text-muted, var(--muted));
+  font-size: var(--text-xs);
+  margin-right: auto;
+}
+
+.military-mod-val.is-good,
+.military-stat-delta.is-good { color: var(--vic-positive, #78b37c); }
+.military-mod-val.is-bad,
+.military-stat-delta.is-bad { color: var(--vic-negative, #d6746a); }
+.military-mod-val.is-neutral,
+.military-stat-delta.is-neutral { color: var(--vic-num-base, var(--ink)); }
+
+.military-pill-flow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* 紧凑无框消耗商品（仅图标 + 数字） */
+.military-goods-split {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  align-items: flex-start;
+}
+
+.military-goods-block {
+  display: grid;
+  gap: 5px;
+}
+
+.military-goods-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+}
+
+.military-goods-row.is-compact {
+  gap: 5px 8px;
+}
+
+.military-good-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--vic-text-primary, var(--ink));
+  white-space: nowrap;
+}
+
+.military-goods-row.is-compact .military-good-inline {
+  font-size: var(--text-xs);
+}
+
+.military-good-inline img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  background: transparent;
+}
+
+.military-goods-row.is-compact .military-good-inline img {
+  width: 17px;
+  height: 17px;
+}
+
+.military-good-delta {
+  color: var(--vic-num-accent, #d9b56a);
+  font-size: var(--text-xs);
+}
+
+.military-sub-heading {
+  color: var(--vic-text-muted, var(--muted));
+  font-size: var(--text-xs);
+  margin-top: 2px;
+}
+
+.military-sub-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  color: var(--vic-text-muted, var(--muted));
+  font-size: var(--text-xs);
+}
+
+.military-bonus-section {
+  padding: 10px 12px;
+  border: 1px solid var(--vic-border-accent, var(--accent));
+  border-radius: 6px;
+  background: var(--vic-bg-card, var(--surface));
+}
+
+.military-warning-section {
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--vic-negative, #d6746a) 45%, transparent);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--vic-negative, #d6746a) 8%, var(--vic-bg-card, var(--surface)));
+}
+
+.military-penalty-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 6px 10px;
+}
+
+/* 4 维改装矩阵：常规双栏内每槽 3 列，超宽屏 2 槽并行（6 列） */
+.military-slot-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.military-slot-card {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--vic-border-subtle, var(--line));
+  border-radius: 6px;
+  background: var(--vic-bg-card, var(--surface));
+}
+
+.military-slot-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.military-slot-head h4 {
+  font-size: var(--text-sm);
+}
+
+.military-slot-head img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  background: transparent;
+}
+
+.military-slot-tiers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.military-tier-item {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid var(--vic-border-subtle, var(--line));
+  border-radius: 5px;
+  background: var(--vic-bg-pill, var(--chip-bg));
+  color: var(--vic-text-primary, var(--ink));
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: none;
+  transition: border-color .14s ease, background-color .14s ease;
+}
+
+.military-tier-item:hover {
+  border-color: var(--vic-border-accent, var(--accent));
+}
+
+.military-tier-item.is-selected {
+  border-color: var(--vic-border-accent, var(--accent));
+  background: color-mix(in srgb, var(--vic-accent, var(--accent)) 18%, var(--vic-bg-pill, var(--chip-bg)));
+  box-shadow: none;
+}
+
+.military-tier-top {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 6px;
+  align-items: center;
+}
+
+.military-tier-top img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  background: transparent;
+}
+
+.military-tier-top strong {
+  display: block;
+  font-size: var(--text-xs);
+  line-height: 1.25;
+}
+
+.military-tier-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.military-tier-tech .pill {
+  font-size: 11px;
+  padding: 2px 7px;
+  line-height: 1.3;
+  max-width: 100%;
+  height: auto;
+  min-height: 20px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  box-sizing: border-box;
+}
+
+.military-tier-icon-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  align-items: center;
+}
+
+.military-icon-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: var(--text-xs);
+  white-space: nowrap;
+}
+
+.military-icon-stat .military-stat-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.military-icon-stat-label {
+  color: var(--vic-text-muted, var(--muted));
+  font-size: 11px;
+}
+
+.military-utility-detail-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+  gap: 8px;
+}
+
+.military-utility-toggle {
+  display: grid;
+  align-content: start;
+  gap: 7px;
+  padding: 10px;
+  border: 1px solid var(--vic-border-subtle, var(--line));
+  border-radius: 5px;
+  background: var(--vic-bg-pill, var(--chip-bg));
+  color: var(--vic-text-primary, var(--ink));
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: none;
+  transition: border-color .14s ease, background-color .14s ease;
+}
+
+.military-utility-toggle:hover {
+  border-color: var(--vic-border-accent, var(--accent));
+}
+
+.military-utility-toggle.is-selected {
+  border-color: var(--vic-border-accent, var(--accent));
+  background: color-mix(in srgb, var(--vic-accent, var(--accent)) 18%, var(--vic-bg-pill, var(--chip-bg)));
+  box-shadow: none;
+}
+
+.military-utility-detail-head {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  gap: 8px;
+  align-items: start;
+}
+
+.military-utility-detail-head img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  background: transparent;
+}
+
+.military-utility-detail-head p {
+  margin-top: 2px;
+  color: var(--vic-text-muted, var(--muted));
+  font-size: var(--text-xs);
+}
+
+/* 次要信息分级区 */
+.military-secondary-panel {
+  display: grid;
+  gap: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--vic-border-subtle, var(--line));
+}
+
+.military-secondary-panel > h3 {
+  font-size: var(--text-sm);
+  color: var(--vic-text-muted, var(--muted));
+  font-weight: 600;
+}
+
+.military-source-file {
+  color: var(--vic-text-muted, var(--muted));
+  font-size: var(--text-xs);
+  overflow-wrap: anywhere;
+}
+
+.military-general-stage {
+  display: grid;
+  gap: 16px;
+}
+
+.military-notice-card {
+  padding: 16px 18px;
+  border: 1px solid var(--vic-border-accent, var(--accent));
+  border-radius: 6px;
+  background: var(--vic-bg-card, var(--surface));
+}
+
+.military-notice-card h2 {
+  margin: 0 0 6px;
+  font-size: var(--text-lg);
+}
+
+.military-notice-card p {
+  margin: 0;
+  color: var(--vic-text-muted, var(--muted));
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+
+.military-roadmap-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.military-roadmap-card {
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+  border: 1px solid var(--vic-border-subtle, var(--line));
+  border-radius: 6px;
+  background: var(--vic-bg-card, var(--surface));
+}
+
+.military-roadmap-card header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.military-roadmap-card header .tag {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.military-roadmap-card h3 {
+  margin: 0;
+  font-size: var(--text-md);
+}
+
+.military-roadmap-card p {
+  margin: 0;
+  color: var(--vic-text-muted, var(--muted));
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+.military-roadmap-notes {
+  display: grid;
+  gap: 6px;
+  padding: 12px 14px;
+  border: 1px dashed var(--vic-border-subtle, var(--line));
+  border-radius: 6px;
+  color: var(--vic-text-muted, var(--muted));
+  font-size: var(--text-sm);
+}
+
+.military-roadmap-notes p {
+  margin: 0;
+}
+
+/* 陆军同组兵种横向对比表 */
+.military-compare-table-wrap {
+  width: 100%;
+  box-sizing: border-box;
+  overflow-x: auto;
+  border: 1px solid var(--vic-border-subtle, var(--line));
+  border-radius: 6px;
+  background: var(--vic-bg-card, var(--surface));
+}
+
+.military-compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.military-compare-table th,
+.military-compare-table td {
+  padding: 8px 10px;
+  text-align: left;
+  border-bottom: 1px solid color-mix(in srgb, var(--vic-border-subtle, var(--line)) 55%, transparent);
+  vertical-align: middle;
+}
+
+.military-compare-table th {
+  color: var(--vic-text-muted, var(--muted));
+  font-size: var(--text-xs);
+  font-weight: 600;
+  background: var(--vic-bg-pill, var(--chip-bg));
+  white-space: nowrap;
+}
+
+.military-compare-table th.is-num,
+.military-compare-table td.is-num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.military-compare-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.military-compare-table tbody tr[data-combat-unit-jump] {
+  cursor: pointer;
+  transition: background-color .14s ease;
+}
+
+.military-compare-table tbody tr[data-combat-unit-jump]:hover {
+  background: var(--vic-bg-hover, var(--surface-raised));
+}
+
+.military-compare-table tbody tr.is-current {
+  background: color-mix(in srgb, var(--vic-accent, var(--accent)) 14%, transparent);
+  box-shadow: inset 3px 0 0 var(--vic-accent, var(--accent));
+}
+
+.military-compare-unit {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.military-compare-unit img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  background: transparent;
+}
+
+.military-empty,
+.military-empty-inline,
+.military-muted {
+  color: var(--vic-text-muted, var(--muted));
+}
+
+.military-no-upkeep {
+  font-size: var(--text-xs);
+  opacity: 0.78;
+}
+
+.entity-badge-ship {
+  width: 34px;
+  height: 18px;
+  object-fit: contain;
+}
+
+@media (min-width: 1840px) {
+  .military-slot-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1260px) {
+  .military-ship-workspace {
+    grid-template-columns: 1fr;
+  }
+  .military-ship-stats-aside {
+    order: -1;
+    position: static;
+  }
+  .military-ship-stats-aside .military-ship-kpi-grid,
+  .military-ship-stats-aside .military-ship-secondary-grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  }
+}
+
+@media (max-width: 1060px) {
+  .military-groups.is-mob-two-col {
+    grid-template-columns: 1fr;
+  }
+  .military-groups.is-mob-two-col > .military-group-section {
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+}
+
+@media (max-width: 1120px) {
+  body.detail-page[data-view="military"] .results {
+    display: none;
+  }
+  body.detail-page[data-view="military"] .detail {
+    position: relative;
+    inset: auto;
+    width: auto;
+    padding: 18px;
+  }
+}
+
+@media (max-width: 680px) {
+  body[data-view="military"] .layout {
+    padding-top: 0;
+  }
+  .military-shell {
+    padding: 14px 12px 32px;
+  }
+  .military-detail-head.is-ship-head .military-ship-detail-silhouette {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+  }
+  .military-slot-tiers {
+    grid-template-columns: 1fr;
+  }
+}

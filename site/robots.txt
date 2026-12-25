@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /*?*version=
+
+Sitemap: https://www.vic3database.org/sitemap.xml

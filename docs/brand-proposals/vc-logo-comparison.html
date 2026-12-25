@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>VC 标识配色对比</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 46px; background: #E9E6DE; color: #233137; font-family: "Microsoft YaHei", "Segoe UI", sans-serif; }
+    h1 { margin: 0 0 8px; font-size: 28px; }
+    .intro { margin: 0 0 30px; color: #53636A; font-size: 16px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .variant { background: #F8F6F1; padding: 26px; border: 1px solid #D0CEC5; border-radius: 10px; }
+    .variant h2 { margin: 0 0 5px; font-size: 19px; }
+    .variant p { margin: 0 0 20px; min-height: 40px; color: #657176; font-size: 14px; line-height: 1.45; }
+    .large { display: flex; justify-content: center; align-items: center; min-height: 240px; }
+    .large img { width: 220px; height: 220px; }
+    .sizes { display: flex; align-items: center; justify-content: center; gap: 18px; height: 84px; margin-top: 12px; border-top: 1px solid #DAD7CE; }
+    .sizes img:nth-child(1) { width: 64px; height: 64px; }
+    .sizes img:nth-child(2) { width: 32px; height: 32px; }
+    .sizes img:nth-child(3) { width: 16px; height: 16px; }
+    .labels { display: flex; justify-content: center; gap: 22px; color: #687377; font: 12px Consolas, monospace; }
+    .bar { display: flex; gap: 28px; align-items: center; margin-top: 26px; padding: 18px 24px; background: #251D22; color: #E9E4D8; border-radius: 8px; }
+    .bar img { width: 48px; height: 48px; }
+    .bar span { font-size: 13px; color: #CABEC0; }
+  </style>
+</head>
+<body>
+  <h1>VC 标识配色对比</h1>
+  <p class="intro">相同字形、相同布局；只改变颜色。下排模拟 64、32、16 像素。</p>
+  <div class="grid">
+    <div class="variant"><h2>主站现版</h2><p>深蓝底＋亮金字，作为对照。</p><div class="large"><img src="../../site/assets/brand/vicdata-icon.svg" alt="主站现版"></div><div class="sizes"><img src="../../site/assets/brand/vicdata-icon.svg" alt=""><img src="../../site/assets/brand/vicdata-icon.svg" alt=""><img src="../../site/assets/brand/vicdata-icon.svg" alt=""></div></div>
+    <div class="variant"><h2>暖白＋金</h2><p>象牙白底、深金字，明暗差异最直接。</p><div class="large"><img src="vc-ivory-gold.svg" alt="暖白加金"></div><div class="sizes"><img src="vc-ivory-gold.svg" alt=""><img src="vc-ivory-gold.svg" alt=""><img src="vc-ivory-gold.svg" alt=""></div></div>
+    <div class="variant"><h2>玻璃淡蓝＋金</h2><p>淡蓝玻璃底、深金字，水晶宫联想更明确。</p><div class="large"><img src="vc-glass-gold.svg" alt="玻璃淡蓝加金"></div><div class="sizes"><img src="vc-glass-gold.svg" alt=""><img src="vc-glass-gold.svg" alt=""><img src="vc-glass-gold.svg" alt=""></div></div>
+  </div>
+  <div class="bar"><img src="vc-ivory-gold.svg" alt="暖白版本在 VC 顶栏中"><span>暖白版本放在 VC 现有深色顶栏中的示意</span></div>
+</body>
+</html>

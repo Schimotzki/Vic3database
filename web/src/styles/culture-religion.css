@@ -1,0 +1,1289 @@
+/* ==========================================================================
+   Vic3 Database 2.x — Culture & Religion Boards & Detail Views
+   Strictly consumes --vic-* & --pdx-c* semantic tokens (DESIGN.md / DESIGN_LANGUAGE.md)
+   ========================================================================== */
+
+.v2-culture-board,
+.v2-culture-detail,
+.v2-religion-board,
+.v2-religion-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+/* ---------- Culture Board Split Layout (Aligned with Country Board) ---------- */
+
+.v2-culture-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(360px, 0.95fr);
+  gap: 14px;
+  align-items: start;
+  min-width: 0;
+}
+
+.v2-culture-split.is-list-only {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.v2-culture-map-pane {
+  position: sticky;
+  top: 66px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.v2-culture-map-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 9px 12px;
+  border: 1px solid var(--vic-border-subtle);
+  border-radius: var(--card-radius);
+  background: var(--vic-bg-card);
+  font-size: var(--text-sm);
+}
+
+.v2-culture-map-selected {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+.v2-culture-map-actions {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.v2-culture-map-actions .v2-link-btn {
+  color: var(--vic-text-primary);
+  border-color: var(--vic-border-subtle);
+  background: var(--vic-bg-pill);
+}
+
+.v2-culture-map-actions .v2-link-btn:hover {
+  border-color: var(--vic-border-accent);
+  background: var(--vic-bg-hover);
+}
+
+/* Fit 8192x3616 (2.26:1) map naturally inside left split pane without tall vertical ocean bands */
+.v2-culture-map-pane .v2-map-stage {
+  height: clamp(340px, 34vw, 500px);
+  min-height: 300px;
+}
+
+.v2-culture-list-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+/* ---------- Culture Filter Panel ---------- */
+
+.v2-culture-filter-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--vic-border-subtle);
+  border-radius: var(--card-radius);
+  background: var(--vic-bg-page);
+}
+
+.v2-culture-filter-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 280px));
+  gap: 10px 12px;
+}
+
+.v2-culture-filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.v2-culture-filter-field .v2-region-select:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+  border-style: dashed;
+  color: var(--vic-text-muted);
+}
+
+.v2-culture-filter-field label {
+  font-size: var(--text-xs);
+  color: var(--vic-text-muted);
+}
+
+.v2-culture-trees-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.v2-culture-trait-tree-section {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.v2-culture-trait-tree-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: var(--text-xs);
+  color: var(--vic-text-muted);
+}
+
+.v2-culture-trait-tree {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 152px;
+  overflow-y: auto;
+  padding: 8px;
+  border: 1px solid var(--vic-border-subtle);
+  border-radius: 6px;
+  background: var(--vic-bg-card);
+  scrollbar-width: thin;
+}
+
+.v2-culture-trait-group-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid color-mix(in srgb, var(--vic-border-subtle) 45%, transparent);
+}
+
+.v2-culture-trait-group-row:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.v2-culture-trait-parent {
+  display: flex;
+  align-items: center;
+}
+
+.v2-culture-trait-btn.is-group-root {
+  font-weight: 700;
+}
+
+.v2-culture-trait-children {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  padding-left: 10px;
+  margin-left: 4px;
+  border-left: 2px solid color-mix(in srgb, var(--vic-border-accent) 38%, var(--vic-border-subtle));
+}
+
+.v2-culture-trait-btn {
+  cursor: pointer;
+  transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease, opacity 0.14s ease;
+}
+
+.v2-culture-trait-btn:hover,
+.v2-culture-trait-btn:focus-visible {
+  filter: brightness(1.16);
+}
+
+.v2-culture-trait-btn.is-active {
+  box-shadow: 0 0 0 1px var(--vic-accent), inset 3px 0 0 var(--vic-accent);
+  color: #fff8ec;
+}
+
+/* ---------- Culture List Cards ---------- */
+
+.v2-culture-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 8px;
+  min-width: 0;
+}
+
+.v2-culture-card-grid.is-split-column {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.v2-culture-row {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px 10px 15px;
+  border: 1px solid var(--vic-border-subtle);
+  border-radius: var(--card-radius);
+  background: var(--vic-bg-card);
+  cursor: pointer;
+  min-width: 0;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.v2-culture-row::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  border-radius: var(--card-radius) 0 0 var(--card-radius);
+  background: var(--culture-color, var(--vic-accent));
+  opacity: 0.85;
+}
+
+.v2-culture-row:hover {
+  border-color: var(--vic-border-accent);
+  background: var(--vic-bg-hover);
+}
+
+.v2-culture-row.is-selected {
+  border-color: var(--vic-accent);
+  background: color-mix(in srgb, var(--vic-accent) 9%, var(--vic-bg-card));
+  box-shadow: inset 3px 0 0 var(--vic-accent);
+}
+
+.v2-culture-row-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+}
+
+.v2-culture-row-title-block {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.v2-culture-row-title-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  min-width: 0;
+}
+
+.v2-culture-row-name {
+  font-size: var(--text-base);
+  font-weight: 700;
+  color: var(--vic-text-primary);
+  line-height: 1.3;
+}
+
+.v2-culture-row-key {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--vic-text-muted);
+}
+
+.v2-culture-row-stats {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: var(--text-xs);
+  color: var(--vic-text-muted);
+}
+
+.v2-culture-row-stat strong {
+  color: var(--vic-num-base);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.v2-culture-row-regions {
+  font-size: var(--text-xs);
+  color: var(--vic-text-muted);
+  line-height: 1.4;
+}
+
+.v2-culture-row-regions-label {
+  color: color-mix(in srgb, var(--vic-text-muted) 78%, var(--vic-text-primary));
+  font-weight: 600;
+}
+
+.v2-culture-row-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+
+.v2-culture-detail-btn {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 28px;
+  padding: 0 9px;
+  border: 1px solid var(--vic-border-subtle);
+  border-radius: 5px;
+  background: var(--vic-bg-pill);
+  color: var(--vic-text-primary);
+  font-size: var(--text-xs);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.v2-culture-detail-btn:hover {
+  border-color: var(--vic-accent);
+  background: color-mix(in srgb, var(--vic-accent) 16%, var(--vic-bg-card));
+}
+
+/* ---------- Culture Detail View ---------- */
+
+.v2-culture-detail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.v2-culture-detail-identity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 1 1 280px;
+}
+
+.v2-culture-color-block {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  border-radius: 7px;
+  border: 1px solid rgba(240, 234, 220, 0.38);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.35);
+}
+
+.v2-culture-detail .v2-color-swatch,
+.v2-culture-board .v2-color-swatch,
+.v2-religion-detail .v2-color-swatch {
+  border: 1px solid rgba(240, 234, 220, 0.42);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.35);
+}
+
+.v2-culture-detail-title-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.v2-culture-detail-title-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.v2-culture-detail-title-line h1 {
+  margin: 0;
+  font-size: var(--text-title);
+  line-height: 1.25;
+}
+
+.v2-culture-hero-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.v2-culture-summary-bar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding-top: 12px;
+  border-top: 1px solid color-mix(in srgb, var(--vic-border-subtle) 80%, transparent);
+}
+
+.v2-culture-summary-cell {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 0 14px;
+  border-right: 1px solid color-mix(in srgb, var(--vic-border-subtle) 65%, transparent);
+  min-width: 0;
+}
+
+.v2-culture-summary-cell:first-child {
+  padding-left: 0;
+}
+
+.v2-culture-summary-cell:last-child {
+  padding-right: 0;
+  border-right: none;
+}
+
+.v2-culture-summary-label {
+  font-size: var(--text-xs);
+  color: var(--vic-text-muted);
+  line-height: 1.25;
+}
+
+.v2-culture-summary-value {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  font-size: var(--text-base);
+  font-weight: 700;
+  color: var(--vic-num-base);
+  font-variant-numeric: tabular-nums;
+}
+
+.v2-culture-kpi-value {
+  font-size: var(--text-base);
+  font-weight: 700;
+  color: var(--vic-num-base);
+  font-variant-numeric: tabular-nums;
+}
+
+.v2-detail-field-table {
+  display: grid;
+  grid-template-columns: minmax(150px, 200px) minmax(0, 1fr);
+  border: 1px solid var(--vic-border-subtle);
+  border-radius: var(--card-radius);
+  overflow: hidden;
+  background: var(--vic-bg-card);
+}
+
+.v2-detail-field-label {
+  display: flex;
+  align-items: flex-start;
+  padding: 12px 14px;
+  background: var(--vic-bg-page);
+  color: var(--vic-text-muted);
+  font-size: var(--text-sm);
+  line-height: 26px;
+  border-bottom: 1px solid color-mix(in srgb, var(--vic-border-subtle) 65%, transparent);
+  border-right: 1px solid color-mix(in srgb, var(--vic-border-subtle) 65%, transparent);
+}
+
+.v2-detail-field-value {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 12px 14px;
+  color: var(--vic-text-primary);
+  font-size: var(--text-sm);
+  line-height: 26px;
+  border-bottom: 1px solid color-mix(in srgb, var(--vic-border-subtle) 65%, transparent);
+  min-width: 0;
+}
+
+.v2-detail-field-label.is-last,
+.v2-detail-field-value.is-last {
+  border-bottom: none;
+}
+
+.v2-same-tradition-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.v2-same-tradition-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px;
+  border: 1px solid color-mix(in srgb, var(--vic-border-subtle) 65%, transparent);
+  border-radius: 6px;
+  background: var(--vic-bg-page);
+}
+
+.v2-culture-tradition-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px solid color-mix(in srgb, var(--vic-border-subtle) 55%, transparent);
+}
+
+.v2-starting-obsession-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.v2-starting-obsession-entry {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.v2-starting-obsession-inline {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.v2-starting-obsession-refs {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.v2-source-loc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: var(--text-xs);
+  color: var(--vic-text-muted);
+  line-height: 1.5;
+}
+
+.v2-source-loc-line code {
+  color: var(--vic-text-primary);
+  font-size: 12px;
+  word-break: break-all;
+}
+
+.v2-starting-obsession-script {
+  max-width: 100%;
+}
+
+.v2-starting-obsession-source {
+  font-size: var(--text-xs);
+  color: var(--vic-text-muted);
+  line-height: 1.4;
+}
+
+/* ---------- Religion Board & Detail ---------- */
+
+.v2-religion-board {
+  gap: 10px;
+}
+
+.v2-religion-board .v2-religion-header {
+  padding: 12px 16px;
+}
+
+.v2-religion-board .v2-detail-map-card {
+  gap: 6px;
+  padding: 10px 14px;
+}
+
+.v2-religion-board .v2-religion-list-shell {
+  gap: 12px;
+  padding: 12px 14px;
+}
+
+.v2-religion-board .v2-religion-list-toolbar {
+  padding-bottom: 10px;
+}
+
+.v2-religion-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.v2-religion-header h1 {
+  margin: 0;
+  font-size: var(--text-title);
+  line-height: 1.25;
+}
+
+.v2-religion-header p {
+  margin: 4px 0 0;
+  font-size: var(--text-sm);
+  color: var(--vic-text-muted);
+}
+
+.v2-religion-parent-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--vic-border-subtle);
+  border-radius: var(--card-radius);
+  background: var(--vic-bg-card);
+}
+
+.v2-religion-parent-title {
+  margin: 0;
+  padding-bottom: 8px;
+  border-bottom: 1px solid color-mix(in srgb, var(--vic-border-accent) 45%, var(--vic-border-subtle));
+  font-size: var(--text-lg);
+  color: var(--vic-text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.v2-religion-heritage-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.v2-religion-heritage-title {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--vic-text-muted);
+  letter-spacing: 0.02em;
+}
+
+.v2-religion-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+  gap: 10px;
+}
+
+.v2-religion-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 14px 12px 16px;
+  border: 1px solid color-mix(in srgb, var(--religion-color, var(--vic-border-subtle)) 32%, var(--vic-border-subtle));
+  border-radius: var(--card-radius);
+  background: color-mix(in srgb, var(--religion-color, var(--vic-accent)) 9%, var(--vic-bg-page));
+  color: var(--vic-text-primary);
+  text-align: left;
+  cursor: pointer;
+  min-width: 0;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.v2-religion-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  border-radius: var(--card-radius) 0 0 var(--card-radius);
+  background: var(--religion-color, var(--vic-accent));
+}
+
+.v2-religion-card:hover,
+.v2-religion-card:focus-visible {
+  border-color: var(--religion-color, var(--vic-accent));
+  background: color-mix(in srgb, var(--religion-color, var(--vic-accent)) 16%, var(--vic-bg-hover));
+}
+
+.v2-religion-icon {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  object-fit: contain;
+}
+
+.v2-religion-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.v2-religion-card-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+}
+
+.v2-religion-card-title-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.v2-religion-rank-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 4px;
+  border: 1px solid color-mix(in srgb, var(--vic-border-accent) 55%, var(--vic-border-subtle));
+  background: color-mix(in srgb, var(--vic-accent) 14%, var(--vic-bg-card));
+  color: var(--vic-accent);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.v2-religion-card-name {
+  font-size: var(--text-base);
+  font-weight: 700;
+  color: var(--vic-text-primary);
+  line-height: 1.3;
+}
+
+.v2-religion-card-key {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--vic-text-muted);
+  line-height: 1.2;
+}
+
+.v2-religion-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  font-size: var(--text-xs);
+  color: var(--vic-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.v2-religion-card-meta strong {
+  color: var(--vic-num-base);
+  font-weight: 600;
+}
+
+/* Religion Detail Page */
+
+.v2-religion-detail-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 16px 18px 16px 22px;
+  border: 1px solid color-mix(in srgb, var(--religion-color, var(--vic-border-subtle)) 38%, var(--vic-border-subtle));
+  border-radius: var(--card-radius);
+  background: color-mix(in srgb, var(--religion-color, var(--vic-accent)) 9%, var(--vic-bg-card));
+}
+
+.v2-religion-detail-hero::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 5px;
+  border-radius: var(--card-radius) 0 0 var(--card-radius);
+  background: var(--religion-color, var(--vic-accent));
+}
+
+.v2-religion-detail-identity {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.v2-religion-detail-icon {
+  width: 56px;
+  height: 56px;
+  flex: 0 0 56px;
+  object-fit: contain;
+}
+
+.v2-religion-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.v2-religion-detail-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+  border: 1px solid var(--vic-border-subtle);
+  border-radius: var(--card-radius);
+  background: var(--vic-bg-card);
+  min-width: 0;
+}
+
+.v2-religion-detail-section.is-full {
+  grid-column: 1 / -1;
+}
+
+.v2-religion-kpi-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.v2-religion-kpi-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: var(--text-sm);
+  color: var(--vic-text-muted);
+}
+
+.v2-religion-kpi-meta strong {
+  color: var(--vic-num-base);
+  font-weight: 700;
+}
+
+.v2-religion-entities-wrap {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+.v2-religion-entities-wrap.is-compact-pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.v2-religion-detail-section h2 {
+  margin: 0;
+  font-size: var(--text-base);
+  color: var(--vic-text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.v2-religion-flavor-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.v2-religion-flavor-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid color-mix(in srgb, var(--vic-border-subtle) 80%, transparent);
+  border-radius: 7px;
+  background: var(--vic-bg-page);
+}
+
+.v2-religion-flavor-top {
+  display: grid;
+  grid-template-columns: minmax(190px, 240px) minmax(0, 1fr);
+  align-items: center;
+  gap: 10px 14px;
+}
+
+.v2-religion-flavor-name-col {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.v2-religion-flavor-traits-col {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.v2-religion-flavor-subrow {
+  display: grid;
+  grid-template-columns: minmax(190px, 240px) minmax(0, 1fr);
+  align-items: start;
+  gap: 8px 14px;
+  padding-top: 8px;
+  border-top: 1px solid color-mix(in srgb, var(--vic-border-subtle) 45%, transparent);
+}
+
+.v2-religion-flavor-sublabel {
+  font-size: var(--text-xs);
+  color: var(--vic-text-muted);
+  line-height: 26px;
+}
+
+.v2-religion-flavor-countries {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.v2-religion-flavor-script {
+  padding-top: 2px;
+}
+
+.v2-religion-list-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.v2-religion-list-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid color-mix(in srgb, var(--vic-border-subtle) 80%, transparent);
+}
+
+.v2-religion-hierarchy-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.v2-religion-list-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.v2-religion-split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(460px, 1.1fr);
+  gap: 14px;
+  align-items: start;
+  min-width: 0;
+}
+
+.v2-religion-split.is-list-only {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.v2-religion-map-pane {
+  position: sticky;
+  top: 66px;
+  min-width: 0;
+}
+
+@media (max-width: 1199px) {
+  .v2-religion-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .v2-religion-map-pane {
+    position: static;
+  }
+}
+
+/* Keep single-world 8192x3616 (2.26:1) map crisp and compact so first-fold shows cards below */
+.v2-religion-map-frame {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.v2-religion-map-frame .v2-map-stage {
+  aspect-ratio: 8192 / 3616;
+  height: auto;
+  min-height: 200px;
+  max-height: 310px;
+}
+
+.v2-religion-trait-tip-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: var(--text-xs);
+  line-height: 1.5;
+  min-width: 210px;
+}
+
+.v2-religion-trait-tip-approval {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.v2-religion-trait-tip-mods {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.v2-religion-trait-tip-mods li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.v2-religion-trait-tip-mods li > span {
+  font-weight: 400;
+  color: var(--vic-text-primary);
+}
+
+.v2-religion-trait-tip-mods strong.is-pos {
+  color: var(--vic-positive);
+}
+
+.v2-religion-trait-tip-mods strong.is-neg {
+  color: var(--vic-negative);
+}
+
+/* ---------- Inline Mini Chips (Culture Row Religion & Goods) ---------- */
+
+.v2-mini-rel-chip,
+.v2-mini-good-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 5px;
+  border: 1px solid var(--vic-border-subtle);
+  background: var(--vic-bg-pill);
+  color: var(--vic-text-primary);
+  font-size: 12px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.v2-mini-rel-chip img,
+.v2-mini-good-chip img {
+  height: 15px;
+  width: auto;
+  max-width: 24px;
+  object-fit: contain;
+}
+
+.v2-mini-good-chip.is-obsession {
+  border-color: rgba(224, 162, 92, 0.52);
+  background: rgba(217, 152, 90, 0.2);
+  color: color-mix(in srgb, #f0b878 55%, #f7f1e6);
+}
+
+.v2-mini-good-chip.is-starting-obsession {
+  border-color: rgba(216, 186, 100, 0.56);
+  background: rgba(207, 177, 94, 0.22);
+  color: color-mix(in srgb, #e6ca75 55%, #f7f1e6);
+}
+
+.v2-mini-good-chip.is-taboo {
+  border-color: rgba(226, 118, 108, 0.58);
+  background: rgba(214, 116, 106, 0.22);
+  color: color-mix(in srgb, #f09086 58%, #fbeee9);
+}
+
+/* ---------- Detail Embedded Map Card & Collapsible Pill Lists ---------- */
+
+.v2-detail-map-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.v2-detail-map-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.v2-detail-map-card .v2-map-stage {
+  height: clamp(300px, 31vw, 460px);
+  min-height: 240px;
+}
+
+.v2-religion-board .v2-religion-map-frame .v2-map-stage,
+.v2-religion-detail .v2-religion-map-frame .v2-map-stage {
+  aspect-ratio: 8192 / 3616;
+  height: auto;
+  min-height: 200px;
+  max-height: 310px;
+}
+
+.v2-collapsible-pill-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.v2-expand-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--vic-border-subtle);
+  border-radius: 5px;
+  background: var(--vic-bg-pill);
+  color: var(--vic-text-primary);
+  font-size: var(--text-xs);
+  cursor: pointer;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.v2-expand-toggle-btn:hover {
+  border-color: var(--vic-border-accent);
+  background: var(--vic-bg-hover);
+}
+
+.v2-segmented-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border: 1px solid var(--vic-border-subtle);
+  border-radius: 6px;
+  background: var(--vic-bg-page);
+  gap: 2px;
+}
+
+.v2-segmented-btn {
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--vic-text-muted);
+  font-size: var(--text-xs);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.v2-segmented-btn:hover {
+  color: var(--vic-text-primary);
+}
+
+.v2-segmented-btn.is-active {
+  border-color: var(--vic-border-accent);
+  background: color-mix(in srgb, var(--vic-accent) 18%, var(--vic-bg-card));
+  color: var(--vic-text-primary);
+  font-weight: 600;
+}
+
+.v2-religion-card.is-highlighted {
+  border-color: var(--religion-color, var(--vic-accent));
+  background: color-mix(in srgb, var(--religion-color, var(--vic-accent)) 16%, var(--vic-bg-hover));
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1120px) {
+  .v2-culture-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .v2-culture-map-pane {
+    position: static;
+  }
+
+  .v2-culture-trees-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .v2-culture-card-grid.is-split-column {
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .v2-desktop-only-hint {
+    display: none;
+  }
+
+  .v2-religion-detail-hero {
+    padding: 12px 14px 12px 16px;
+    gap: 10px;
+  }
+
+  .v2-religion-detail-identity {
+    flex-wrap: wrap;
+    gap: 8px 10px;
+    width: 100%;
+  }
+
+  .v2-religion-detail-identity > .v2-btn-secondary {
+    margin-right: 100%;
+  }
+
+  .v2-religion-detail-icon {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+  }
+
+  .v2-detail-field-table {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .v2-detail-field-label {
+    border-right: none;
+    border-bottom: none;
+    padding-bottom: 2px;
+    font-size: var(--text-xs);
+  }
+
+  .v2-detail-field-value {
+    padding-top: 2px;
+  }
+
+  .v2-religion-detail-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .v2-religion-detail-section.is-taboo-card {
+    grid-column: 1 / -1;
+  }
+
+  .v2-religion-entities-wrap.is-compact-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .v2-culture-summary-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 0;
+  }
+
+  .v2-culture-summary-cell:nth-child(2n) {
+    border-right: none;
+  }
+
+  .v2-culture-summary-cell:nth-child(2n + 1) {
+    padding-left: 0;
+  }
+
+  .v2-religion-flavor-top,
+  .v2-religion-flavor-subrow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  .v2-culture-card-grid,
+  .v2-culture-card-grid.is-split-column,
+  .v2-religion-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .v2-culture-map-pane .v2-map-stage {
+    height: 230px;
+    min-height: 210px;
+  }
+}

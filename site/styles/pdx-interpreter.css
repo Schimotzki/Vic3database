@@ -1,0 +1,745 @@
+/* Paradox script interpreter v2 — rules: docs/DESIGN_LANGUAGE.md */
+:root {
+  --pdx-c1: 217, 128, 106;
+  --pdx-c2: 127, 176, 138;
+  --pdx-c3: 217, 152, 90;
+  --pdx-c4: 207, 177, 94;
+  --pdx-c5: 143, 149, 224;
+  --pdx-c6: 98, 180, 189;
+  --pdx-c7: 126, 182, 220;
+  --pdx-c8: 154, 166, 90;
+  --pdx-c9: 181, 139, 189;
+  --pdx-c10: 199, 154, 169;
+  --pdx-c11: 185, 174, 150;
+  --pdx-warm-white: 238, 232, 221;
+  --pdx-pos: #8fd196;
+  --pdx-neg: #eb8c83;
+  --pdx-neutral: #eee8dd;
+}
+
+/* ── card skeleton C: two-column table ── */
+.pdx-card {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  container-type: inline-size;
+  position: relative;
+  margin-top: 8px;
+  border: 1px solid rgba(200, 164, 91, 0.24);
+  border-radius: 8px;
+  background: rgba(34, 36, 35, 0.78);
+  overflow: hidden;
+}
+
+.pdx-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  padding: 6px 8px;
+  border-bottom: 1px solid rgba(200, 164, 91, 0.16);
+  background: rgba(24, 32, 36, 0.56);
+}
+
+.pdx-tool-sep {
+  width: 1px;
+  height: 18px;
+  margin: 0 4px;
+  background: rgba(200, 164, 91, 0.28);
+}
+
+.pdx-tool {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.pdx-tool:hover {
+  color: var(--ink);
+  background: rgba(200, 164, 91, 0.14);
+}
+
+.pdx-tool.is-active {
+  color: var(--accent);
+  border-color: rgba(200, 164, 91, 0.5);
+  background: rgba(200, 164, 91, 0.16);
+}
+
+.pdx-tool.is-copied {
+  color: var(--pdx-pos);
+  border-color: rgba(143, 209, 150, 0.5);
+}
+
+.pdx-tool:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.pdx-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 17px;
+  height: 17px;
+}
+
+.pdx-ico svg {
+  display: block;
+  width: 17px;
+  height: 17px;
+}
+
+.pdx-rows {
+  display: grid;
+  min-width: 0;
+}
+
+.pdx-row {
+  display: grid;
+  /* first column only has to fit the longest label (可获得条件, 5 characters at 16px) */
+  grid-template-columns: calc(5em + 32px) minmax(0, 1fr);
+  min-width: 0;
+  font-size: 16px;
+  border-top: 1px solid rgba(200, 164, 91, 0.14);
+}
+
+.pdx-row:first-child {
+  border-top: 0;
+}
+
+.pdx-row-label {
+  min-width: 0;
+  padding: 10px 14px 10px 16px;
+  font-size: 16px;
+  white-space: nowrap;
+  border-right: 1px solid rgba(200, 164, 91, 0.14);
+  background: rgba(24, 32, 36, 0.42);
+  color: var(--accent);
+  font-family: var(--font-ui);
+  font-weight: 700;
+  line-height: 1.9;
+}
+
+.pdx-card-wide-label .pdx-row {
+  grid-template-columns: calc(8.5em + 32px) minmax(0, 1fr);
+}
+
+.pdx-card-wide-label .pdx-row-label {
+  white-space: normal;
+  line-height: 1.55;
+}
+
+.pdx-row-body {
+  container-type: inline-size;
+  min-width: 0;
+  padding: 10px 14px;
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+.pdx-view {
+  display: none;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.pdx-card[data-pdx-view="plain"] .pdx-view-plain,
+.pdx-card[data-pdx-view="annotated"] .pdx-view-annotated,
+.pdx-card[data-pdx-view="raw"] .pdx-view-raw {
+  display: block;
+}
+
+/* ── condition tree ── */
+.pdx-condition-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.pdx-condition-item {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.pdx-condition-item.is-group > .pdx-condition-list {
+  margin: 4px 0 2px 8px;
+  padding-left: 12px;
+  border-left: 2px solid rgba(200, 164, 91, 0.28);
+}
+
+.pdx-condition-item.is-group .pdx-condition-item.is-group .pdx-condition-item.is-group > .pdx-condition-list {
+  margin-left: 4px;
+  padding-left: 8px;
+}
+
+.pdx-condition-item.is-group.is-or > .pdx-condition-list {
+  border-left-color: rgba(110, 182, 214, 0.45);
+}
+
+.pdx-condition-item.is-group.is-neg > .pdx-condition-list {
+  border-left-color: rgba(235, 140, 131, 0.45);
+}
+
+.pdx-condition-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.pdx-bullet {
+  flex: 0 0 auto;
+  width: 5px;
+  height: 5px;
+  margin-top: 0.82em;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.8;
+}
+
+.pdx-condition-item.is-neg > .pdx-condition-line .pdx-bullet {
+  background: var(--pdx-neg);
+}
+
+.pdx-condition-item.is-muted > .pdx-condition-line {
+  color: var(--muted);
+}
+
+.pdx-badge {
+  flex: 0 0 auto;
+  margin-top: 0.42em;
+  padding: 1px 6px;
+  border: 1px solid rgba(200, 164, 91, 0.42);
+  border-radius: 4px;
+  background: rgba(200, 164, 91, 0.14);
+  color: var(--accent);
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.pdx-badge.is-or {
+  border-color: rgba(110, 182, 214, 0.5);
+  background: rgba(110, 182, 214, 0.15);
+  color: #a6def5;
+}
+
+.pdx-badge.is-neg {
+  border-color: rgba(235, 140, 131, 0.5);
+  background: rgba(235, 140, 131, 0.15);
+  color: #f3b3ac;
+}
+
+.pdx-condition-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* company levels are almost always 5 (and counts 2): any other number is underlined */
+.pdx-num-special {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--accent);
+}
+
+.pdx-scope-label {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* ── entity pill (docs/DESIGN_LANGUAGE.md §1–§3) ── */
+.pdx-pill {
+  --pdx-rgb: var(--pdx-c11);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  max-width: 100%;
+  margin: 0 1px;
+  padding: 0 8px;
+  border: 1px solid rgba(var(--pdx-rgb), 0.37);
+  border-radius: 5px;
+  background: rgba(var(--pdx-rgb), 0.16);
+  color: color-mix(in srgb, rgb(var(--pdx-rgb)) 55%, rgb(var(--pdx-warm-white)));
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  vertical-align: middle;
+  position: relative;
+  top: -1.5px;
+  white-space: nowrap;
+}
+
+.pdx-pill-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+a.pdx-pill:hover {
+  background: rgba(var(--pdx-rgb), 0.28);
+  border-color: rgba(var(--pdx-rgb), 0.7);
+  color: #fff8e6;
+}
+
+.pdx-c1 { --pdx-rgb: var(--pdx-c1); }
+.pdx-c2 { --pdx-rgb: var(--pdx-c2); }
+.pdx-c3 { --pdx-rgb: var(--pdx-c3); }
+.pdx-c4 { --pdx-rgb: var(--pdx-c4); }
+.pdx-c5 { --pdx-rgb: var(--pdx-c5); }
+.pdx-c6 { --pdx-rgb: var(--pdx-c6); }
+.pdx-c7 { --pdx-rgb: var(--pdx-c7); }
+.pdx-c8 { --pdx-rgb: var(--pdx-c8); }
+.pdx-c9 { --pdx-rgb: var(--pdx-c9); }
+.pdx-c10 { --pdx-rgb: var(--pdx-c10); }
+.pdx-c11 { --pdx-rgb: var(--pdx-c11); }
+
+/* icons sit directly on the pill; wide ship icons keep their ratio at the same height */
+.pdx-pill img,
+.pdx-pill .pdx-ico-img {
+  display: block;
+  height: 19px;
+  width: auto;
+  max-width: 76px;
+  object-fit: contain;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+.pdx-tag {
+  font-family: "Cascadia Mono", Consolas, "Courier New", monospace;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  opacity: 0.92;
+}
+
+.pdx-token {
+  display: inline-block;
+  max-width: 100%;
+  padding: 0 5px;
+  border: 1px solid rgba(238, 232, 221, 0.18);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ink);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.pdx-code {
+  display: inline-block;
+  max-width: 100%;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.35);
+  color: var(--muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  vertical-align: baseline;
+}
+
+.pdx-muted {
+  color: var(--muted);
+}
+
+/* ── annotated + raw views ── */
+.pdx-raw,
+.pdx-annot-src {
+  max-width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid rgba(200, 164, 91, 0.2);
+  border-radius: 6px;
+  background: rgba(16, 18, 19, 0.92);
+  color: var(--ink-muted, var(--muted));
+  font-family: "Cascadia Mono", Consolas, "Courier New", monospace;
+  font-size: 12px;
+  line-height: 1.55;
+  overflow: auto;
+}
+
+.pdx-raw {
+  max-height: 420px;
+}
+
+.pdx-src-line {
+  display: flex;
+  gap: 10px;
+  white-space: pre;
+}
+
+.pdx-src-line > i {
+  flex: 0 0 auto;
+  min-width: 2.2em;
+  color: rgba(184, 173, 160, 0.5);
+  font-style: normal;
+  text-align: right;
+  user-select: none;
+}
+
+.pdx-annot {
+  display: grid;
+  gap: 8px;
+}
+
+.pdx-annot-row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 10px;
+  align-items: start;
+}
+
+.pdx-annot-note {
+  min-width: 0;
+}
+
+/* the detail panel is narrow: stack source above its explanation instead of clipping the code */
+@container (max-width: 760px) {
+  .pdx-annot-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+    padding-bottom: 6px;
+    border-bottom: 1px dashed rgba(200, 164, 91, 0.16);
+  }
+}
+
+/* ── W2 weight cards ── */
+.pdx-weight {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.pdx-weight-base,
+.pdx-weight-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 10px;
+  min-width: 0;
+}
+
+.pdx-weight-value {
+  flex: 0 1 auto;
+  max-width: 100%;
+  font-size: 17px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.pdx-weight-value.is-pos { color: var(--pdx-pos); }
+.pdx-weight-value.is-neg { color: var(--pdx-neg); }
+.pdx-weight-value.is-neutral { color: var(--pdx-neutral); }
+
+.pdx-weight-name {
+  min-width: 0;
+  color: var(--ink);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.pdx-weight-card {
+  min-width: 0;
+  max-width: 100%;
+  padding: 8px 12px 8px;
+  border: 1px solid rgba(238, 232, 221, 0.12);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.pdx-weight-card > .pdx-condition-list {
+  margin-top: 2px;
+}
+
+.pdx-weight-subs {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.pdx-weight-subs > li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  min-width: 0;
+}
+
+/* ── name variants ── */
+.pdx-variants {
+  display: grid;
+  gap: 8px;
+}
+
+.pdx-variant {
+  padding: 8px 12px;
+  border: 1px solid rgba(238, 232, 221, 0.12);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.pdx-variant-name {
+  color: var(--ink);
+  font-weight: 800;
+}
+
+/* English labels are longer than the 5-character Chinese ones: give them room and let them wrap */
+html:not([lang^="zh"]) .pdx-row {
+  grid-template-columns: 10.5em minmax(0, 1fr);
+}
+
+html:not([lang^="zh"]) .pdx-card-wide-label .pdx-row {
+  grid-template-columns: 11.5em minmax(0, 1fr);
+}
+
+html:not([lang^="zh"]) .pdx-row-label {
+  white-space: normal;
+}
+
+/* Narrow detail panels (e.g. 3-column journal/event detail panes): stack wide labels & source code views so content/code uses 100% card width */
+@container (max-width: 720px) {
+  .pdx-card-wide-label .pdx-row,
+  html:not([lang^="zh"]) .pdx-card-wide-label .pdx-row,
+  .pdx-card[data-pdx-view="annotated"] .pdx-row,
+  .pdx-card[data-pdx-view="raw"] .pdx-row,
+  html:not([lang^="zh"]) .pdx-card[data-pdx-view="annotated"] .pdx-row,
+  html:not([lang^="zh"]) .pdx-card[data-pdx-view="raw"] .pdx-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pdx-card-wide-label .pdx-row-label,
+  .pdx-card[data-pdx-view="annotated"] .pdx-row-label,
+  .pdx-card[data-pdx-view="raw"] .pdx-row-label {
+    border-right: 0;
+    border-bottom: 1px solid rgba(200, 164, 91, 0.14);
+    padding: 6px 12px;
+    white-space: normal;
+  }
+
+  .pdx-card-wide-label .pdx-row-body,
+  .pdx-card[data-pdx-view="annotated"] .pdx-row-body,
+  .pdx-card[data-pdx-view="raw"] .pdx-row-body {
+    padding: 8px 12px;
+  }
+}
+
+.pdx-card-wide-label .pdx-pill {
+  min-height: 26px;
+  height: auto;
+  padding: 3px 8px;
+  white-space: normal;
+}
+
+.pdx-card-wide-label .pdx-pill-text {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  overflow-wrap: anywhere;
+  line-height: 1.28;
+}
+
+@container (max-width: 460px) {
+  .pdx-row,
+  .pdx-card-wide-label .pdx-row,
+  html:not([lang^="zh"]) .pdx-row,
+  html:not([lang^="zh"]) .pdx-card-wide-label .pdx-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pdx-row-label {
+    border-right: 0;
+    border-bottom: 1px solid rgba(200, 164, 91, 0.14);
+    padding: 6px 12px;
+  }
+
+  .pdx-row-body {
+    padding: 8px 10px;
+  }
+
+  .pdx-annot-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .pdx-row,
+  .pdx-card-wide-label .pdx-row,
+  html:not([lang^="zh"]) .pdx-row,
+  html:not([lang^="zh"]) .pdx-card-wide-label .pdx-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pdx-row-label {
+    border-right: 0;
+    border-bottom: 1px solid rgba(200, 164, 91, 0.14);
+    padding: 6px 12px;
+  }
+
+  .pdx-row-body {
+    padding: 8px 10px;
+  }
+
+  .pdx-annot-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ── prestige-good kind tag (company detail + list), next to the prestige good ── */
+/* keep the kind tag on the same line and centre as the prestige good it describes */
+.field-grid dd:has(> .tag-prestige-kind) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.pill.tag-prestige-kind {
+  margin: 0;
+  padding: 0 7px;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.pill.tag-prestige-kind.is-special {
+  color: #f3c6a0;
+  border-color: rgba(217, 152, 90, 0.5);
+  background: rgba(217, 152, 90, 0.16);
+}
+
+.pill.tag-prestige-kind.is-generic {
+  color: #cfc8b6;
+  border-color: rgba(185, 174, 150, 0.4);
+  background: rgba(185, 174, 150, 0.12);
+}
+
+/* ── compact card variant (dense grids/lists: variants, ideology weights, IG rules) ── */
+.pdx-card-compact {
+  margin-top: 6px;
+}
+
+.pdx-card-compact .pdx-toolbar {
+  display: flex;
+  align-items: center;
+  padding: 3px 8px;
+  gap: 2px;
+  min-height: 28px;
+}
+
+.pdx-card-compact .pdx-toolbar-title {
+  margin-right: auto;
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: rgba(232, 204, 140, 0.9);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pdx-card-compact .pdx-tool {
+  width: 24px;
+  height: 22px;
+  border-radius: 4px;
+}
+
+.pdx-card-compact .pdx-ico,
+.pdx-card-compact .pdx-ico svg {
+  width: 14px;
+  height: 14px;
+}
+
+.pdx-card-compact .pdx-row,
+html:not([lang^="zh"]) .pdx-card-compact .pdx-row {
+  grid-template-columns: minmax(0, 1fr);
+  font-size: 14px;
+}
+
+.pdx-card-compact .pdx-row-label {
+  display: none;
+}
+
+.pdx-card-compact .pdx-row-body {
+  padding: 6px 10px;
+}
+
+.pdx-card-compact .pdx-pill {
+  min-height: 23px;
+  height: auto;
+  padding: 2px 7px;
+  font-size: 13px;
+  white-space: normal;
+}
+
+.pdx-card-compact .pdx-pill-text {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.25;
+}
+
+/* ── inline condition list (resource subsite state name variants) ── */
+.pdx-inline-list {
+  min-width: 0;
+  max-width: 100%;
+  margin-top: 2px;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.pdx-inline-list .pdx-condition-list {
+  margin: 0;
+}
+
+.pdx-inline-list .pdx-pill {
+  min-height: 22px;
+  height: auto;
+  padding: 2px 6px;
+  font-size: 12.5px;
+  white-space: normal;
+}
+
+/* ── inline related entity links (variables / tooltips) ── */
+.pdx-related-note {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin-left: 6px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.4;
+  vertical-align: middle;
+}
+
+.pdx-related-label {
+  white-space: nowrap;
+  opacity: 0.85;
+}
+
+.pdx-related-sep {
+  opacity: 0.7;
+}

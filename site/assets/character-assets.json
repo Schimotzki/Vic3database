@@ -1,0 +1,971 @@
+{
+  "schema_version": 1,
+  "assets": [
+    {
+      "category": "character-roles",
+      "key": "admiral",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_role_icons/admiral.dds",
+      "target": "assets/character-roles/admiral.webp"
+    },
+    {
+      "category": "character-roles",
+      "key": "agitator",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_role_icons/agitator.dds",
+      "target": "assets/character-roles/agitator.webp"
+    },
+    {
+      "category": "character-roles",
+      "key": "default-portrait",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/event_icons/event_portrait.dds",
+      "target": "assets/character-roles/default-portrait.webp"
+    },
+    {
+      "category": "character-roles",
+      "key": "executive",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_role_icons/executive.dds",
+      "target": "assets/character-roles/executive.webp"
+    },
+    {
+      "category": "character-roles",
+      "key": "favorite",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_role_icons/favorite.dds",
+      "target": "assets/character-roles/favorite.webp"
+    },
+    {
+      "category": "character-roles",
+      "key": "general",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_role_icons/general.dds",
+      "target": "assets/character-roles/general.webp"
+    },
+    {
+      "category": "character-roles",
+      "key": "heir",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_role_icons/heir.dds",
+      "target": "assets/character-roles/heir.webp"
+    },
+    {
+      "category": "character-roles",
+      "key": "magnate",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_role_icons/magnate.dds",
+      "target": "assets/character-roles/magnate.webp"
+    },
+    {
+      "category": "character-roles",
+      "key": "notable",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_role_icons/notable.dds",
+      "target": "assets/character-roles/notable.webp"
+    },
+    {
+      "category": "character-roles",
+      "key": "politician",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_role_icons/politician.dds",
+      "target": "assets/character-roles/politician.webp"
+    },
+    {
+      "category": "character-roles",
+      "key": "ruler",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_role_icons/ruler.dds",
+      "target": "assets/character-roles/ruler.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "aesthete",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/aesthete.dds",
+      "target": "assets/character-traits/aesthete.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "alcoholic",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/alcoholic.dds",
+      "target": "assets/character-traits/alcoholic.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "ambitious",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/ambitious.dds",
+      "target": "assets/character-traits/ambitious.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "arrogant",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/arrogant.dds",
+      "target": "assets/character-traits/arrogant.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "bandit",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/bandit.dds",
+      "target": "assets/character-traits/bandit.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "basic_artillery_commander",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/basic_artillery_commander.dds",
+      "target": "assets/character-traits/basic_artillery_commander.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "basic_colonial_administrator",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/basic_colonial_administrator.dds",
+      "target": "assets/character-traits/basic_colonial_administrator.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "basic_defensive_strategist",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/basic_defensive_strategist.dds",
+      "target": "assets/character-traits/basic_defensive_strategist.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "basic_diplomat",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/basic_diplomat.dds",
+      "target": "assets/character-traits/basic_diplomat.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "basic_entrepreneur",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/basic_entrepreneur.dds",
+      "target": "assets/character-traits/basic_entrepreneur.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "basic_naval_commander",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/basic_naval_commander.dds",
+      "target": "assets/character-traits/basic_naval_commander.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "basic_offensive_planner",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/basic_offensive_planner.dds",
+      "target": "assets/character-traits/basic_offensive_planner.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "basic_political_operator",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/basic_political_operator.dds",
+      "target": "assets/character-traits/basic_political_operator.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "beetle_eared",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/beetle_eared.dds",
+      "target": "assets/character-traits/beetle_eared.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "bigoted",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/bigoted.dds",
+      "target": "assets/character-traits/bigoted.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "brave",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/brave.dds",
+      "target": "assets/character-traits/brave.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "cancer",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/cancer.dds",
+      "target": "assets/character-traits/cancer.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "cautious",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/cautious.dds",
+      "target": "assets/character-traits/cautious.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "cavalry_commander",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/cavalry_commander.dds",
+      "target": "assets/character-traits/cavalry_commander.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "celebrity_commander",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/celebrity_commander.dds",
+      "target": "assets/character-traits/celebrity_commander.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "charismatic",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/charismatic.dds",
+      "target": "assets/character-traits/charismatic.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "cocaine_addiction",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/cocaine_addiction.dds",
+      "target": "assets/character-traits/cocaine_addiction.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "colonial_business",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/colonial_business.dds",
+      "target": "assets/character-traits/colonial_business.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "colonial_extraction",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/colonial_extraction.dds",
+      "target": "assets/character-traits/colonial_extraction.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "colonial_local",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/colonial_local.dds",
+      "target": "assets/character-traits/colonial_local.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "colonial_military",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/colonial_military.dds",
+      "target": "assets/character-traits/colonial_military.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "colonial_plantation",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/colonial_plantation.dds",
+      "target": "assets/character-traits/colonial_plantation.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "compliant",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/compliant.dds",
+      "target": "assets/character-traits/compliant.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "convoy_raider_commander",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/convoy_raider_commander.dds",
+      "target": "assets/character-traits/convoy_raider_commander.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "cruel",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/cruel.dds",
+      "target": "assets/character-traits/cruel.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "defense_in_depth_specialist",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/defense_in_depth_specialist.dds",
+      "target": "assets/character-traits/defense_in_depth_specialist.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "demagogue_orator2",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/demagogue_orator2.dds",
+      "target": "assets/character-traits/demagogue_orator2.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "direct",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/direct.dds",
+      "target": "assets/character-traits/direct.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "drydock_repairs",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/drydock_repairs.dds",
+      "target": "assets/character-traits/drydock_repairs.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "elder",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/elder.dds",
+      "target": "assets/character-traits/elder.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "engineer",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/engineer.dds",
+      "target": "assets/character-traits/engineer.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "erudite",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/erudite.dds",
+      "target": "assets/character-traits/erudite.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "expensive_tastes",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/expensive_tastes.dds",
+      "target": "assets/character-traits/expensive_tastes.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "experienced_artillery_commander",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/experienced_artillery_commander.dds",
+      "target": "assets/character-traits/experienced_artillery_commander.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "experienced_cavalry_commander",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/experienced_cavalry_commander.dds",
+      "target": "assets/character-traits/experienced_cavalry_commander.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "experienced_colonial_administrator",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/experienced_colonial_administrator.dds",
+      "target": "assets/character-traits/experienced_colonial_administrator.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "experienced_convoy_raider",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/experienced_convoy_raider.dds",
+      "target": "assets/character-traits/experienced_convoy_raider.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "experienced_defensive_strategist",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/experienced_defensive_strategist.dds",
+      "target": "assets/character-traits/experienced_defensive_strategist.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "experienced_diplomat",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/experienced_diplomat.dds",
+      "target": "assets/character-traits/experienced_diplomat.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "experienced_entrepreneur",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/experienced_entrepreneur.dds",
+      "target": "assets/character-traits/experienced_entrepreneur.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "experienced_naval_commander",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/experienced_naval_commander.dds",
+      "target": "assets/character-traits/experienced_naval_commander.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "experienced_offensive_planner",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/experienced_offensive_planner.dds",
+      "target": "assets/character-traits/experienced_offensive_planner.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "experienced_political_operator",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/experienced_political_operator.dds",
+      "target": "assets/character-traits/experienced_political_operator.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "expert_artillery_commander",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/expert_artillery_commander.dds",
+      "target": "assets/character-traits/expert_artillery_commander.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "expert_cavalry_commander",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/expert_cavalry_commander.dds",
+      "target": "assets/character-traits/expert_cavalry_commander.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "expert_colonial_administrator",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/expert_colonial_administrator.dds",
+      "target": "assets/character-traits/expert_colonial_administrator.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "expert_convoy_raider",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/expert_convoy_raider.dds",
+      "target": "assets/character-traits/expert_convoy_raider.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "expert_defensive_strategist",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/expert_defensive_strategist.dds",
+      "target": "assets/character-traits/expert_defensive_strategist.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "expert_entrepreneur",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/expert_entrepreneur.dds",
+      "target": "assets/character-traits/expert_entrepreneur.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "expert_naval_commander",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/expert_naval_commander.dds",
+      "target": "assets/character-traits/expert_naval_commander.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "expert_offensive_planner",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/expert_offensive_planner.dds",
+      "target": "assets/character-traits/expert_offensive_planner.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "expert_political_operator",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/expert_political_operator.dds",
+      "target": "assets/character-traits/expert_political_operator.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "explorer",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/explorer.dds",
+      "target": "assets/character-traits/explorer.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "firebrand_orator3",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/firebrand_orator3.dds",
+      "target": "assets/character-traits/firebrand_orator3.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "forest_commander",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/forest_commander.dds",
+      "target": "assets/character-traits/forest_commander.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "grifter",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/grifter.dds",
+      "target": "assets/character-traits/grifter.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "hedonist",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/hedonist.dds",
+      "target": "assets/character-traits/hedonist.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "hemophilia",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/hemophilia.dds",
+      "target": "assets/character-traits/hemophilia.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "honorable",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/honorable.dds",
+      "target": "assets/character-traits/honorable.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "imperious",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/imperious.dds",
+      "target": "assets/character-traits/imperious.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "imposing",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/imposing.dds",
+      "target": "assets/character-traits/imposing.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "inept",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/inept.dds",
+      "target": "assets/character-traits/inept.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "inexperienced",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/inexperienced.dds",
+      "target": "assets/character-traits/inexperienced.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "innovative",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/innovative.dds",
+      "target": "assets/character-traits/innovative.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "inspirational_orator1",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/inspirational_orator1.dds",
+      "target": "assets/character-traits/inspirational_orator1.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "jungle_commander",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/jungle_commander.dds",
+      "target": "assets/character-traits/jungle_commander.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "kidney_stones",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/kidney_stones.dds",
+      "target": "assets/character-traits/kidney_stones.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "literary",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/literary.dds",
+      "target": "assets/character-traits/literary.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "master_bureaucrat",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/master_bureaucrat.dds",
+      "target": "assets/character-traits/master_bureaucrat.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "masterful_diplomat",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/masterful_diplomat.dds",
+      "target": "assets/character-traits/masterful_diplomat.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "meticulous",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/meticulous.dds",
+      "target": "assets/character-traits/meticulous.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "mountain_commander",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/mountain_commander.dds",
+      "target": "assets/character-traits/mountain_commander.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "opium_addiction",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/opium_addiction.dds",
+      "target": "assets/character-traits/opium_addiction.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "persistent",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/persistent.dds",
+      "target": "assets/character-traits/persistent.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "pillager",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/pillager.dds",
+      "target": "assets/character-traits/pillager.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "pious",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/pious.dds",
+      "target": "assets/character-traits/pious.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "plains_commander",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/plains_commander.dds",
+      "target": "assets/character-traits/plains_commander.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "political_appointee",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/political_appointee.dds",
+      "target": "assets/character-traits/political_appointee.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "popular_commander",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/popular_commander.dds",
+      "target": "assets/character-traits/popular_commander.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "psychological_affliction",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/psychological_affliction.dds",
+      "target": "assets/character-traits/psychological_affliction.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "reckless",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/reckless.dds",
+      "target": "assets/character-traits/reckless.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "reserved",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/reserved.dds",
+      "target": "assets/character-traits/reserved.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "resupply_commander",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/resupply_commander.dds",
+      "target": "assets/character-traits/resupply_commander.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "romantic",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/romantic.dds",
+      "target": "assets/character-traits/romantic.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "ruthless",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/ruthless.dds",
+      "target": "assets/character-traits/ruthless.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "scandalous",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/scandalous.dds",
+      "target": "assets/character-traits/scandalous.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "scarred",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/scarred.dds",
+      "target": "assets/character-traits/scarred.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "senile",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/senile.dds",
+      "target": "assets/character-traits/senile.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "shellshocked",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/shellshocked.dds",
+      "target": "assets/character-traits/shellshocked.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "sickly",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/sickly.dds",
+      "target": "assets/character-traits/sickly.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "social_banditry",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/social_banditry.dds",
+      "target": "assets/character-traits/social_banditry.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "special_character_traits/special_character_agent_of_the_sovereign",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/special_character_traits/special_character_agent_of_the_sovereign.dds",
+      "target": "assets/character-traits/special_character_traits/special_character_agent_of_the_sovereign.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "special_character_traits/special_character_blanqui_is_free",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/special_character_traits/special_character_blanqui_is_free.dds",
+      "target": "assets/character-traits/special_character_traits/special_character_blanqui_is_free.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "special_character_traits/special_character_curly_haired_orpheus",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/special_character_traits/special_character_curly_haired_orpheus.dds",
+      "target": "assets/character-traits/special_character_traits/special_character_curly_haired_orpheus.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "special_character_traits/special_character_el_excelentisimo",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/special_character_traits/special_character_el_excelentisimo.dds",
+      "target": "assets/character-traits/special_character_traits/special_character_el_excelentisimo.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "special_character_traits/special_character_emperor_norton_popularity",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/special_character_traits/special_character_emperor_norton_popularity.dds",
+      "target": "assets/character-traits/special_character_traits/special_character_emperor_norton_popularity.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "special_character_traits/special_character_general_revanche",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/special_character_traits/special_character_general_revanche.dds",
+      "target": "assets/character-traits/special_character_traits/special_character_general_revanche.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "special_character_traits/special_character_german_unifier_ruler",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/special_character_traits/special_character_german_unifier_ruler.dds",
+      "target": "assets/character-traits/special_character_traits/special_character_german_unifier_ruler.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "special_character_traits/special_character_great_reformer",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/special_character_traits/special_character_great_reformer.dds",
+      "target": "assets/character-traits/special_character_traits/special_character_great_reformer.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "special_character_traits/special_character_japanese_emperor",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/special_character_traits/special_character_japanese_emperor.dds",
+      "target": "assets/character-traits/special_character_traits/special_character_japanese_emperor.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "special_character_traits/special_character_john_brown_popularity",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/special_character_traits/special_character_john_brown_popularity.dds",
+      "target": "assets/character-traits/special_character_traits/special_character_john_brown_popularity.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "special_character_traits/special_character_lenin_popularity",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/special_character_traits/special_character_lenin_popularity.dds",
+      "target": "assets/character-traits/special_character_traits/special_character_lenin_popularity.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "special_character_traits/special_character_luxemburg_in_exile",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/special_character_traits/special_character_luxemburg_in_exile.dds",
+      "target": "assets/character-traits/special_character_traits/special_character_luxemburg_in_exile.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "special_character_traits/special_character_maurras_popularity",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/special_character_traits/special_character_maurras_popularity.dds",
+      "target": "assets/character-traits/special_character_traits/special_character_maurras_popularity.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "special_character_traits/special_character_mazzini_popularity",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/special_character_traits/special_character_mazzini_popularity.dds",
+      "target": "assets/character-traits/special_character_traits/special_character_mazzini_popularity.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "special_character_traits/special_character_napoleon_of_the_americas",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/special_character_traits/special_character_napoleon_of_the_americas.dds",
+      "target": "assets/character-traits/special_character_traits/special_character_napoleon_of_the_americas.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "special_character_traits/special_character_napoleonic_return",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/special_character_traits/special_character_napoleonic_return.dds",
+      "target": "assets/character-traits/special_character_traits/special_character_napoleonic_return.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "special_character_traits/special_character_nightingale_popularity",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/special_character_traits/special_character_nightingale_popularity.dds",
+      "target": "assets/character-traits/special_character_traits/special_character_nightingale_popularity.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "special_character_traits/special_character_passionate_academic",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/special_character_traits/special_character_passionate_academic.dds",
+      "target": "assets/character-traits/special_character_traits/special_character_passionate_academic.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "special_character_traits/special_character_pedro_legitimacy",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/special_character_traits/special_character_pedro_legitimacy.dds",
+      "target": "assets/character-traits/special_character_traits/special_character_pedro_legitimacy.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "special_character_traits/special_character_restitutor_orbis",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/special_character_traits/special_character_restitutor_orbis.dds",
+      "target": "assets/character-traits/special_character_traits/special_character_restitutor_orbis.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "stalwart_defender",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/stalwart_defender.dds",
+      "target": "assets/character-traits/stalwart_defender.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "surveyor",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/surveyor.dds",
+      "target": "assets/character-traits/surveyor.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "syphilis",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/syphilis.dds",
+      "target": "assets/character-traits/syphilis.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "tactful",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/tactful.dds",
+      "target": "assets/character-traits/tactful.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "tolerant",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/tolerant.dds",
+      "target": "assets/character-traits/tolerant.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "traditionalist_commander",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/traditionalist_commander.dds",
+      "target": "assets/character-traits/traditionalist_commander.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "trait_child",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/trait_child.dds",
+      "target": "assets/character-traits/trait_child.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "trench_rat",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/trench_rat.dds",
+      "target": "assets/character-traits/trench_rat.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "tuberculosis",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/tuberculosis.dds",
+      "target": "assets/character-traits/tuberculosis.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "wounded",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/wounded.dds",
+      "target": "assets/character-traits/wounded.webp"
+    },
+    {
+      "category": "character-traits",
+      "key": "wrathful",
+      "source_kind": "game",
+      "source": "gfx/interface/icons/character_trait_icons/wrathful.dds",
+      "target": "assets/character-traits/wrathful.webp"
+    }
+  ]
+}

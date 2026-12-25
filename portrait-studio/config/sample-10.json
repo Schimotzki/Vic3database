@@ -1,0 +1,16 @@
+{
+  "schema_version": 2,
+  "description": "第一轮 10 人样本验收清单（5 位 1836 开局在场人物 + 5 位 1836 年后出生后期历史人物）",
+  "dna_keys": [
+    "dna_king_william_04",
+    "dna_queen_victoria",
+    "dna_kemens_von_metternich",
+    "dna_daoguang_emperor",
+    "dna_otto_von_bismarck",
+    "dna_edward_vii",
+    "dna_emperor_meiji",
+    "dna_sun_yat_sen",
+    "dna_mahatma_gandhi",
+    "dna_lenin"
+  ]
+}

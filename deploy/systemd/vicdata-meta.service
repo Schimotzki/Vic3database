@@ -1,0 +1,30 @@
+[Unit]
+Description=Victoria 3 Database Meta & History Routing Server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=vicdata
+Group=vicdata
+WorkingDirectory=/var/www/vicdata
+ExecStart=/usr/bin/node /var/www/vicdata/server/meta-server.mjs --site /var/www/vicdata/site --host 127.0.0.1 --port 4180 --origin https://vic3database.org
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=always
+RestartSec=3
+
+# 资源限制（四站精简 meta JSON 常驻内存通常在 20~55 MB 之间）
+MemoryMax=128M
+MemoryHigh=96M
+StandardOutput=journal
+StandardError=journal
+
+# 最小权限与文件系统隔离
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadOnlyPaths=/var/www/vicdata
+
+[Install]
+WantedBy=multi-user.target

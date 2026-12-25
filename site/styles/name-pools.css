@@ -1,0 +1,883 @@
+/* 文化姓名池子板块 */
+.name-pool-head-search {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex: 1 1 260px;
+  max-width: 460px;
+  margin-left: auto;
+  min-width: 0;
+}
+
+.name-pool-head-search[hidden] {
+  display: none !important;
+}
+
+.name-pool-search-field {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.name-pool-search-field .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+#namePoolSearchInput {
+  width: 100%;
+  min-height: 34px;
+  padding: 0.36rem 0.68rem;
+  border-radius: 7px;
+  border: 1px solid var(--vic-border, var(--line));
+  background: var(--vic-bg-pill, var(--surface));
+  color: var(--vic-text, var(--text));
+  font: inherit;
+  font-size: 0.86rem;
+}
+
+#namePoolSearchInput:focus {
+  border-color: var(--vic-border-accent, var(--accent));
+  outline: none;
+}
+
+.name-pool-search-clear {
+  flex: 0 0 auto;
+  min-height: 34px;
+  padding: 0.34rem 0.68rem;
+  white-space: nowrap;
+}
+
+.name-pool-search-clear[hidden] {
+  display: none !important;
+}
+
+.name-pool-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 0.75rem;
+}
+
+.name-pool-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 0.8rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid var(--vic-border, var(--line));
+  background: var(--vic-bg-card, var(--panel));
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.15s ease, background-color 0.15s ease;
+  min-width: 0;
+}
+
+.name-pool-card:hover,
+.name-pool-card:focus-visible {
+  border-color: var(--vic-border-accent, var(--accent));
+  background: color-mix(in srgb, var(--pool-accent, #c79aa9) 9%, var(--vic-bg-card, var(--panel)));
+  transform: translateY(-1px);
+  outline: none;
+}
+
+.name-pool-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.name-pool-card-title-wrap {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.name-pool-color-dot,
+.name-pool-color-swatch {
+  flex: 0 0 auto;
+  border-radius: 4px;
+  background: var(--pool-accent, #c79aa9);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.name-pool-color-dot {
+  width: 10px;
+  height: 22px;
+  margin-top: 2px;
+}
+
+.name-pool-color-swatch {
+  width: 14px;
+  height: 36px;
+}
+
+.name-pool-card-titles {
+  min-width: 0;
+}
+
+.name-pool-card-titles h3 {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.3;
+  color: var(--vic-text, var(--text));
+  word-break: break-word;
+}
+
+.name-pool-card-sub {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.78rem;
+  color: var(--vic-text-muted, var(--muted));
+}
+
+.name-pool-card-sub code {
+  font-size: 0.74rem;
+  opacity: 0.9;
+}
+
+.name-pool-card-counts {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex: 0 0 auto;
+  text-align: right;
+}
+
+.name-pool-card-counts strong {
+  font-size: 1.05rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--vic-accent, var(--accent));
+  line-height: 1.1;
+}
+
+.name-pool-card-counts span {
+  font-size: 0.72rem;
+  color: var(--vic-text-muted, var(--muted));
+}
+
+.name-pool-card-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.name-pool-card-badges .pill {
+  font-size: 0.74rem;
+  padding: 0.12rem 0.45rem;
+}
+
+.name-pool-card-samples,
+.name-pool-hit-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.name-pool-sample-chip {
+  font-size: 0.76rem;
+  padding: 0.14rem 0.45rem;
+  border-radius: 5px;
+  background: var(--vic-bg-pill, rgba(255, 255, 255, 0.05));
+  border: 1px solid var(--vic-border, var(--line));
+  color: var(--vic-text-muted, var(--muted));
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.name-pool-card-hits {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding-top: 0.35rem;
+  border-top: 1px dashed var(--vic-border, var(--line));
+}
+
+.name-pool-hits-caption {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--vic-accent, var(--accent));
+}
+
+.name-pool-hit-chip {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.48rem;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--vic-accent, #c49f56) 13%, var(--vic-bg-pill, #1e1e1d));
+  border: 1px solid color-mix(in srgb, var(--vic-accent, #c49f56) 40%, transparent);
+  font-size: 0.76rem;
+  max-width: 100%;
+}
+
+.name-pool-hit-chip em {
+  font-style: normal;
+  font-size: 0.7rem;
+  opacity: 0.8;
+}
+
+.name-pool-hit-chip code {
+  font-size: 0.7rem;
+  opacity: 0.8;
+}
+
+/* 详情页 */
+.name-pool-detail {
+  max-width: 1220px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.name-pool-detail .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.name-pool-detail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.name-pool-detail-title-main {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.name-pool-detail-title-main h2 {
+  margin: 0;
+}
+
+.name-pool-detail-title-main p {
+  margin: 0.15rem 0 0;
+}
+
+.name-pool-export-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.name-pool-native-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.6rem 0.85rem;
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--vic-num-accent, #d9b56a) 42%, transparent);
+  background: color-mix(in srgb, #d9b56a 11%, var(--vic-bg-card, var(--panel)));
+  font-size: 0.86rem;
+}
+
+.name-pool-detail-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 0.75rem 0.85rem;
+  border-radius: 10px;
+  border: 1px solid var(--vic-border, var(--line));
+  background: var(--vic-bg-card, var(--panel));
+}
+
+.name-pool-detail-search-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  justify-content: space-between;
+}
+
+.name-pool-detail-search-box {
+  flex: 1 1 280px;
+  min-width: 0;
+}
+
+.name-pool-detail-search-box input {
+  width: 100%;
+  padding: 0.48rem 0.7rem;
+  border-radius: 7px;
+  border: 1px solid var(--vic-border, var(--line));
+  background: var(--vic-bg-pill, var(--surface));
+  color: var(--vic-text, var(--text));
+  font-size: 0.9rem;
+}
+
+.name-pool-field-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.name-pool-empty-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-left: 0.35rem;
+  font-size: 0.84rem;
+  color: var(--vic-text-muted, var(--muted));
+  cursor: pointer;
+}
+
+.name-pool-detail-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.38rem;
+}
+
+.name-pool-detail-tabs [role="tab"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.name-pool-detail-tabs [role="tab"][aria-selected="true"] {
+  border-color: var(--vic-border-accent, var(--accent));
+  background: color-mix(in srgb, var(--vic-accent, #c49f56) 22%, var(--vic-bg-pill, #1e1e1d));
+  color: var(--vic-text, var(--text));
+  font-weight: 600;
+}
+
+.name-pool-detail-tabs [role="tab"].is-empty-pool {
+  opacity: 0.62;
+}
+
+.name-pool-detail-tabs small {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.82;
+}
+
+.name-pool-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 0.85rem 0.95rem;
+  border-radius: 10px;
+  border: 1px solid var(--vic-border, var(--line));
+  background: var(--vic-bg-card, var(--panel));
+}
+
+.name-pool-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--vic-border, var(--line));
+}
+
+.name-pool-group-title {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.name-pool-group-title h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.name-pool-field-key {
+  font-size: 0.78rem;
+  color: var(--vic-text-muted, var(--muted));
+}
+
+.name-pool-group-stats {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.name-pool-entry-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 0.5rem;
+}
+
+.name-pool-entry-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.35rem;
+  padding: 0.52rem 0.65rem;
+  border-radius: 7px;
+  border: 1px solid var(--vic-border, var(--line));
+  background: var(--vic-bg-pill, rgba(255, 255, 255, 0.03));
+  cursor: pointer;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+  min-width: 0;
+}
+
+.name-pool-entry-card:hover {
+  border-color: var(--vic-border-accent, var(--accent));
+}
+
+.name-pool-entry-card.is-copied {
+  border-color: var(--vic-positive, #78b37c);
+  background: color-mix(in srgb, #78b37c 16%, var(--vic-bg-pill, #1e1e1d));
+}
+
+.name-pool-entry-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  min-width: 0;
+}
+
+.name-pool-entry-zh {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--vic-text, var(--text));
+  word-break: break-word;
+}
+
+.name-pool-repeat-badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.05rem 0.35rem;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--vic-num-accent, #d9b56a) 18%, transparent);
+  color: var(--vic-num-accent, #d9b56a);
+  flex: 0 0 auto;
+}
+
+.name-pool-entry-en,
+.name-pool-entry-native {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+  color: var(--vic-text-muted, var(--muted));
+  word-break: break-word;
+}
+
+.name-pool-entry-native {
+  color: color-mix(in srgb, var(--vic-text, #eee8dd) 90%, #c79aa9 10%);
+}
+
+.name-pool-entry-native.is-romanized {
+  color: var(--vic-text-muted, var(--muted));
+  opacity: 0.72;
+  font-style: italic;
+}
+
+.name-pool-field-tag {
+  flex: 0 0 auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.03em;
+  padding: 0.04rem 0.26rem;
+  border-radius: 3px;
+  border: 1px solid var(--vic-border, var(--line));
+  opacity: 0.75;
+}
+
+.name-pool-entry-key-row {
+  padding-top: 0.22rem;
+  border-top: 1px dashed rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.name-pool-entry-key-row code {
+  font-size: 0.74rem;
+  color: var(--vic-text-muted, var(--muted));
+  word-break: break-all;
+}
+
+.name-pool-related-characters {
+  padding: 0.8rem 0.95rem;
+  border-radius: 10px;
+  border: 1px solid var(--vic-border, var(--line));
+  background: var(--vic-bg-card, var(--panel));
+}
+
+.name-pool-related-characters summary {
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
+  list-style: none;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.94rem;
+}
+
+.name-pool-related-characters summary::-webkit-details-marker {
+  display: none;
+}
+
+.name-pool-related-characters summary::before {
+  content: "▸";
+  font-size: 0.78rem;
+  line-height: 1;
+  opacity: 0.85;
+}
+
+.name-pool-related-characters[open] > summary::before {
+  content: "▾";
+}
+
+.name-pool-related-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin-top: 0.7rem;
+}
+
+.name-pool-character-card {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0.65rem;
+  border-radius: 8px;
+  border: 1px solid var(--vic-border, var(--line));
+  background: var(--vic-bg-pill, rgba(255, 255, 255, 0.03));
+  color: var(--vic-text, var(--text));
+  text-decoration: none;
+  min-width: 0;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.name-pool-character-card:hover,
+.name-pool-character-card:focus-visible {
+  border-color: var(--vic-border-accent, var(--accent));
+  background: color-mix(in srgb, var(--vic-accent, #c49f56) 11%, var(--vic-bg-pill, #1e1e1d));
+  outline: none;
+}
+
+.name-pool-character-card .character-avatar-badge {
+  flex: 0 0 auto;
+  width: 42px;
+  height: 42px;
+}
+
+.name-pool-character-card .character-avatar-default-icon {
+  width: 30px;
+  height: 30px;
+}
+
+.name-pool-character-name {
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--vic-text, var(--text));
+  overflow-wrap: anywhere;
+}
+
+/* 随机姓名生成器 */
+.name-pool-generator-panel,
+.name-pool-detail-generator {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 0.72rem 0.88rem;
+  border-radius: 10px;
+  border: 1px solid var(--vic-border, var(--line));
+  background: var(--vic-bg-card, var(--panel));
+}
+
+.name-pool-generator-panel {
+  margin-bottom: 0.85rem;
+}
+
+.name-pool-generator-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.name-pool-generator-title-wrap {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.name-pool-generator-title-wrap strong {
+  font-size: 0.96rem;
+  color: var(--vic-text, var(--text));
+}
+
+.name-pool-generator-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--vic-border, var(--line));
+}
+
+.name-pool-gen-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.7rem 0.95rem;
+}
+
+.name-pool-gen-culture-field,
+.name-pool-gen-control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+  min-width: 0;
+}
+
+.name-pool-gen-culture-field > span,
+.name-pool-gen-control-group > span {
+  font-size: 0.76rem;
+  color: var(--vic-text-muted, var(--muted));
+}
+
+.name-pool-gen-culture-field select {
+  max-width: 100%;
+  min-width: 220px;
+  padding: 0.4rem 0.6rem;
+  border-radius: 7px;
+  border: 1px solid var(--vic-border, var(--line));
+  background: var(--vic-bg-pill, var(--surface));
+  color: var(--vic-text, var(--text));
+  font-size: 0.86rem;
+}
+
+.name-pool-gen-token-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.32rem;
+}
+
+.name-pool-gen-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-left: auto;
+}
+
+.name-pool-gen-run-btn {
+  border-color: var(--vic-border-accent, var(--accent));
+  background: color-mix(in srgb, var(--vic-accent, #c49f56) 22%, var(--vic-bg-pill, #1e1e1d));
+  color: var(--vic-text, var(--text));
+  font-weight: 600;
+}
+
+.name-pool-gen-run-btn:hover {
+  background: color-mix(in srgb, var(--vic-accent, #c49f56) 32%, var(--vic-bg-pill, #1e1e1d));
+}
+
+.name-pool-gen-empty-hint {
+  margin: 0;
+}
+
+.name-pool-gen-results {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.52rem;
+}
+
+.name-pool-gen-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.36rem;
+  padding: 0.58rem 0.66rem;
+  border-radius: 8px;
+  border: 1px solid var(--vic-border, var(--line));
+  border-left: 3px solid var(--pool-accent, #c79aa9);
+  background: var(--vic-bg-pill, rgba(255, 255, 255, 0.03));
+  min-width: 0;
+}
+
+.name-pool-gen-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.name-pool-gen-culture-link {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--vic-accent, var(--accent));
+  text-decoration: none;
+}
+
+.name-pool-gen-culture-link:hover {
+  text-decoration: underline;
+}
+
+.name-pool-gen-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.name-pool-gen-tags .pill {
+  font-size: 0.7rem;
+  padding: 0.08rem 0.4rem;
+}
+
+.name-pool-gen-name-main,
+.name-pool-detail-gen-name {
+  font-size: 1.04rem;
+  font-weight: 700;
+  color: var(--vic-text, var(--text));
+  word-break: break-word;
+}
+
+.name-pool-gen-name-sub {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.65rem;
+  font-size: 0.8rem;
+  color: var(--vic-text-muted, var(--muted));
+}
+
+.name-pool-gen-meta,
+.name-pool-detail-gen-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  font-size: 0.75rem;
+}
+
+.name-pool-gen-meta code,
+.name-pool-detail-gen-meta code {
+  font-size: 0.72rem;
+  color: var(--vic-text-muted, var(--muted));
+  word-break: break-all;
+}
+
+.name-pool-gen-card-actions,
+.name-pool-detail-gen-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.32rem;
+  margin-top: auto;
+  padding-top: 0.2rem;
+}
+
+.name-pool-gen-card-actions .filter-token,
+.name-pool-detail-gen-actions .filter-token {
+  font-size: 0.76rem;
+  padding: 0.22rem 0.5rem;
+}
+
+.name-pool-detail-gen-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.85rem;
+}
+
+.name-pool-detail-gen-title {
+  font-size: 0.92rem;
+  color: var(--vic-text, var(--text));
+}
+
+.name-pool-detail-gen-result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--vic-border, var(--line));
+  background: var(--vic-bg-pill, rgba(255, 255, 255, 0.03));
+}
+
+.name-pool-detail-gen-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.45rem 0.75rem;
+}
+
+.name-pool-generator-panel .filter-token.is-copied,
+.name-pool-detail-generator .filter-token.is-copied {
+  border-color: var(--vic-positive, #78b37c);
+  background: color-mix(in srgb, var(--vic-positive, #78b37c) 22%, var(--vic-bg-pill, #1e1e1d));
+  color: color-mix(in srgb, var(--vic-positive, #78b37c) 55%, var(--vic-text-primary, #f0eadc));
+}
+
+.name-pool-source {
+  margin: 0.2rem 0 0.6rem;
+}
+
+@media (max-width: 1480px) {
+  .name-pool-gen-results {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1180px) {
+  .name-pool-gen-results {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .name-pool-related-grid,
+  .name-pool-gen-results {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .name-pool-card-grid,
+  .name-pool-related-grid,
+  .name-pool-gen-results {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .name-pool-gen-culture-field,
+  .name-pool-gen-culture-field select,
+  .name-pool-gen-actions {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .name-pool-entry-grid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  }
+
+  .name-pool-head-search {
+    flex: 1 0 100%;
+    max-width: 100%;
+    margin-left: 0;
+    order: 3;
+  }
+}

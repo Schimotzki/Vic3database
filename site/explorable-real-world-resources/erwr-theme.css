@@ -1,0 +1,1390 @@
+
+/* ===== Real-World Resources: Topographic Dark Theme (site-1.8.001) ===== */
+:root {
+  /* Semantic palette */
+  --erwr-bg:              var(--vic-bg-page, #181a19);
+  --erwr-bg-deep:         var(--vic-sub-header, #1b2921);
+  --erwr-surface:         var(--vic-bg-card, #232725);
+  --erwr-surface-raised:  var(--vic-bg-hover, #2d3330);
+  --erwr-surface-hi:      var(--vic-bg-hover, #2d3330);
+  --erwr-line:            var(--vic-border-subtle, #383f3b);
+  --erwr-line-soft:       var(--vic-border-subtle, #383f3b);
+  --erwr-ink:             var(--vic-text-primary, #eeede6);
+  --erwr-ink-bright:      var(--vic-num-base, #f5f3ea);
+  --erwr-muted:           var(--vic-text-muted, #9fa8a1);
+  --erwr-weak:            var(--vic-text-disabled, #6f7772);
+  --erwr-brand:           var(--vic-accent, #6f9c74);
+  --erwr-teal:            var(--vic-accent, #6f9c74);
+  --erwr-teal-pale:       var(--vic-num-accent, #dbb363);
+  --erwr-teal-deep:       var(--vic-bg-pill, #1c1f1d);
+  --erwr-good:            var(--vic-positive, #7fb883);
+  --erwr-warn:            var(--vic-secondary, #dbb363);
+  --erwr-error:           var(--vic-negative, #d4746a);
+  --erwr-info:            var(--vic-border-accent, #6c856d);
+  /* RGB values for rgba() usage */
+  --erwr-bg-rgb:          24, 26, 25;
+  --erwr-surface-rgb:     35, 39, 37;
+  --erwr-teal-rgb:        111, 156, 116;
+  --erwr-brand-rgb:       108, 133, 109;
+  /* Map to Vicdata CSS variables */
+  --bg:                  var(--erwr-bg);
+  --surface:             var(--erwr-surface);
+  --surface-raised:      var(--erwr-surface-raised);
+  --panel:               var(--vic-sub-header, #1b2921);
+  --line:                var(--erwr-line);
+  --ink:                 var(--erwr-ink);
+  --muted:               var(--erwr-muted);
+  --accent:              var(--erwr-teal);
+  --accent-2:            var(--vic-secondary, #dbb363);
+  --accent-blue:         var(--vic-nav-bar, #232624);
+  --good:                var(--erwr-good);
+  --warn:                var(--erwr-warn);
+  --chip-bg:             var(--vic-bg-pill, #1c1f1d);
+  --panel-glass:         rgba(var(--erwr-surface-rgb), 0.94);
+  --panel-glass-strong:  rgba(var(--erwr-surface-rgb), 0.98);
+}
+
+* {
+  scrollbar-color: var(--vic-border-accent, #6c856d) var(--vic-bg-pill, #1c1f1d);
+}
+
+*::-webkit-scrollbar-track,
+*::-webkit-scrollbar-corner {
+  background: var(--vic-bg-pill, #1c1f1d);
+}
+
+*::-webkit-scrollbar-thumb {
+  border-color: var(--vic-bg-pill, #1c1f1d);
+  background: var(--vic-border-accent, #6c856d);
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--vic-accent, #6f9c74);
+}
+
+.topbar {
+  background: linear-gradient(180deg, var(--vic-title-bar, #1f3026) 0%, var(--vic-sub-header, #1b2921) 100%);
+  border-bottom: 1px solid var(--vic-border-accent, #6c856d);
+}
+
+/* Invert monochrome lucide icons for dark topographic theme */
+.lucide-icon {
+  filter: brightness(0) invert(0.92) !important;
+  opacity: 0.85;
+}
+
+button:hover .lucide-icon,
+a:hover .lucide-icon {
+  opacity: 1;
+}
+
+/* ===== ERWR Home: Steam link & download button ===== */
+.home-erwr-steam-link {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 13px 14px;
+  border: 1px solid rgba(var(--erwr-teal-rgb), 0.5);
+  border-radius: 8px;
+  background: rgba(var(--erwr-teal-rgb), 0.1);
+  color: var(--erwr-ink);
+  text-decoration: none;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+
+.home-erwr-steam-link:hover {
+  border-color: var(--erwr-teal);
+  background: rgba(var(--erwr-teal-rgb), 0.18);
+}
+
+.home-erwr-steam-icon {
+  width: 28px;
+  height: 28px;
+  fill: var(--erwr-teal);
+  flex: 0 0 auto;
+}
+
+.home-erwr-steam-link span:nth-child(2) {
+  display: grid;
+  gap: 2px;
+}
+
+.home-erwr-steam-link strong {
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  color: var(--erwr-teal-pale);
+}
+
+.home-erwr-steam-link small {
+  color: var(--erwr-muted);
+  font-size: var(--text-xs);
+}
+
+.home-erwr-arrow {
+  color: var(--erwr-teal);
+  font-size: 18px;
+}
+
+.home-erwr-download-button {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin-top: 10px;
+  padding: 11px 14px;
+  border: 1px solid rgba(var(--erwr-teal-rgb), 0.28);
+  border-radius: 8px;
+  background: rgba(var(--erwr-teal-rgb), 0.06);
+  color: var(--erwr-muted);
+  text-align: left;
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.home-erwr-download-button span {
+  display: grid;
+  gap: 2px;
+}
+
+.home-erwr-download-button strong {
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+}
+
+.home-erwr-download-button small {
+  font-size: var(--text-xs);
+  color: var(--erwr-muted);
+}
+
+/* ===== ERWR topbar icon nav ===== */
+.erwr-topbar-nav {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: 8px;
+}
+
+.erwr-nav-btn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 10px;
+
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--erwr-muted);
+  font-family: var(--font-ui);
+  font-size: 10px;
+  line-height: 1.2;
+  cursor: pointer;
+  text-decoration: none;
+  transition: border-color 0.14s, background 0.14s, color 0.14s;
+  white-space: nowrap;
+}
+
+.erwr-nav-btn:hover:not([disabled]) {
+  border-color: rgba(var(--erwr-teal-rgb), 0.4);
+  background: rgba(var(--erwr-teal-rgb), 0.1);
+  color: var(--erwr-teal-pale);
+}
+
+.erwr-nav-btn[aria-current="true"] {
+  border-color: rgba(var(--erwr-teal-rgb), 0.5);
+  background: rgba(var(--erwr-teal-rgb), 0.14);
+  color: var(--erwr-teal);
+}
+
+.erwr-nav-btn[disabled] {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.erwr-nav-btn .lucide-icon {
+  width: 18px;
+  height: 18px;
+}
+
+/* ===== ERWR home search bar ===== */
+.home-erwr-search-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid rgba(var(--erwr-teal-rgb), 0.4);
+  border-radius: 8px;
+  background: rgba(var(--erwr-bg-rgb), 0.6);
+  color: var(--erwr-muted);
+  font-size: var(--text-sm);
+  cursor: text;
+  text-align: left;
+  transition: border-color 0.14s, background 0.14s;
+}
+
+.home-erwr-search-bar:hover {
+  border-color: var(--erwr-teal);
+  background: rgba(var(--erwr-bg-rgb), 0.8);
+}
+
+.home-erwr-search-placeholder {
+  flex: 1;
+  color: var(--erwr-muted);
+}
+
+/* Hide the topbar search button (search moved to home content area) */
+#globalSearchButton { display: none !important; }
+
+/* ===== ERWR Hero layout ===== */
+.erwr-hero {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 32px 24px 24px;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  text-align: center;
+}
+
+.erwr-hero h1 {
+  font-size: clamp(24px, 3vw, 36px);
+  margin: 8px 0 12px;
+  color: var(--erwr-ink);
+}
+
+.erwr-hero .home-kicker {
+  letter-spacing: 0.14em;
+  color: var(--erwr-brand);
+}
+
+.erwr-hero-desc {
+  color: var(--erwr-muted);
+  font-size: var(--text-sm);
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+.erwr-hero-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border: 1px solid var(--erwr-line);
+  border-radius: 10px;
+  background: var(--erwr-surface);
+  margin-bottom: 16px;
+  transition: border-color 0.14s;
+}
+
+.erwr-hero-search:focus-within {
+  border-color: var(--erwr-teal);
+  background: var(--erwr-surface-raised);
+}
+
+.erwr-hero-search-icon {
+  flex: 0 0 auto;
+  opacity: 0.6;
+}
+
+.erwr-hero-search-input {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  color: var(--erwr-ink);
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  outline: none;
+}
+
+.erwr-hero-search-input::placeholder {
+  color: var(--erwr-weak);
+}
+
+.erwr-hero-search-input::-webkit-search-cancel-button {
+  filter: invert(0.6);
+}
+
+/* Action cards */
+.erwr-hero-actions {
+  display: grid;
+  gap: 8px;
+  text-align: left;
+}
+
+.erwr-action-card {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) 20px;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--erwr-line-soft);
+  border-radius: 8px;
+  background: var(--erwr-surface);
+  color: var(--erwr-ink);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.14s, background 0.14s;
+}
+
+.erwr-action-card:hover:not([disabled]) {
+  border-color: var(--erwr-teal);
+  background: var(--erwr-surface-raised);
+}
+
+.erwr-action-card-disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.erwr-action-icon {
+  width: 24px;
+  height: 24px;
+  opacity: 0.75;
+}
+
+.erwr-action-card:hover:not([disabled]) .erwr-action-icon {
+  opacity: 1;
+}
+
+.erwr-action-copy {
+  display: grid;
+  gap: 2px;
+}
+
+.erwr-action-copy strong {
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  color: var(--erwr-ink);
+}
+
+.erwr-action-copy small {
+  font-size: var(--text-xs);
+  color: var(--erwr-muted);
+}
+
+.erwr-action-arrow {
+  width: 16px;
+  height: 16px;
+  opacity: 0.4;
+}
+
+.erwr-action-card:hover:not([disabled]) .erwr-action-arrow {
+  opacity: 0.9;
+}
+
+/* copyright sits below cards */
+.erwr-hero .home-copyright {
+  margin-top: 20px;
+  text-align: center;
+}
+
+/* Center the hero in the layout */
+body[data-view="home"].resources-only .layout {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 40px;
+}
+
+body[data-view="home"].resources-only .home-left-column {
+  width: 100%;
+  max-width: 720px;
+}
+
+/* ===== ERWR Hero layout: expanded for wide screens ===== */
+.erwr-hero {
+  max-width: 860px;
+  padding: 56px 32px 32px;
+}
+
+.erwr-hero h1 {
+  font-size: clamp(28px, 3.5vw, 48px);
+  margin: 10px 0 16px;
+}
+
+.erwr-hero-desc {
+  font-size: var(--text-sm);
+  max-width: 600px;
+  margin: 0 auto 24px;
+}
+
+.erwr-hero-search {
+  max-width: 600px;
+  margin: 0 auto 24px;
+  padding: 14px 18px;
+  font-size: var(--text-sm);
+}
+
+.erwr-hero-search-input {
+  font-size: var(--text-sm);
+}
+
+.erwr-hero-actions {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.erwr-action-card {
+  padding: 18px 20px;
+  gap: 14px;
+  min-height: 76px;
+}
+
+.erwr-action-icon {
+  width: 28px;
+  height: 28px;
+}
+
+.erwr-action-copy strong {
+  font-size: var(--text-sm);
+}
+
+.erwr-action-copy small {
+  font-size: 11px;
+  margin-top: 2px;
+  display: block;
+  line-height: 1.4;
+}
+
+body[data-view="home"].resources-only .layout {
+  padding-top: 60px;
+}
+
+/* ===== ERWR Hero: centering fix + 1-column layout ===== */
+body[data-view="home"].resources-only .layout {
+  display: flex !important;
+  align-items: flex-start;
+  justify-content: center;
+  overflow-y: auto;
+  padding: 60px 24px 40px;
+  height: calc(100vh - var(--chrome-height));
+  box-sizing: border-box;
+}
+
+body[data-view="home"].resources-only .home-left-column {
+  display: contents;
+}
+
+.erwr-hero {
+  grid-column: 1 / -1;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.erwr-hero-actions {
+  grid-template-columns: 1fr;
+}
+
+/* Title stays on one line */
+.erwr-hero h1 {
+  font-size: clamp(24px, 2.8vw, 38px);
+  white-space: nowrap;
+}
+
+/* Ink-colored title text */
+.erwr-hero h1,
+.erwr-hero .home-kicker {
+  color: var(--erwr-ink-bright);
+}
+
+.erwr-hero .home-kicker {
+  color: var(--erwr-teal-pale);
+}
+
+/* ===== ERWR Home: true full-width centering ===== */
+/* Override the layout grid so the results section fills the full width */
+body[data-view="home"].resources-only .layout {
+  display: block !important;
+  overflow-y: auto;
+  height: calc(100vh - var(--chrome-height));
+  padding: 0;
+}
+
+body[data-view="home"].resources-only .layout::before {
+  display: none !important;
+}
+
+body[data-view="home"].resources-only .results {
+  display: flex !important;
+  justify-content: center;
+  align-items: flex-start;
+  position: static !important;
+  inset: auto !important;
+  width: 100% !important;
+  min-height: calc(100vh - var(--chrome-height));
+  margin: 0 !important;
+  padding: 60px 24px 40px;
+  box-sizing: border-box;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+body[data-view="home"].resources-only .home-left-column {
+  display: contents !important;
+}
+
+body[data-view="home"].resources-only #homeWelcome.erwr-hero {
+  margin: 0 auto;
+  flex-shrink: 0;
+}
+
+/* ===== ERWR Hero: text-align center ===== */
+.erwr-hero,
+.erwr-hero h1,
+.erwr-hero .home-kicker,
+.erwr-hero .erwr-hero-desc,
+.erwr-hero .home-copyright {
+  text-align: center;
+}
+
+/* ===== ERWR action cards: no subtitle, compact single-line ===== */
+.erwr-action-card {
+  grid-template-columns: 28px minmax(0, 1fr) 18px;
+  min-height: 54px;
+  padding: 14px 18px;
+  gap: 12px;
+  align-items: center;
+}
+
+.erwr-action-copy strong {
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+/* ===== ERWR light theme: tooltip and popup overrides ===== */
+.concept-tooltip {
+  border-color: var(--erwr-line);
+  background: var(--erwr-surface-raised);
+  color: var(--erwr-ink);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+.concept-tooltip small {
+  color: var(--erwr-muted);
+}
+
+.map-tooltip {
+  border-color: var(--erwr-line);
+  background: var(--erwr-surface-raised);
+  color: var(--erwr-ink);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+/* ===== ERWR light theme: global search dialog ===== */
+.global-search-backdrop {
+  background: rgba(var(--erwr-bg-rgb), 0.7);
+  backdrop-filter: blur(4px);
+}
+
+.global-search-dialog {
+  border-color: var(--erwr-line);
+  background: var(--erwr-surface-raised);
+  color: var(--erwr-ink);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.14);
+}
+
+.global-search-dialog-input {
+  border-color: var(--erwr-line);
+  background: var(--erwr-surface);
+  color: var(--erwr-ink);
+}
+
+.global-search-results-row:hover,
+.global-search-results-row[aria-selected="true"] {
+  background: var(--erwr-surface-hi);
+}
+
+/* ===== ERWR inline search dropdown ===== */
+.erwr-hero-search {
+  position: relative;
+  border-radius: 10px 10px 10px 10px;
+}
+
+.erwr-hero-search:has(+ #erwrSearchDropdown:not([hidden])) {
+  border-radius: 10px 10px 0 0;
+  border-bottom-color: transparent;
+}
+
+.erwr-search-dropdown {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  z-index: 10;
+  border: 1px solid var(--erwr-teal);
+  border-top: none;
+  border-radius: 0 0 10px 10px;
+  background: var(--erwr-surface-raised);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.erwr-hero-search-wrapper {
+  position: relative;
+  max-width: 600px;
+  margin: 0 auto 16px;
+}
+.erwr-search-result {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 16px;
+  border: none;
+  border-bottom: 1px solid var(--erwr-line-soft);
+  border-radius: 0;
+  background: transparent;
+  color: var(--erwr-ink);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.1s;
+}
+
+.erwr-search-result:last-child {
+  border-bottom: none;
+}
+
+.erwr-search-result:hover,
+.erwr-search-result:focus {
+  background: var(--erwr-surface-hi);
+  outline: none;
+}
+
+.erwr-search-result-title {
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--erwr-ink-bright);
+}
+
+.erwr-search-result-kind {
+  flex: 0 0 auto;
+  font-size: 11px;
+  color: var(--erwr-muted);
+  padding: 2px 7px;
+  border: 1px solid var(--erwr-line-soft);
+  border-radius: 4px;
+}
+
+/* ===== ERWR search: grouped results ===== */
+.erwr-search-group {
+  border-bottom: 1px solid var(--erwr-line-soft);
+}
+
+.erwr-search-group:last-child {
+  border-bottom: none;
+}
+
+.erwr-search-group-label {
+  display: block;
+  padding: 6px 16px 4px;
+  font-family: var(--font-ui);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--erwr-teal);
+  background: rgba(56, 159, 135, 0.06);
+}
+
+.erwr-search-result {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 16px;
+  border: none;
+  border-bottom: 1px solid rgba(var(--erwr-teal-rgb), 0.06);
+  border-radius: 0;
+  background: transparent;
+  color: var(--erwr-ink);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.1s;
+}
+
+.erwr-search-result:last-child {
+  border-bottom: none;
+}
+
+.erwr-search-result:hover,
+.erwr-search-result:focus {
+  background: var(--erwr-surface-hi);
+  outline: none;
+}
+
+.erwr-search-empty {
+  padding: 14px 16px;
+  color: var(--erwr-muted);
+  font-size: var(--text-sm);
+  text-align: center;
+}
+
+/* ===== ERWR search: alias match and text sizing ===== */
+.erwr-search-result-title {
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--erwr-ink-bright);
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.erwr-search-result-alias {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--erwr-teal);
+}
+
+/* ===== ERWR region detail: trait card colors ===== */
+.detail .rule-item {
+  background: var(--erwr-surface) !important;
+  border-color: var(--erwr-line) !important;
+  color: var(--erwr-ink);
+}
+.detail .rule-item .rule-head strong {
+  color: var(--erwr-ink-bright);
+}
+.detail .rule-item .minor {
+  color: var(--erwr-muted);
+}
+.detail .rule-item dt {
+  color: var(--erwr-muted);
+}
+.detail .rule-item dd {
+  color: var(--erwr-ink);
+}
+
+/* Trait card: title row with inline categories */
+.erwr-trait-title-row {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+.erwr-trait-categories {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+/* Trait effect lines: one per row, plain text */
+.erwr-trait-effects {
+  margin-top: 6px;
+  display: grid;
+  gap: 3px;
+}
+.erwr-trait-effect-line {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: var(--erwr-ink);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.erwr-trait-tech-line {
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  color: var(--erwr-muted);
+  margin-top: 2px;
+}
+
+/* Effect line tone: green for positive, red for negative */
+.erwr-effect-positive { color: var(--vic-positive, #7fb883); }
+.erwr-effect-negative { color: var(--vic-negative, #d4746a); }
+.erwr-effect-neutral  { color: var(--erwr-ink); }
+
+/* Normalize pill text color in detail panel to body text */
+.detail .pill,
+.detail a.pill {
+  color: var(--vic-text-primary, #eeede6) !important;
+}
+.detail .pill.tag-mapi {
+  color: var(--vic-accent, #6f9c74) !important;
+}
+/* Keep building/resource pills readable */
+.detail .pill.tag-arable {
+  color: var(--vic-text-primary, #eeede6) !important;
+}
+/* Discoverable resource pills: dashed border to distinguish from capped */
+.detail .discoverable-pill {
+  border-style: dashed;
+  opacity: 0.85;
+}
+/* Hover state: highlight surface */
+.region-row:hover {
+  background: var(--vic-bg-hover, #2d3330);
+  border-color: var(--vic-border-accent, #6c856d) !important;
+}
+
+/* Selected / active state */
+.region-row[aria-pressed="true"],
+.region-row[aria-current="true"] {
+  background: var(--vic-bg-hover, #2d3330);
+  border-color: var(--vic-accent, #6f9c74) !important;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--vic-accent, #6f9c74) 40%, transparent);
+}
+
+/* English key code */
+.region-row .tag {
+  color: var(--vic-secondary, #dbb363);
+}
+
+/* Chinese name (main title) */
+.region-row .name {
+  color: var(--vic-text-primary, #eeede6);
+}
+
+/* Regular body text in cards */
+.region-row .country-meta {
+  color: var(--vic-text-muted, #9fa8a1);
+}
+
+/* Muted / secondary text */
+.region-row .minor {
+  color: var(--vic-text-muted, #9fa8a1);
+}
+
+/* Detail arrow button */
+.region-row .row-detail-button {
+  background: var(--vic-bg-pill, #1c1f1d);
+  border-color: var(--vic-border-subtle, #383f3b);
+  color: var(--vic-text-primary, #eeede6);
+}
+.region-row .row-detail-button:hover,
+.region-row .row-detail-button:focus-visible {
+  background: var(--vic-bg-hover, #2d3330);
+  border-color: var(--vic-border-accent, #6c856d);
+}
+
+/* Strategic region pills (tag-region) */
+.region-row .pill.tag-region {
+  background: var(--vic-bg-pill, #1c1f1d);
+  border-color: var(--vic-border-subtle, #383f3b);
+  color: var(--vic-text-primary, #eeede6);
+}
+.region-row a.pill.tag-region:hover {
+  background: var(--vic-bg-hover, #2d3330);
+  border-color: var(--vic-border-accent, #6c856d);
+  color: var(--vic-num-accent, #dbb363);
+}
+
+/* State trait pills (tag-tradition) */
+.region-row .pill.tag-tradition {
+  background: var(--vic-bg-pill, #1c1f1d);
+  border-color: color-mix(in srgb, var(--vic-secondary, #dbb363) 55%, var(--vic-border-subtle, #383f3b));
+  color: var(--vic-secondary, #dbb363);
+}
+.region-row .pill.tag-tradition:hover {
+  background: var(--vic-bg-hover, #2d3330);
+  border-color: var(--vic-secondary, #dbb363);
+  color: var(--vic-num-base, #f5f3ea);
+}
+
+/* MAPI pills */
+.region-row .pill.tag-mapi {
+  background: var(--vic-bg-pill, #1c1f1d);
+  border-color: var(--vic-border-accent, #6c856d);
+  color: var(--vic-accent, #6f9c74);
+}
+.region-row .pill.tag-mapi:hover {
+  background: var(--vic-bg-hover, #2d3330);
+  border-color: var(--vic-accent, #6f9c74);
+  color: var(--vic-num-base, #f5f3ea);
+}
+
+/* Resource count chips */
+.region-row .building-chip {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 2px 4px 2px 0;
+  min-width: unset;
+  gap: 3px;
+}
+.region-row .building-chip .resource-icon {
+  width: 36px;
+  height: 36px;
+}
+.region-row .discoverable-chip {
+  background: transparent;
+  border: none;
+  opacity: 1;
+}
+.region-row .building-chip-count {
+  color: var(--vic-num-base, #f5f3ea);
+  font-size: 13px;
+}
+
+/* Hide map export button (not available in ERWR site) */
+#mapExportButton {
+  display: none !important;
+}
+
+/* ===== ERWR search: wider box, bigger text, inline alias ===== */
+
+/* Wrapper: stretch to hero width */
+.erwr-hero-search-wrapper {
+  max-width: none;
+}
+
+/* Search box itself: full hero width */
+.erwr-hero-search {
+  max-width: none;
+  margin-left: 0;
+  margin-right: 0;
+  padding: 16px 20px;
+  font-size: var(--text-base);
+}
+
+.erwr-hero-search-input {
+  font-size: var(--text-base);
+}
+
+/* Dropdown: match wrapper width, use viewport height */
+.erwr-search-dropdown {
+  max-height: min(72vh, 900px);
+}
+
+/* Result rows: bigger text */
+.erwr-search-result {
+  padding: 11px 18px;
+}
+
+.erwr-search-result-title {
+  font-size: var(--text-base);
+  flex-direction: row;
+  align-items: baseline;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* Alias inline after title, same row, separated by · */
+.erwr-search-result-alias {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--erwr-teal);
+}
+.erwr-search-result-alias::before {
+  content: "· ";
+  color: var(--erwr-muted);
+}
+
+/* Group label bigger */
+.erwr-search-group-label {
+  font-size: 11px;
+  padding: 7px 18px 5px;
+}
+
+/* ===== ERWR Hero: wide layout and bigger overall font ===== */
+
+/* Hero container: much wider on large screens */
+.erwr-hero {
+  max-width: min(1400px, 92vw) !important;
+  width: 100%;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* Title larger */
+.erwr-hero h1 {
+  font-size: clamp(32px, 3.8vw, 54px) !important;
+  white-space: normal !important;
+}
+
+/* Kicker letter-spacing OK, bump size */
+.erwr-hero .home-kicker {
+  font-size: 13px;
+  letter-spacing: 0.16em;
+}
+
+/* Description text bigger */
+.erwr-hero-desc {
+  font-size: 16px !important;
+  max-width: none !important;
+  line-height: 1.75;
+}
+
+/* Action card text bigger */
+.erwr-action-copy strong {
+  font-size: 15px !important;
+}
+
+/* Action cards: single column */
+.erwr-hero-actions {
+  grid-template-columns: 1fr !important;
+  max-width: none !important;
+}
+
+/* ===== ERWR misc fixes ===== */
+
+/* Sort select: light parchment colors */
+#sortSelect,
+.results #sortSelect {
+  background: var(--erwr-surface) !important;
+  border-color: var(--erwr-line) !important;
+  color: var(--erwr-ink) !important;
+  border-radius: 5px;
+  padding: 3px 8px;
+}
+#sortSelect:hover,
+.results #sortSelect:hover {
+  border-color: var(--erwr-teal) !important;
+}
+#sortSelect option {
+  background: var(--erwr-surface-raised);
+  color: var(--erwr-ink);
+}
+
+/* Result head (count row) on region view */
+.result-head {
+  background: var(--erwr-bg) !important;
+}
+
+/* More gap between hero text and search box */
+.erwr-hero-search-wrapper {
+  margin-top: 28px;
+}
+.erwr-hero-desc {
+  margin-bottom: 0 !important;
+}
+
+/* Home: no overflow scroll when content fits */
+body[data-view="home"].resources-only .layout {
+  overflow-y: auto;
+  height: auto !important;
+  min-height: calc(100vh - var(--chrome-height));
+}
+
+body[data-view="home"].resources-only .results {
+  min-height: 0 !important;
+  height: auto !important;
+}
+
+/* ===== ERWR Diff: vanilla comparison ===== */
+:root {
+  --erwr-diff:        #7B4FBE;
+  --erwr-diff-light:  #A07AD4;
+  --erwr-diff-bg:     rgba(123, 79, 190, 0.09);
+  --erwr-diff-border: rgba(123, 79, 190, 0.35);
+}
+
+/* Diff toggle button active state */
+#erwrDiffToggle[aria-pressed="true"] {
+  border-color: var(--erwr-diff-border) !important;
+  background: var(--erwr-diff-bg) !important;
+  color: var(--erwr-diff) !important;
+}
+#erwrDiffToggle[aria-pressed="true"] .lucide-icon {
+  opacity: 1;
+  filter: none !important;
+}
+
+/* Delta value: e.g. "+105" or "-5" after a resource count */
+.erwr-diff-delta {
+  color: var(--erwr-diff);
+  font-size: 11px;
+  font-weight: 700;
+  margin-left: 2px;
+  white-space: nowrap;
+}
+
+/* Diff pill labels (mod新增 / mod删除 / mod调整) */
+.erwr-diff-pill {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  min-height: var(--chip-height);
+  padding: 0 6px;
+  margin-left: 4px;
+  border: 1px solid var(--erwr-diff-border);
+  border-radius: 4px;
+  background: var(--erwr-diff-bg);
+  color: var(--erwr-diff);
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  line-height: var(--line-ui);
+  white-space: nowrap;
+}
+
+/* mod新增: outline highlight on existing elements */
+.erwr-diff-added-wrap {
+  outline: 1px solid var(--erwr-diff-border);
+  outline-offset: 1px;
+  border-radius: 3px;
+}
+
+/* mod删除: removed resource chip overlay */
+.erwr-diff-removed-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 4px 2px 0;
+  min-width: unset;
+  opacity: 0.42;
+  filter: grayscale(0.5);
+  position: relative;
+}
+.erwr-diff-removed-chip .resource-icon {
+  width: 36px;
+  height: 36px;
+}
+.erwr-diff-removed-chip-count {
+  font-size: 13px;
+  color: var(--erwr-muted);
+}
+
+/* Vanilla modifier text in trait cards */
+.erwr-diff-vanilla-effect {
+  color: var(--erwr-muted);
+  font-size: 11px;
+  margin-top: 4px;
+  font-style: italic;
+}
+
+/* Name variants */
+.erwr-name-variants { display:flex; flex-direction:column; gap:10px; }
+.erwr-name-variant {
+  border:1px solid var(--vic-border-subtle, #383f3b);
+  border-radius:8px;
+  padding:8px 12px;
+  background: var(--vic-bg-card, #232725);
+}
+.erwr-name-variant-name {
+  font-weight:600;
+  display:block;
+  margin-bottom:4px;
+}
+.erwr-flavor-trigger { color: var(--vic-text-muted, #9fa8a1); font-size:.92em; line-height:1.5; }
+.erwr-flavor-line {
+  padding-left: 1.2em;
+  text-indent: -1.2em;
+}
+
+/* "Start statistics" button */
+.culture-incorporation-start {
+  border: 1px solid var(--vic-border-accent, #6c856d);
+  background: var(--vic-accent, #6f9c74);
+  color: var(--vic-accent-text, #121a13);
+  font-weight: 700;
+}
+.culture-incorporation-start:hover {
+  background: var(--vic-num-accent, #dbb363);
+  color: var(--vic-accent-text, #121a13);
+}
+
+/* Detail back arrow: full opacity so it stands out clearly on the light green button */
+.detail-back-button .lucide-icon {
+  opacity: 1;
+}
+
+/* Lightweight site version badge in topbar and home footer */
+.erwr-version-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 0 8px;
+  border: 1px solid var(--erwr-line);
+  border-radius: 999px;
+  background: rgba(var(--erwr-surface-rgb), 0.72);
+  color: var(--erwr-muted);
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  user-select: none;
+}
+
+@media (max-width: 760px) {
+  .erwr-version-badge {
+    display: none;
+  }
+}
+
+.erwr-version-footer {
+  margin: 20px 0 6px;
+  color: var(--erwr-teal-pale);
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-align: center;
+}
+
+.erwr-hero .home-copyright {
+  margin-top: 6px;
+}
+
+/* ===== ERWR Home v1.8.005: Enriched Portal Hero + 4 Cards + Footer ===== */
+body:not([data-view="home"]) .erwr-home-body,
+body:not([data-view="home"]) .erwr-home-footer {
+  display: none !important;
+}
+
+body[data-view="home"].resources-only .layout {
+  display: block !important;
+  height: auto !important;
+  min-height: calc(100vh - var(--chrome-height));
+  padding: clamp(24px, 4vh, 44px) 16px 36px !important;
+  overflow-y: auto !important;
+  box-sizing: border-box;
+}
+
+body[data-view="home"].resources-only .home-left-column {
+  position: static !important;
+  inset: auto !important;
+  display: grid !important;
+  grid-template-rows: auto !important;
+  gap: 16px;
+  width: 100%;
+  max-width: 1020px !important;
+  margin: 0 auto;
+}
+
+body[data-view="home"].resources-only .results {
+  display: none !important;
+}
+
+body[data-view="home"].resources-only #homeWelcome.home-welcome.erwr-hero {
+  width: 100%;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 20px 24px !important;
+  gap: 14px;
+  border: 1px solid var(--vic-border-accent) !important;
+  border-radius: 8px;
+  background:
+    linear-gradient(125deg, color-mix(in srgb, var(--vic-title-bar) 78%, var(--vic-bg-card)), color-mix(in srgb, var(--vic-sub-header) 62%, var(--vic-bg-card))),
+    var(--vic-bg-card) !important;
+  box-shadow: var(--shadow) !important;
+  text-align: left !important;
+}
+
+body[data-view="home"].resources-only #homeWelcome.erwr-hero .home-kicker {
+  margin: 0 !important;
+  font-size: 11px !important;
+  letter-spacing: 0.12em;
+  text-align: left !important;
+}
+
+body[data-view="home"].resources-only #homeWelcome.erwr-hero h1 {
+  margin: 0 !important;
+  font-size: clamp(22px, 2vw, 28px) !important;
+  line-height: 1.24;
+  text-align: left !important;
+}
+
+body[data-view="home"].resources-only #homeWelcome.erwr-hero .home-hero-subtitle {
+  margin: 0 !important;
+  font-size: var(--text-sm) !important;
+  line-height: 1.5;
+  text-align: left !important;
+}
+
+.erwr-hero-intro {
+  display: grid;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--vic-border-subtle);
+  color: color-mix(in srgb, var(--vic-text-primary) 92%, var(--vic-text-muted));
+  font-size: 15px;
+  line-height: 1.72;
+}
+
+.erwr-hero-intro p {
+  margin: 0;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.erwr-home-body {
+  display: grid;
+  gap: 14px;
+}
+
+.erwr-home-body .erwr-hero-search-wrapper {
+  width: 100%;
+  max-width: none !important;
+  margin: 0 !important;
+}
+
+.erwr-home-body .erwr-hero-search {
+  max-width: none !important;
+  margin: 0 !important;
+}
+
+.erwr-home-body .erwr-hero-actions {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 12px;
+  max-width: none !important;
+  margin: 0 !important;
+}
+
+.erwr-home-body .erwr-action-card {
+  min-height: 76px;
+  padding: 14px 18px;
+}
+
+.erwr-home-body .erwr-action-copy {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.erwr-home-body .erwr-action-copy strong {
+  font-size: 15.5px;
+}
+
+.erwr-home-body .erwr-action-desc {
+  display: block;
+  margin: 0;
+  color: var(--vic-text-muted);
+  font-size: 13px;
+  line-height: 1.45;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.erwr-home-footer {
+  display: grid;
+  gap: 6px;
+  padding-top: 4px;
+}
+
+.erwr-home-footer .erwr-version-footer {
+  margin: 0;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  body[data-view="home"].resources-only .layout {
+    padding: 12px !important;
+  }
+
+  body[data-view="home"].resources-only #homeWelcome.home-welcome.erwr-hero {
+    padding: 16px !important;
+  }
+
+  .erwr-home-body .erwr-hero-actions {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}

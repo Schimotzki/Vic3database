@@ -1,0 +1,5 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#262138"/>
+  <rect x="33" y="33" width="446" height="446" rx="74" fill="none" stroke="#C59E52" stroke-width="12"/>
+  <text x="256" y="390" fill="#F2F0F5" stroke="#FFFFFF" stroke-width="2" paint-order="stroke fill" font-family="Segoe Print, Segoe UI, cursive" font-weight="700" font-size="380" text-anchor="middle">V</text>
+</svg>

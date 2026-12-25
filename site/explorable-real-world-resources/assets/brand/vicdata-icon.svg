@@ -1,0 +1,9 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="92" fill="#1A3829"/>
+  <rect x="31" y="31" width="450" height="450" rx="72" fill="none" stroke="#587A62" stroke-width="11"/>
+  <g fill="#F0EAD6" stroke="#FAF6E8" stroke-width="1.5" paint-order="stroke fill" font-family="Segoe Print, Segoe UI, cursive" font-weight="700" text-anchor="middle">
+    <text x="256" y="191" font-size="146">Vic3</text>
+    <text x="256" y="292" font-size="114">Data</text>
+    <text x="256" y="391" font-size="114">Base</text>
+  </g>
+</svg>

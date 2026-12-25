@@ -1,0 +1,1315 @@
+/* ==========================================================================
+   Vicdata 三站定稿深色配色体系 (site-1.8.000)
+   - [data-site="vanilla"] : 钢蓝炭灰（冷钢蓝顶栏 + 中性炭灰主体 + 古典金铜）
+   - [data-site="vc"]      : 皇家酒红 + 纯炭灰
+   - [data-site="erwr"]    : 地形图册（暗岩灰 + 复古松绿）
+   ========================================================================== */
+
+[data-site="vanilla"] {
+  --vic-title-bar: #243038;
+  --vic-sub-header: #202b32;
+  --vic-nav-bar: #252627;
+  --vic-bg-page: #1a1a19;
+  --vic-bg-card: #252524;
+  --vic-bg-pill: #1e1e1d;
+  --vic-bg-hover: #30302e;
+  --vic-bg-disabled: #212120;
+  --vic-border-accent: #8c744a;
+  --vic-border-subtle: #3d3c3a;
+  --vic-text-primary: #f0eadc;
+  --vic-text-muted: #a6a29a;
+  --vic-text-disabled: #726f69;
+  --vic-num-base: #f7f2e7;
+  --vic-num-accent: #d9b56a;
+  --vic-accent: #c49f56;
+  --vic-accent-text: #19150f;
+  --vic-secondary: #96aab5;
+  --vic-positive: #78b37c;
+  --vic-negative: #d6746a;
+}
+
+[data-site="vc"] {
+  --vic-title-bar: #451e25;
+  --vic-sub-header: #381a20;
+  --vic-nav-bar: #262424;
+  --vic-bg-page: #1a1919;
+  --vic-bg-card: #252424;
+  --vic-bg-pill: #1e1d1d;
+  --vic-bg-hover: #302e2e;
+  --vic-bg-disabled: #212020;
+  --vic-border-accent: #8f754c;
+  --vic-border-subtle: #3c3939;
+  --vic-text-primary: #f0eadc;
+  --vic-text-muted: #a6a09d;
+  --vic-text-disabled: #756f6d;
+  --vic-num-base: #f7f2e6;
+  --vic-num-accent: #d9b56a;
+  --vic-accent: #c8a258;
+  --vic-accent-text: #1a150f;
+  --vic-secondary: #c4727a;
+  --vic-positive: #78b37c;
+  --vic-negative: #d6746a;
+}
+
+[data-site="erwr"] {
+  --vic-title-bar: #1f3026;
+  --vic-sub-header: #1b2921;
+  --vic-nav-bar: #232624;
+  --vic-bg-page: #181a19;
+  --vic-bg-card: #232725;
+  --vic-bg-pill: #1c1f1d;
+  --vic-bg-hover: #2d3330;
+  --vic-bg-disabled: #1f2220;
+  --vic-border-accent: #6c856d;
+  --vic-border-subtle: #383f3b;
+  --vic-text-primary: #eeede6;
+  --vic-text-muted: #9fa8a1;
+  --vic-text-disabled: #6f7772;
+  --vic-num-base: #f5f3ea;
+  --vic-num-accent: #dbb363;
+  --vic-accent: #6f9c74;
+  --vic-accent-text: #121a13;
+  --vic-secondary: #dbb363;
+  --vic-positive: #7fb883;
+  --vic-negative: #d4746a;
+}
+
+/* [data-site="trrr"]: Tech&Res × 真实资源兼容包（定稿：深锰矿紫 × 雾紫灰 × 哑光钛金） */
+[data-site="trrr"] {
+  --vic-title-bar: #262138;
+  --vic-sub-header: #1f1b2e;
+  --vic-nav-bar: #252230;
+  --vic-bg-page: #18161f;
+  --vic-bg-card: #221f2c;
+  --vic-bg-pill: #1c1925;
+  --vic-bg-hover: #2d293a;
+  --vic-bg-disabled: #1e1c26;
+  --vic-border-accent: #6a608f;
+  --vic-border-subtle: #3a354b;
+  --vic-text-primary: #f2f0f5;
+  --vic-text-muted: #a69fba;
+  --vic-text-disabled: #726c85;
+  --vic-num-base: #faf9fc;
+  --vic-num-accent: #d4b068;
+  --vic-accent: #c59e52;
+  --vic-accent-text: #1b1629;
+  --vic-secondary: #9c8fd1;
+  --vic-positive: #7fb883;
+  --vic-negative: #d6746a;
+}
+
+/* [data-site="ra"]: RA 历史时间线人物资料站（深咖黑 × 暖琥珀铜金，与 ra-theme.css 保持一致） */
+[data-site="ra"] {
+  --vic-title-bar: #342618;
+  --vic-sub-header: #291e14;
+  --vic-nav-bar: #23201d;
+  --vic-bg-page: #161514;
+  --vic-bg-card: #22201e;
+  --vic-bg-pill: #1b1918;
+  --vic-bg-hover: #2d2925;
+  --vic-bg-disabled: #1f1d1b;
+  --vic-border-accent: #9a7740;
+  --vic-border-subtle: #3a3530;
+  --vic-text-primary: #f1ebdd;
+  --vic-text-muted: #a89f92;
+  --vic-text-disabled: #736c62;
+  --vic-num-base: #f7f1e3;
+  --vic-num-accent: #ebb954;
+  --vic-accent: #d6a23e;
+  --vic-accent-text: #18130b;
+  --vic-secondary: #d9743c;
+  --vic-positive: #78b37c;
+  --vic-negative: #d6746a;
+}
+
+/* ---------- 语义映射至既有站点 CSS 变量 ---------- */
+[data-site] {
+  color-scheme: dark;
+  --bg: var(--vic-bg-page);
+  --surface: var(--vic-bg-card);
+  --surface-raised: var(--vic-bg-hover);
+  --panel: var(--vic-sub-header);
+  --line: var(--vic-border-subtle);
+  --ink: var(--vic-text-primary);
+  --muted: var(--vic-text-muted);
+  --accent: var(--vic-accent);
+  --accent-2: var(--vic-secondary);
+  --accent-blue: var(--vic-nav-bar);
+  --good: var(--vic-positive);
+  --warn: var(--vic-num-accent);
+  --positive: var(--vic-positive);
+  --negative: var(--vic-negative);
+  --gold: var(--vic-accent);
+  --chip-bg: var(--vic-bg-pill);
+  --panel-glass: color-mix(in srgb, var(--vic-bg-card) 94%, transparent);
+  --panel-glass-strong: color-mix(in srgb, var(--vic-bg-card) 98%, transparent);
+  --state-border: color-mix(in srgb, var(--vic-border-accent) 60%, transparent);
+  --state-selected: var(--vic-border-accent);
+  --vic-sister-vanilla-bg: linear-gradient(125deg, rgba(36, 48, 56, 0.72), rgba(37, 37, 36, 0.94));
+  --vic-sister-vanilla-bg-hover: linear-gradient(125deg, rgba(44, 60, 70, 0.86), rgba(48, 48, 46, 0.96));
+  --vic-sister-vanilla-border: rgba(140, 116, 74, 0.45);
+  --vic-sister-vanilla-border-hover: #c49f56;
+  --vic-sister-vanilla-tag: #c49f56;
+  --vic-sister-vc-bg: linear-gradient(125deg, rgba(69, 30, 37, 0.74), rgba(37, 36, 36, 0.94));
+  --vic-sister-vc-bg-hover: linear-gradient(125deg, rgba(84, 38, 46, 0.88), rgba(48, 46, 46, 0.96));
+  --vic-sister-vc-border: rgba(143, 117, 76, 0.46);
+  --vic-sister-vc-border-hover: #c8a258;
+  --vic-sister-vc-tag: #c8a258;
+  --vic-sister-erwr-bg: linear-gradient(125deg, rgba(31, 48, 38, 0.76), rgba(35, 39, 37, 0.94));
+  --vic-sister-erwr-bg-hover: linear-gradient(125deg, rgba(40, 62, 49, 0.88), rgba(45, 51, 48, 0.96));
+  --vic-sister-erwr-border: rgba(108, 133, 109, 0.46);
+  --vic-sister-erwr-border-hover: #6f9c74;
+  --vic-sister-erwr-tag: #7fb883;
+  --vic-sister-ra-bg: linear-gradient(125deg, rgba(58, 38, 22, 0.78), rgba(34, 31, 29, 0.95));
+  --vic-sister-ra-bg-hover: linear-gradient(125deg, rgba(72, 46, 26, 0.90), rgba(45, 40, 36, 0.97));
+  --vic-sister-ra-border: rgba(217, 116, 60, 0.46);
+  --vic-sister-ra-border-hover: #d9743c;
+  --vic-sister-ra-tag: #e8a774;
+  --vic-sister-trrr-bg: linear-gradient(125deg, rgba(46, 39, 71, 0.80), rgba(34, 31, 44, 0.95));
+  --vic-sister-trrr-bg-hover: linear-gradient(125deg, rgba(58, 49, 89, 0.90), rgba(45, 41, 58, 0.97));
+  --vic-sister-trrr-border: rgba(106, 96, 143, 0.52);
+  --vic-sister-trrr-border-hover: #c59e52;
+  --vic-sister-trrr-tag: #d4b068;
+  --vic-quote-border: color-mix(in srgb, var(--vic-accent) 68%, transparent);
+  --vic-quote-bg: color-mix(in srgb, var(--vic-bg-pill) 74%, transparent);
+  --vic-quote-highlight: var(--vic-num-accent);
+  --vic-quote-finale: var(--vic-num-base);
+  --vic-fact-bg: color-mix(in srgb, var(--vic-bg-pill) 84%, transparent);
+  --vic-fact-border: color-mix(in srgb, var(--vic-border-accent) 55%, var(--vic-border-subtle));
+}
+
+/* ---------- 滚动条 ---------- */
+[data-site] * {
+  scrollbar-color: var(--vic-border-accent) var(--vic-bg-pill);
+}
+
+[data-site] *::-webkit-scrollbar-track,
+[data-site] *::-webkit-scrollbar-corner {
+  background: var(--vic-bg-pill);
+}
+
+[data-site] *::-webkit-scrollbar-thumb {
+  border: 3px solid var(--vic-bg-pill);
+  background: var(--vic-border-accent);
+}
+
+[data-site] *::-webkit-scrollbar-thumb:hover {
+  background: var(--vic-accent);
+}
+
+/* ---------- 页面基底与首页布局 ---------- */
+[data-site] body {
+  background: var(--vic-bg-page);
+  color: var(--vic-text-primary);
+}
+
+[data-site] body[data-view="home"] .layout,
+[data-site] body[data-view="interest-group"] .layout,
+[data-site] .changelog-page {
+  background:
+    radial-gradient(circle at 80% 6%, color-mix(in srgb, var(--vic-title-bar) 48%, transparent), transparent 36%),
+    var(--vic-bg-page);
+}
+
+[data-site] .home-welcome {
+  border-color: var(--vic-border-accent);
+  background:
+    linear-gradient(125deg, color-mix(in srgb, var(--vic-title-bar) 78%, var(--vic-bg-card)), color-mix(in srgb, var(--vic-sub-header) 62%, var(--vic-bg-card))),
+    var(--vic-bg-card);
+}
+
+[data-site] .home-guide-button {
+  border-color: var(--vic-border-accent);
+  background: color-mix(in srgb, var(--vic-nav-bar) 88%, var(--vic-bg-card));
+  color: var(--vic-text-primary);
+}
+
+[data-site] .home-guide-button:hover {
+  border-color: var(--vic-accent);
+  background: var(--vic-bg-hover);
+  color: var(--vic-num-accent);
+}
+
+[data-site] .home-footer-note .home-copyright {
+  border-top-color: var(--vic-border-subtle);
+  color: var(--vic-text-muted);
+}
+
+/* ---------- 顶栏与导航 ---------- */
+[data-site] .topbar {
+  border-bottom: 1px solid var(--vic-border-accent);
+  background: linear-gradient(180deg, var(--vic-title-bar) 0%, var(--vic-sub-header) 100%);
+}
+
+[data-site] .topbar-nav-summary,
+[data-site] .topbar-nav-item {
+  color: var(--vic-text-primary);
+}
+
+[data-site] .topbar-nav-group.is-current > .topbar-nav-summary,
+[data-site] .topbar-nav-summary:hover,
+[data-site] .topbar-nav-group[open] > .topbar-nav-summary,
+[data-site] .topbar-nav-item:hover,
+[data-site] .topbar-nav-item[aria-current="true"] {
+  border-color: var(--vic-border-accent);
+  background: var(--vic-nav-bar);
+  color: var(--vic-accent);
+}
+
+[data-site] .topbar-nav-popover .topbar-nav-subitem {
+  color: var(--vic-text-secondary);
+}
+
+[data-site] .topbar-nav-popover .topbar-nav-subitem::before {
+  background: color-mix(in srgb, var(--vic-border-accent) 70%, transparent);
+}
+
+[data-site] .topbar-nav-popover .topbar-nav-subitem:hover,
+[data-site] .topbar-nav-popover .topbar-nav-subitem[aria-current="true"] {
+  color: var(--vic-accent);
+}
+
+[data-site] .topbar-nav-popover .topbar-nav-subitem:hover::before,
+[data-site] .topbar-nav-popover .topbar-nav-subitem[aria-current="true"]::before {
+  background: var(--vic-accent);
+}
+
+[data-site] .topbar-nav-popover,
+[data-site] .language-menu-popover {
+  border-color: var(--vic-border-accent);
+  background: var(--vic-bg-card);
+}
+
+[data-site] .topbar-icon-select,
+[data-site] .topbar-icon-button,
+[data-site] .topbar-link,
+[data-site] .dialog-close-button,
+[data-site] .detail-back-button,
+[data-site] .back-to-top-button {
+  border-color: var(--vic-border-subtle);
+  background: var(--vic-nav-bar);
+  color: var(--vic-text-primary);
+}
+
+[data-site] .topbar-icon-select:hover,
+[data-site] .topbar-icon-button:hover,
+[data-site] .topbar-link:hover,
+[data-site] .dialog-close-button:hover,
+[data-site] .detail-back-button:hover,
+[data-site] .back-to-top-button:hover {
+  border-color: var(--vic-border-accent);
+  background: var(--vic-bg-hover);
+  color: var(--vic-accent);
+}
+
+[data-site] .topbar-icon-select select,
+[data-site] #sortSelect {
+  color-scheme: dark;
+  color: var(--vic-text-primary);
+}
+
+[data-site] .topbar-icon-select select option,
+[data-site] #sortSelect option,
+[data-site] select option {
+  background: var(--vic-bg-card);
+  color: var(--vic-text-primary);
+}
+
+[data-site] .lucide-icon {
+  filter: brightness(0) invert(0.92) !important;
+}
+
+/* ---------- 表单与输入框 ---------- */
+[data-site] input[type="search"],
+[data-site] input[type="text"],
+[data-site] input[type="number"],
+[data-site] select {
+  border-color: var(--vic-border-subtle);
+  background: var(--vic-bg-pill);
+  color: var(--vic-text-primary);
+}
+
+[data-site] input::placeholder {
+  color: var(--vic-text-muted);
+}
+
+/* ---------- 卡片、面板、列表与弹窗 ---------- */
+[data-site] .filters,
+[data-site] .results,
+[data-site] .detail,
+[data-site] .changelog-panel,
+[data-site] .change-card,
+[data-site] .global-search-dialog,
+[data-site] .info-dialog,
+[data-site] .home-panel,
+[data-site] .news-board-panel,
+[data-site] .company-solver-detail-pane,
+[data-site] .settings-placeholder {
+  border-color: var(--vic-border-subtle);
+  background: var(--vic-bg-card);
+  color: var(--vic-text-primary);
+}
+
+[data-site] .home-card,
+[data-site] .home-tool-card,
+[data-site] .home-entry,
+[data-site] .home-news-item,
+[data-site] .home-link-card,
+[data-site] .country-row,
+[data-site] .culture-row,
+[data-site] .region-row,
+[data-site] .state-region-row,
+[data-site] .company-row,
+[data-site] .company-wall-item,
+[data-site] .company-composer-card,
+[data-site] .company-solver-card,
+[data-site] .company-solver-company-detail,
+[data-site] .economy-card,
+[data-site] .news-row,
+[data-site] .news-rail-box,
+[data-site] .about-stat,
+[data-site] .detail-card {
+  border-color: var(--vic-border-subtle);
+  background: var(--vic-bg-card);
+  color: var(--vic-text-primary);
+}
+
+[data-site] .field-grid,
+[data-site] .mini-grid {
+  background: transparent;
+  color: var(--vic-text-primary);
+}
+
+[data-site] .home-tools,
+[data-site] .home-wall {
+  border-color: var(--vic-border-subtle);
+  background: color-mix(in srgb, var(--vic-bg-card) 68%, var(--vic-bg-page));
+}
+
+[data-site] .home-tools-heading,
+[data-site] .home-wall-heading {
+  border-bottom-color: var(--vic-border-subtle);
+  background: var(--vic-sub-header);
+}
+
+[data-site] .home-card:hover,
+[data-site] .home-tool-card:hover,
+[data-site] .home-entry:hover,
+[data-site] .home-news-item:hover,
+[data-site] .home-link-card:hover,
+[data-site] .country-row:hover,
+[data-site] .culture-row:hover,
+[data-site] .region-row:hover,
+[data-site] .state-region-row:hover,
+[data-site] .company-row:hover,
+[data-site] .company-wall-item:hover,
+[data-site] .company-composer-card:hover,
+[data-site] .company-solver-card:hover,
+[data-site] .economy-card:hover,
+[data-site] .news-row:hover {
+  border-color: var(--vic-border-accent);
+  background: var(--vic-bg-hover);
+}
+
+[data-site] .country-row[aria-current="true"],
+[data-site] .country-row[aria-pressed="true"],
+[data-site] .culture-row[aria-current="true"],
+[data-site] .culture-row[aria-pressed="true"],
+[data-site] .region-row[aria-current="true"],
+[data-site] .region-row[aria-pressed="true"],
+[data-site] .state-region-row[aria-current="true"],
+[data-site] .state-region-row[aria-pressed="true"],
+[data-site] .company-row[aria-current="true"],
+[data-site] .company-row[aria-pressed="true"],
+[data-site] .economy-card[aria-pressed="true"],
+[data-site] .global-search-dialog-results .country-row[aria-selected="true"] {
+  border-color: var(--vic-border-accent);
+  background: var(--vic-bg-hover);
+  box-shadow: inset 3px 0 0 var(--vic-accent);
+}
+
+[data-site] .home-tool-copy small,
+[data-site] .home-entry small,
+[data-site] .home-card-label,
+[data-site] .country-meta,
+[data-site] .minor,
+[data-site] .about-stat-label,
+[data-site] .field-grid dt,
+[data-site] .mini-grid dt,
+[data-site] .news-rail-box small {
+  color: var(--vic-text-muted);
+}
+
+[data-site] .tag {
+  color: var(--vic-secondary);
+}
+
+/* ---------- 胶囊、筛选标签与分页 Tab ---------- */
+[data-site] .pill,
+[data-site] a.pill,
+[data-site] .filter-token,
+[data-site] .ideology-choice,
+[data-site] .home-news-tab,
+[data-site] .news-link-button,
+[data-site] .home-news-more,
+[data-site] .news-pagination span,
+[data-site] .list-mode-button,
+[data-site] .company-filter-collapse-button,
+[data-site] .economy-search button,
+[data-site] .economy-resource-map,
+[data-site] .economy-change-filters button,
+[data-site] .segmented,
+[data-site] .segmented button,
+[data-site] .row-detail-button,
+[data-site] .company-minimap-btn {
+  border-color: var(--vic-border-subtle);
+  background: var(--vic-bg-pill);
+  color: var(--vic-text-primary);
+}
+
+[data-site] .concept-tag {
+  border: 0;
+  background: transparent;
+}
+
+[data-site] .results .law-row-title .concept-tag,
+[data-site] .results .ideology-row-title .concept-tag {
+  color: var(--vic-text-muted);
+}
+
+[data-site] .pill:hover,
+[data-site] a.pill:hover,
+[data-site] .filter-token:hover,
+[data-site] .ideology-choice:hover,
+[data-site] .home-news-tab:hover,
+[data-site] .news-link-button:hover,
+[data-site] .home-news-more:hover,
+[data-site] .list-mode-button:hover,
+[data-site] .company-filter-collapse-button:hover,
+[data-site] .economy-search button:hover,
+[data-site] .economy-resource-map:hover,
+[data-site] .segmented button:hover,
+[data-site] .row-detail-button:hover {
+  border-color: var(--vic-border-accent);
+  background: var(--vic-bg-hover);
+}
+
+[data-site] .filter-token[aria-pressed="true"],
+[data-site] .ideology-choice[aria-pressed="true"],
+[data-site] .home-news-tab[aria-pressed="true"],
+[data-site] .list-mode-button[aria-pressed="true"],
+[data-site] .economy-change-filters button[aria-pressed="true"],
+[data-site] .segmented button[aria-pressed="true"] {
+  border-color: var(--vic-border-accent);
+  background: color-mix(in srgb, var(--vic-accent) 22%, var(--vic-bg-pill));
+  color: var(--vic-num-accent);
+}
+
+[data-site] .filter-token.resource-filter-token,
+[data-site] .filter-token.dlc-filter-token {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
+[data-site] .filter-token.resource-filter-token:hover,
+[data-site] .filter-token.dlc-filter-token:hover {
+  border-color: rgba(200, 164, 91, 0.6);
+  background: rgba(200, 164, 91, 0.1);
+}
+
+[data-site] .filter-token.resource-filter-token[aria-pressed="true"],
+[data-site] .filter-token.dlc-filter-token[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: rgba(200, 164, 91, 0.18);
+  box-shadow: inset 0 0 0 1px rgba(200, 164, 91, 0.36);
+}
+
+/* ---------- 强调 CTA、入口卡片按钮、禁用态、数字与正负值 ---------- */
+[data-site] .company-solver-run,
+[data-site] .culture-incorporation-start.is-dirty {
+  border-color: var(--vic-border-accent);
+  background: var(--vic-accent);
+  color: var(--vic-accent-text);
+  font-weight: 800;
+}
+
+[data-site] .culture-incorporation-start:not(.is-dirty) {
+  border-color: color-mix(in srgb, var(--vic-border-accent) 68%, transparent);
+  background: color-mix(in srgb, var(--vic-accent) 14%, var(--vic-bg-card));
+  color: var(--vic-num-accent);
+  font-weight: 700;
+}
+
+[data-site] .company-solver-run:hover:not(:disabled),
+[data-site] .culture-incorporation-start.is-dirty:hover:not(:disabled) {
+  background: var(--vic-num-accent);
+  color: var(--vic-accent-text);
+}
+
+[data-site] .culture-incorporation-start:not(.is-dirty):hover:not(:disabled) {
+  border-color: var(--vic-accent);
+  background: color-mix(in srgb, var(--vic-accent) 24%, var(--vic-bg-card));
+  color: var(--vic-text-primary);
+}
+
+[data-site] .company-solver-entry-button {
+  border-color: var(--vic-border-accent);
+  background: var(--vic-sub-header);
+  color: var(--vic-text-primary);
+}
+
+[data-site] .company-solver-entry-button small {
+  color: var(--vic-text-muted);
+}
+
+[data-site] .company-solver-entry-button:hover:not(:disabled) {
+  border-color: var(--vic-accent);
+  background: var(--vic-bg-hover);
+  color: var(--vic-num-accent);
+}
+
+[data-site] button:disabled,
+[data-site] button[disabled],
+[data-site] .is-disabled {
+  border-color: var(--vic-border-subtle) !important;
+  background: var(--vic-bg-disabled) !important;
+  color: var(--vic-text-disabled) !important;
+  cursor: not-allowed;
+}
+
+[data-site] .about-stat strong,
+[data-site] .state-stat-value,
+[data-site] .building-chip-count,
+[data-site] .company-solver-card-head strong,
+[data-site] .num-base {
+  color: var(--vic-num-base);
+}
+
+[data-site] #resultCount,
+[data-site] .news-chip {
+  color: var(--vic-num-accent);
+}
+
+[data-site] .modifier-positive,
+[data-site] .erwr-effect-positive {
+  color: var(--vic-positive) !important;
+}
+
+[data-site] .pill.bad,
+[data-site] .modifier-negative,
+[data-site] .erwr-effect-negative {
+  color: var(--vic-negative) !important;
+}
+
+/* ---------- 全站实体 11 色系、属性/状态层与三类特例（docs/DESIGN_LANGUAGE.md §4.1） ---------- */
+[data-site] {
+  --tag-c1: 217, 128, 106;
+  --tag-c2: 127, 176, 138;
+  --tag-c3: 217, 152, 90;
+  --tag-c4: 207, 177, 94;
+  --tag-c5: 143, 149, 224;
+  --tag-c6: 98, 180, 189;
+  --tag-c7: 126, 182, 220;
+  --tag-c8: 154, 166, 90;
+  --tag-c9: 181, 139, 189;
+  --tag-c10: 199, 154, 169;
+  --tag-c11: 185, 174, 150;
+  --tag-warm-white: 238, 232, 221;
+  --tag-lang: 120, 168, 176;
+  --tag-trad: 162, 169, 110;
+}
+
+[data-site] .pill[data-concept-kind],
+[data-site] .pill[class*="tag-"],
+[data-site] .pill.law-pill,
+[data-site] .pill.prestige-good-pill,
+[data-site] .pill.company-link-pill,
+[data-site] .pill.good,
+[data-site] .pill.warn,
+[data-site] .pill.special,
+[data-site] .ct-chip[data-concept-kind] {
+  --tag-rgb: var(--tag-c11);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-color: rgba(var(--tag-rgb), 0.37);
+  background: rgba(var(--tag-rgb), 0.16);
+  color: color-mix(in srgb, rgb(var(--tag-rgb)) 55%, rgb(var(--tag-warm-white)));
+}
+
+[data-site] .ct-chip[data-concept-kind] > span,
+[data-site] .ct-chip.ct-country-chip[data-concept-kind] .pill-tag-code {
+  color: inherit;
+}
+
+/* 胶囊内实体图标：透明直接落底、无底盒/边框/阴影，锁高不锁宽、像素级垂直居中 */
+[data-site] .pill .pill-icon,
+[data-site] .pill > picture,
+[data-site] .pill > picture > img,
+[data-site] .pill .law-icon,
+[data-site] .pill .technology-reference-icon,
+[data-site] .pill .interest-group-icon,
+[data-site] .pill .ideology-icon,
+[data-site] .pill .trait-icon,
+[data-site] .pill .dlc-icon,
+[data-site] .pill .prestige-good-icon,
+[data-site] .pill .character-role-pill-icon,
+[data-site] .pill .character-trait-pill-icon,
+[data-site] .pill .character-meta-icon,
+[data-site] .pill .company-logo,
+[data-site] .pill:not(.company-building-pill) .resource-icon {
+  display: block;
+  height: 15px;
+  width: auto;
+  max-width: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  flex: 0 0 auto;
+  object-fit: contain;
+}
+
+[data-site] .pill > picture {
+  display: inline-flex;
+  align-items: center;
+  width: auto;
+  max-width: none;
+  line-height: 0;
+}
+
+[data-site] .pill .pill-label,
+[data-site] .pill > span:not(.pill-tag-code):not(.building-kind-badge) {
+  min-width: 0;
+  line-height: 1.25;
+}
+
+/* 主权国家前置 3 字等宽 TAG 徽标（无内框，与条件解读器 .pdx-tag 一致） */
+[data-site] .pill .pill-tag-code {
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+  top: 0.5px;
+  font-family: "Cascadia Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  opacity: 0.9;
+  flex: 0 0 auto;
+}
+
+[data-site] .pill.extension-building-pill:not(.company-building-pill) {
+  border-style: dashed;
+  border-color: rgba(var(--tag-rgb), 0.56);
+  box-shadow: inset 3px 0 0 rgba(var(--tag-rgb), 0.72);
+}
+
+[data-site] a.pill[data-concept-kind]:hover,
+[data-site] a.pill[class*="tag-"]:hover,
+[data-site] a.pill.law-pill:hover,
+[data-site] a.pill.prestige-good-pill:hover,
+[data-site] a.pill.company-link-pill:hover,
+[data-site] button.pill[data-concept-kind]:hover,
+[data-site] .pill.is-clickable-filter:hover,
+[data-site] .ct-chip.is-interactive[data-concept-kind]:hover {
+  border-color: rgba(var(--tag-rgb), 0.7);
+  background: rgba(var(--tag-rgb), 0.28);
+  color: #fff8e6;
+}
+
+/* 11 色系基础实体映射 */
+[data-site] .pill[data-concept-kind="country"],
+[data-site] .ct-chip[data-concept-kind="country"] {
+  --tag-rgb: var(--tag-c1);
+}
+
+[data-site] .pill[data-concept-kind="stateRegion"],
+[data-site] .pill[data-concept-kind="strategicRegion"],
+[data-site] .pill[data-concept-kind="geographicRegion"],
+[data-site] .pill[data-concept-kind="stateTrait"],
+[data-site] .ct-chip[data-concept-kind="stateRegion"],
+[data-site] .ct-chip[data-concept-kind="strategicRegion"],
+[data-site] .ct-chip[data-concept-kind="geographicRegion"],
+[data-site] .ct-chip[data-concept-kind="stateTrait"],
+[data-site] .pill.tag-region,
+[data-site] .pill.tag-state-trait,
+[data-site] .pill.tag-sea {
+  --tag-rgb: var(--tag-c2);
+}
+
+[data-site] .pill[data-concept-kind="building"],
+[data-site] .pill[data-concept-kind="goods"],
+[data-site] .pill[data-concept-kind="prestigeGood"],
+[data-site] .pill[data-concept-kind="company"],
+[data-site] .pill[data-concept-kind="productionMethod"],
+[data-site] .ct-chip[data-concept-kind="building"],
+[data-site] .ct-chip[data-concept-kind="goods"],
+[data-site] .ct-chip[data-concept-kind="prestigeGood"],
+[data-site] .ct-chip[data-concept-kind="company"],
+[data-site] .ct-chip[data-concept-kind="productionMethod"],
+[data-site] .pill.tag-arable,
+[data-site] .pill.tag-industry,
+[data-site] .pill.tag-good,
+[data-site] .pill.prestige-good-pill,
+[data-site] .pill.company-link-pill {
+  --tag-rgb: var(--tag-c3);
+}
+
+[data-site] .pill[data-concept-kind="law"],
+[data-site] .pill[data-concept-kind="lawGroup"],
+[data-site] .pill[data-concept-kind="lawAmendment"],
+[data-site] .pill[data-concept-kind="institution"],
+[data-site] .pill[data-concept-kind="decree"],
+[data-site] .pill[data-concept-kind="characterRole"],
+[data-site] .ct-chip[data-concept-kind="law"],
+[data-site] .ct-chip[data-concept-kind="lawGroup"],
+[data-site] .ct-chip[data-concept-kind="lawAmendment"],
+[data-site] .ct-chip[data-concept-kind="institution"],
+[data-site] .ct-chip[data-concept-kind="decree"],
+[data-site] .ct-chip[data-concept-kind="characterRole"],
+[data-site] .pill.tag-character-role,
+[data-site] .pill.tag-law,
+[data-site] .pill.law-pill {
+  --tag-rgb: var(--tag-c4);
+}
+
+[data-site] .pill[data-concept-kind="interestGroup"],
+[data-site] .pill[data-concept-kind="interestGroupTrait"],
+[data-site] .pill[data-concept-kind="party"],
+[data-site] .pill[data-concept-kind="politicalMovement"],
+[data-site] .ct-chip[data-concept-kind="interestGroup"],
+[data-site] .ct-chip[data-concept-kind="interestGroupTrait"],
+[data-site] .ct-chip[data-concept-kind="party"],
+[data-site] .ct-chip[data-concept-kind="politicalMovement"],
+[data-site] .pill.tag-ig-trait-1,
+[data-site] .pill.tag-ig-trait-2,
+[data-site] .pill.tag-ig-trait-3 {
+  --tag-rgb: var(--tag-c5);
+}
+
+[data-site] .pill[data-concept-kind="powerBloc"],
+[data-site] .pill[data-concept-kind="treaty"],
+[data-site] .pill[data-concept-kind="treatyArticle"],
+[data-site] .pill[data-concept-kind="diplomaticAction"],
+[data-site] .pill[data-concept-kind="subjectType"],
+[data-site] .ct-chip[data-concept-kind="powerBloc"],
+[data-site] .ct-chip[data-concept-kind="treaty"],
+[data-site] .ct-chip[data-concept-kind="treatyArticle"],
+[data-site] .ct-chip[data-concept-kind="diplomaticAction"],
+[data-site] .ct-chip[data-concept-kind="subjectType"] {
+  --tag-rgb: var(--tag-c6);
+}
+
+[data-site] .pill[data-concept-kind="technology"],
+[data-site] .ct-chip[data-concept-kind="technology"],
+[data-site] .pill.tag-technology {
+  --tag-rgb: var(--tag-c7);
+}
+
+[data-site] .pill[data-concept-kind="combatUnit"],
+[data-site] .pill[data-concept-kind="shipType"],
+[data-site] .pill[data-concept-kind="shipModification"],
+[data-site] .pill[data-concept-kind="mobilizationOption"],
+[data-site] .pill[data-concept-kind="military"],
+[data-site] .ct-chip[data-concept-kind="combatUnit"],
+[data-site] .ct-chip[data-concept-kind="shipType"],
+[data-site] .ct-chip[data-concept-kind="shipModification"],
+[data-site] .ct-chip[data-concept-kind="mobilizationOption"],
+[data-site] .ct-chip[data-concept-kind="military"] {
+  --tag-rgb: var(--tag-c8);
+}
+
+[data-site] .pill.tag-effect {
+  --tag-rgb: 120, 179, 124;
+}
+
+[data-site] .pill[data-concept-kind="ideology"],
+[data-site] .pill[data-concept-kind="character"],
+[data-site] .pill[data-concept-kind="characterTrait"],
+[data-site] .pill[data-concept-kind="characterRole"],
+[data-site] .pill[data-concept-kind="trait"],
+[data-site] .ct-chip[data-concept-kind="ideology"],
+[data-site] .ct-chip[data-concept-kind="character"],
+[data-site] .ct-chip[data-concept-kind="characterTrait"],
+[data-site] .ct-chip[data-concept-kind="trait"],
+[data-site] .pill.tag-ideology,
+[data-site] .pill.tag-trait,
+[data-site] .pill.tag-character-role {
+  --tag-rgb: var(--tag-c9);
+}
+
+[data-site] .pill[data-concept-kind="culture"],
+[data-site] .pill[data-concept-kind="cultureTrait"],
+[data-site] .pill[data-concept-kind="cultureTraitGroup"],
+[data-site] .pill[data-concept-kind="religion"],
+[data-site] .pill[data-concept-kind="popType"],
+[data-site] .pill[data-concept-kind="namePool"],
+[data-site] .ct-chip[data-concept-kind="culture"],
+[data-site] .ct-chip[data-concept-kind="cultureTrait"],
+[data-site] .ct-chip[data-concept-kind="cultureTraitGroup"],
+[data-site] .ct-chip[data-concept-kind="religion"],
+[data-site] .ct-chip[data-concept-kind="popType"],
+[data-site] .ct-chip[data-concept-kind="namePool"],
+[data-site] .pill.tag-religion,
+[data-site] .pill.tag-heritage-group,
+[data-site] .pill.tag-heritage,
+[data-site] .pill.tag-language-group,
+[data-site] .pill.tag-language,
+[data-site] .pill.tag-tradition {
+  --tag-rgb: var(--tag-c10);
+}
+
+[data-site] .pill.tag-heritage-group,
+[data-site] .pill.tag-language-group {
+  border-color: rgba(var(--tag-rgb), 0.54);
+  background: rgba(var(--tag-rgb), 0.22);
+  color: color-mix(in srgb, rgb(var(--tag-rgb)) 62%, rgb(var(--tag-warm-white)));
+  font-weight: 700;
+}
+
+[data-site] .pill[data-concept-kind="journal"],
+[data-site] .pill[data-concept-kind="event"],
+[data-site] .pill[data-concept-kind="decision"],
+[data-site] .pill[data-concept-kind="achievement"],
+[data-site] .pill[data-concept-kind="modifier"],
+[data-site] .pill[data-concept-kind="dlc"],
+[data-site] .ct-chip[data-concept-kind="journal"],
+[data-site] .ct-chip[data-concept-kind="event"],
+[data-site] .ct-chip[data-concept-kind="decision"],
+[data-site] .ct-chip[data-concept-kind="achievement"],
+[data-site] .ct-chip[data-concept-kind="modifier"],
+[data-site] .ct-chip[data-concept-kind="dlc"],
+[data-site] .pill.tag-journal,
+[data-site] .pill.tag-dlc {
+  --tag-rgb: var(--tag-c11);
+}
+
+/* 三类「本页保留专用色、其他页面归实体色系」特例 */
+[data-site] body[data-view="country"] .pill.tag-heritage-group,
+[data-site] body[data-view="country"] .pill.tag-heritage,
+[data-site] body[data-view="culture"] .pill.tag-heritage-group,
+[data-site] body[data-view="culture"] .pill.tag-heritage {
+  --tag-rgb: var(--tag-c10);
+}
+
+[data-site] body[data-view="country"] .pill.tag-language-group,
+[data-site] body[data-view="country"] .pill.tag-language,
+[data-site] body[data-view="culture"] .pill.tag-language-group,
+[data-site] body[data-view="culture"] .pill.tag-language {
+  --tag-rgb: var(--tag-lang);
+}
+
+[data-site] body[data-view="country"] .pill.tag-tradition,
+[data-site] body[data-view="culture"] .pill.tag-tradition {
+  --tag-rgb: var(--tag-trad);
+}
+
+[data-site] body[data-view="interest-group"] .pill.tag-ig-trait-1,
+[data-site] body[data-view="country"] .pill.tag-ig-trait-1 {
+  --tag-rgb: 214, 116, 106;
+}
+
+[data-site] body[data-view="interest-group"] .pill.tag-ig-trait-2,
+[data-site] body[data-view="country"] .pill.tag-ig-trait-2 {
+  --tag-rgb: 120, 179, 124;
+}
+
+[data-site] body[data-view="interest-group"] .pill.tag-ig-trait-3,
+[data-site] body[data-view="country"] .pill.tag-ig-trait-3 {
+  --tag-rgb: 217, 181, 106;
+}
+
+[data-site] body[data-view="ideology"] .pill.law-pill.stance-strongly-approve,
+[data-site] body[data-view="law"] .pill.law-pill.stance-strongly-approve,
+[data-site] body[data-view="ideology"] .pill.tag-ideology.stance-strongly-approve,
+[data-site] body[data-view="law"] .pill.tag-ideology.stance-strongly-approve {
+  --tag-rgb: 95, 184, 138;
+  box-shadow: inset 3px 0 0 rgba(95, 184, 138, 0.72);
+}
+
+[data-site] body[data-view="ideology"] .pill.law-pill.stance-approve,
+[data-site] body[data-view="law"] .pill.law-pill.stance-approve,
+[data-site] body[data-view="ideology"] .pill.tag-ideology.stance-approve,
+[data-site] body[data-view="law"] .pill.tag-ideology.stance-approve {
+  --tag-rgb: 120, 179, 124;
+}
+
+[data-site] body[data-view="ideology"] .pill.law-pill.stance-neutral,
+[data-site] body[data-view="law"] .pill.law-pill.stance-neutral,
+[data-site] body[data-view="ideology"] .pill.tag-ideology.stance-neutral,
+[data-site] body[data-view="law"] .pill.tag-ideology.stance-neutral {
+  --tag-rgb: 185, 174, 150;
+}
+
+[data-site] body[data-view="ideology"] .pill.law-pill.stance-disapprove,
+[data-site] body[data-view="law"] .pill.law-pill.stance-disapprove,
+[data-site] body[data-view="ideology"] .pill.tag-ideology.stance-disapprove,
+[data-site] body[data-view="law"] .pill.tag-ideology.stance-disapprove {
+  --tag-rgb: 214, 116, 106;
+}
+
+[data-site] body[data-view="ideology"] .pill.law-pill.stance-strongly-disapprove,
+[data-site] body[data-view="law"] .pill.law-pill.stance-strongly-disapprove,
+[data-site] body[data-view="ideology"] .pill.tag-ideology.stance-strongly-disapprove,
+[data-site] body[data-view="law"] .pill.tag-ideology.stance-strongly-disapprove {
+  --tag-rgb: 224, 99, 90;
+  box-shadow: inset 3px 0 0 rgba(224, 99, 90, 0.75);
+}
+
+/* 属性 / 状态中性灰层与少数语义色 */
+[data-site] .pill.tag-type,
+[data-site] .pill.tag-tier,
+[data-site] .pill.tag-company-ownership,
+[data-site] .pill.tag-release,
+[data-site] .pill.tag-muted,
+[data-site] .pill.tag-more,
+[data-site] .pill.tag-historical-image,
+[data-site] .pill.tag-effect.is-neutral {
+  border-color: rgba(185, 174, 150, 0.28);
+  background: rgba(185, 174, 150, 0.12);
+  color: #dcd6c8;
+}
+
+[data-site] .pill.good,
+[data-site] .pill.tag-effect.is-positive {
+  --tag-rgb: 120, 179, 124;
+}
+
+[data-site] .pill.tag-ig-added {
+  --tag-rgb: 120, 179, 124;
+  box-shadow: inset 3px 0 0 rgba(120, 179, 124, 0.7);
+}
+
+[data-site] .pill.warn,
+[data-site] .pill.tag-mapi {
+  --tag-rgb: 217, 181, 106;
+}
+
+[data-site] .pill.tag-ig-changed,
+[data-site] .pill.tag-changed-outline {
+  --tag-rgb: 217, 181, 106;
+  box-shadow: inset 3px 0 0 rgba(217, 181, 106, 0.72);
+}
+
+[data-site] .pill.special,
+[data-site] .pill.tag-special,
+[data-site] .pill.tag-dual {
+  --tag-rgb: 201, 123, 139;
+}
+
+[data-site] .pill.tag-effect.is-negative {
+  --tag-rgb: 214, 116, 106;
+}
+
+[data-site] .pill.tag-ig-removed {
+  --tag-rgb: 214, 116, 106;
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+}
+
+[data-site] .pill.tag-prestige-kind.is-special {
+  --tag-rgb: var(--tag-c3);
+}
+
+[data-site] .pill.tag-prestige-kind.is-generic {
+  --tag-rgb: var(--tag-c11);
+}
+
+[data-site] .pill.tag-vc {
+  --tag-rgb: 217, 164, 92;
+  border-color: rgba(217, 164, 92, 0.5);
+  background: rgba(217, 164, 92, 0.16);
+  box-shadow: inset 3px 0 0 rgba(217, 164, 92, 0.72);
+}
+
+[data-site] .pill.tag-recent-update,
+[data-site] .pill.tag-recent-adjusted {
+  color: #bff6ea;
+  border-color: rgba(86, 204, 184, 0.58);
+  background: rgba(28, 112, 102, 0.34);
+}
+
+[data-site] .pill.tag-recent-added {
+  color: #d6ffe6;
+  border-color: rgba(94, 214, 148, 0.64);
+  background: rgba(34, 128, 76, 0.36);
+}
+
+[data-site] .pill.tag-recent-update:hover,
+[data-site] .pill.tag-recent-adjusted:hover {
+  border-color: rgba(114, 224, 204, 0.78);
+  background: rgba(34, 134, 122, 0.44);
+}
+
+[data-site] .pill.tag-recent-added:hover {
+  border-color: rgba(118, 232, 168, 0.82);
+  background: rgba(42, 150, 90, 0.46);
+}
+
+[data-site] .company-logo,
+[data-site] .results .company-row.company-compact-row > picture,
+[data-site] .economy-card img,
+[data-site] .economy-detail-head > img {
+  background: var(--vic-bg-pill);
+  border-color: var(--vic-border-subtle);
+}
+
+[data-site] .company-composer-card .company-logo,
+[data-site] .company-composer-company-link .company-logo,
+[data-site] .company-solver-icon .company-logo {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+[data-site] .concept-tooltip,
+[data-site] .map-tooltip,
+[data-site] .company-minimap-tooltip {
+  border-color: color-mix(in srgb, var(--vic-border-accent) 62%, transparent);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--vic-sub-header) 32%, var(--vic-bg-card)), color-mix(in srgb, var(--vic-bg-card) 98%, transparent));
+  color: var(--vic-text-primary);
+}
+
+[data-site] .concept-tooltip.is-locked {
+  border-color: color-mix(in srgb, var(--vic-accent) 90%, transparent);
+}
+
+[data-site] .map-viewport {
+  border-color: var(--vic-border-subtle);
+  background: var(--vic-bg-page);
+}
+
+[data-site="erwr"] .map-viewport,
+[data-site="trrr"] .map-viewport {
+  background: var(--vic-sub-header);
+}
+
+/* ---------- 经济 / 成就 / 科技 / 国家 / 资讯 / 需求面板站色统一 ---------- */
+[data-site] body[data-view="building"] .results,
+[data-site] body[data-view="goods"] .results,
+[data-site] body[data-view="pop"] .results,
+[data-site] body[data-view="achievement"] .results {
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--vic-title-bar) 24%, transparent), transparent 34%),
+    var(--vic-bg-card);
+}
+
+[data-site] body.detail-page[data-view="building"] .detail,
+[data-site] body.detail-page[data-view="goods"] .detail,
+[data-site] body.detail-page[data-view="achievement"] .detail {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--vic-sub-header) 82%, var(--vic-bg-card)), var(--vic-bg-page));
+}
+
+[data-site] .economy-toolbar,
+[data-site] .achievement-toolbar {
+  background: linear-gradient(180deg, var(--vic-bg-card) 76%, transparent);
+}
+
+[data-site] .achievement-search button,
+[data-site] .news-pagination button,
+[data-site] .news-search {
+  border-color: var(--vic-border-subtle);
+  background: var(--vic-bg-pill);
+  color: var(--vic-text-primary);
+}
+
+[data-site] .achievement-search button:hover,
+[data-site] .achievement-search button:focus-visible,
+[data-site] .news-pagination button:hover:not(:disabled) {
+  border-color: var(--vic-border-accent);
+  background: var(--vic-bg-hover);
+}
+
+[data-site] .country-overview-card,
+[data-site] .country-resource-overview > div,
+[data-site] .technology-detail-overview-card {
+  border-color: var(--vic-border-subtle);
+  background: color-mix(in srgb, var(--vic-sub-header) 55%, var(--vic-bg-card));
+}
+
+[data-site] .country-starting-technology-era,
+[data-site] .technology-research-result,
+[data-site] .technology-related-item {
+  border-color: var(--vic-border-subtle);
+  background: color-mix(in srgb, var(--vic-bg-pill) 78%, var(--vic-bg-card));
+}
+
+[data-site] .goods-facts > div,
+[data-site] .goods-needs dl > div {
+  background: var(--vic-bg-pill);
+}
+
+[data-site] .needs-substitute-label {
+  background: var(--vic-sub-header);
+  color: var(--vic-num-accent);
+}
+
+[data-site] .needs-wealth-table tbody td {
+  background: var(--vic-bg-card);
+}
+
+[data-site] .needs-wealth-total-row td {
+  border-top-color: var(--vic-accent);
+  background: var(--vic-sub-header) !important;
+}
+
+/* ---------- 条件解读器（PDX Interpreter）站色统一 ---------- */
+[data-site] .pdx-card {
+  border-color: color-mix(in srgb, var(--vic-border-accent) 44%, var(--vic-border-subtle));
+  background: color-mix(in srgb, var(--vic-bg-card) 86%, var(--vic-bg-page));
+}
+
+[data-site] .pdx-toolbar {
+  border-bottom-color: color-mix(in srgb, var(--vic-border-accent) 30%, var(--vic-border-subtle));
+  background: color-mix(in srgb, var(--vic-sub-header) 78%, var(--vic-bg-card));
+}
+
+[data-site] .pdx-row {
+  border-top-color: color-mix(in srgb, var(--vic-border-accent) 26%, var(--vic-border-subtle));
+}
+
+[data-site] .pdx-row-label {
+  border-right-color: color-mix(in srgb, var(--vic-border-accent) 26%, var(--vic-border-subtle));
+  background: color-mix(in srgb, var(--vic-sub-header) 58%, var(--vic-bg-card));
+  color: var(--vic-accent);
+}
+
+[data-site] .pdx-raw,
+[data-site] .pdx-annot-src {
+  border-color: var(--vic-border-subtle);
+  background: var(--vic-bg-pill);
+}
+
+[data-site] .pdx-weight-card,
+[data-site] .pdx-variant {
+  border-color: var(--vic-border-subtle);
+  background: color-mix(in srgb, var(--vic-bg-pill) 74%, var(--vic-bg-card));
+}
+
+/* ---------- 地图悬浮条、图例、科技树、人群需求、筛选弹层与徽章收口 ---------- */
+[data-site] .map-toolbar {
+  border-color: var(--vic-border-subtle);
+  background: color-mix(in srgb, var(--vic-bg-card) 90%, var(--vic-bg-page));
+}
+
+[data-site] .map-resource-context,
+[data-site] .map-country-context,
+[data-site] .map-culture-context {
+  border-color: color-mix(in srgb, var(--vic-border-accent) 52%, var(--vic-border-subtle));
+  background: color-mix(in srgb, var(--vic-sub-header) 86%, var(--vic-bg-page));
+  color: var(--vic-text-primary);
+}
+
+[data-site] .map-resource-context-version,
+[data-site] .map-culture-context-label {
+  color: var(--vic-text-muted);
+}
+
+[data-site] .mapi-map-legend,
+[data-site] .resource-map-legend,
+[data-site] .terrain-map-legend,
+[data-site] .subsistence-building-map-legend,
+[data-site] .country-incorporation-map-legend {
+  border-color: color-mix(in srgb, var(--vic-border-accent) 44%, var(--vic-border-subtle));
+  background: color-mix(in srgb, var(--vic-bg-card) 92%, var(--vic-bg-page));
+  color: var(--vic-text-primary);
+}
+
+[data-site] .technology-floating-controls {
+  border-color: var(--vic-border-subtle);
+  background: color-mix(in srgb, var(--vic-bg-card) 92%, var(--vic-bg-page));
+}
+
+[data-site] .technology-effect-chip {
+  color: var(--vic-secondary);
+  background: color-mix(in srgb, var(--vic-sub-header) 55%, var(--vic-bg-pill));
+}
+
+[data-site] .technology-node {
+  border-color: color-mix(in srgb, var(--vic-border-accent) 72%, var(--vic-border-subtle));
+  background: var(--vic-bg-card);
+}
+
+[data-site] .needs-substitutes-wrap {
+  background: var(--vic-bg-page);
+}
+
+[data-site] .needs-substitute-active {
+  background: color-mix(in srgb, var(--vic-sub-header) 55%, var(--vic-bg-card));
+}
+
+[data-site] .needs-wealth-wrap {
+  background: var(--vic-bg-page);
+}
+
+[data-site] .needs-wealth-tier-row th {
+  background: color-mix(in srgb, var(--vic-title-bar) 78%, var(--vic-bg-card));
+}
+
+[data-site] .needs-wealth-political-row th {
+  background: color-mix(in srgb, var(--vic-sub-header) 88%, var(--vic-bg-card));
+}
+
+[data-site] .needs-wealth-table .needs-wealth-project-cell {
+  background: color-mix(in srgb, var(--vic-sub-header) 74%, var(--vic-bg-card));
+}
+
+[data-site] .needs-wealth-table thead .needs-wealth-project-cell {
+  background: var(--vic-title-bar);
+}
+
+[data-site] .needs-wealth-project-copy small {
+  color: var(--vic-text-muted);
+}
+
+[data-site] .needs-wealth-table tbody td[class*="needs-sol-"] {
+  background: color-mix(in srgb, var(--needs-sol-color) 20%, var(--vic-bg-page));
+}
+
+[data-site] .needs-wealth-table tbody tr:nth-child(even) td[class*="needs-sol-"] {
+  background: color-mix(in srgb, var(--needs-sol-color) 24%, var(--vic-bg-card));
+}
+
+[data-site] .filter-token-group {
+  border-color: var(--vic-border-subtle);
+  background: color-mix(in srgb, var(--vic-bg-pill) 72%, var(--vic-bg-card));
+}
+
+[data-site] .filter-row-label {
+  border-color: var(--vic-border-subtle);
+  background: var(--vic-bg-pill);
+  color: var(--vic-text-muted);
+}
+
+[data-site] .mobile-culture-filter-category,
+[data-site] .mobile-culture-filter-option {
+  border-color: var(--vic-border-subtle);
+  background: var(--vic-bg-card);
+  color: var(--vic-text-primary);
+}
+
+[data-site] .country-interest-group-status-badge.is-vc {
+  border-color: color-mix(in srgb, var(--vic-secondary) 60%, transparent);
+  color: var(--vic-secondary);
+}
+
+[data-site] .company-diff-version-group,
+[data-site] .company-diff-item {
+  background: color-mix(in srgb, var(--vic-bg-pill) 82%, transparent);
+}
+
+[data-site] .subboard-placeholder-card {
+  border-color: var(--vic-border-subtle);
+  background: var(--vic-bg-card);
+  color: var(--vic-text-primary);
+}
+
+[data-site] .subboard-placeholder-card p {
+  color: var(--vic-text-muted);
+}

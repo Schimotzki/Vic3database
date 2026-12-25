@@ -1,0 +1,1109 @@
+/* ============================================================================
+   Vic3 Database 2.x — Standalone Technology Research & Spread Simulator
+   Route: /technology/simulator
+   Follows DESIGN.md & docs/DESIGN_LANGUAGE.md (zero blur, zero emoji, .tnum)
+   ============================================================================ */
+
+.v2-tsim-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Unified 36px Workbench Toolbar */
+.v2-tsim-toolbar {
+  padding: 10px 14px;
+}
+
+.v2-tsim-toolbar-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.v2-tsim-toolbar-row .v2-btn-sm,
+.v2-tsim-toolbar-row .v2-select {
+  height: 36px;
+}
+
+.v2-tsim-cat-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.v2-tsim-cat-icon {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
+.v2-tsim-country-picker {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.v2-tsim-country-label {
+  font-size: 12.5px;
+  color: var(--vic-text-muted);
+  white-space: nowrap;
+}
+
+.v2-tsim-country-trigger {
+  min-width: 180px;
+  justify-content: space-between;
+}
+
+.v2-tsim-country-clear {
+  padding: 0 8px;
+}
+
+.v2-tsim-country-popover {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 40;
+  width: 280px;
+  border-radius: 8px;
+  border: 1px solid var(--vic-border-accent);
+  background: var(--vic-bg-card);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+}
+
+.v2-tsim-country-search-box {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--vic-border-subtle);
+  background: var(--vic-bg-page);
+  color: var(--vic-text-muted);
+}
+
+.v2-tsim-country-search-box input {
+  width: 100%;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--vic-text-primary);
+  font-size: 12.5px;
+}
+
+.v2-tsim-country-options {
+  display: flex;
+  flex-direction: column;
+  max-height: 300px;
+  overflow-y: auto;
+  padding: 4px;
+}
+
+.v2-tsim-country-opt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--vic-text-primary);
+  font-size: 12.5px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.v2-tsim-country-opt:hover {
+  background: var(--vic-bg-hover);
+}
+
+.v2-tsim-country-opt.is-active {
+  background: color-mix(in srgb, var(--vic-accent) 16%, var(--vic-bg-card));
+  color: var(--vic-num-accent);
+}
+
+.v2-tsim-country-opt.is-clear {
+  color: var(--vic-text-muted);
+  border-bottom: 1px solid var(--vic-border-subtle);
+  border-radius: 0;
+  margin-bottom: 3px;
+}
+
+.v2-tsim-country-tag {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--vic-num-accent);
+  flex: 0 0 36px;
+}
+
+.v2-tsim-country-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.v2-tsim-country-empty {
+  padding: 12px 10px;
+  font-size: 12px;
+  color: var(--vic-text-muted);
+  text-align: center;
+}
+
+.v2-tsim-toolbar-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+/* Step 1 Panel: Interactive 5-Era Unlocked & Target & Spread Picker */
+.v2-tsim-picker-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 16px;
+}
+
+.v2-tsim-picker-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.v2-tsim-picker-title-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.v2-tsim-picker-title-group h1 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--vic-text-primary);
+}
+
+.v2-tsim-mode-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 7px;
+  border: 1px solid var(--vic-border-subtle);
+  background: var(--vic-bg-page);
+}
+
+.v2-tsim-mode-pill {
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 5px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--vic-text-muted);
+  font-size: 12.5px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.v2-tsim-mode-pill:hover {
+  color: var(--vic-text-primary);
+}
+
+.v2-tsim-mode-pill.is-active {
+  border-color: color-mix(in srgb, var(--vic-accent) 60%, var(--vic-border-subtle));
+  background: color-mix(in srgb, var(--vic-accent) 16%, var(--vic-bg-card));
+  color: var(--vic-num-accent);
+  font-weight: 600;
+}
+
+.v2-tsim-quick-eras {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.v2-tsim-era-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.v2-tsim-era-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 9px;
+  border-radius: 7px;
+  border: 1px solid var(--vic-border-subtle);
+  background: color-mix(in srgb, var(--vic-bg-page) 65%, var(--vic-bg-card));
+  min-width: 0;
+}
+
+.v2-tsim-era-col-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid color-mix(in srgb, var(--vic-border-subtle) 75%, transparent);
+}
+
+.v2-tsim-era-col-head strong {
+  font-size: 13px;
+  color: var(--vic-num-accent);
+}
+
+.v2-tsim-era-toggle-btn {
+  height: 24px;
+  padding: 0 7px;
+  border-radius: 4px;
+  border: 1px solid var(--vic-border-subtle);
+  background: var(--vic-bg-card);
+  color: var(--vic-text-muted);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.v2-tsim-era-toggle-btn:hover {
+  color: var(--vic-text-primary);
+  border-color: var(--vic-border-accent);
+}
+
+.v2-tsim-era-toggle-btn.is-queue-active {
+  border-color: var(--v2-pdx-c7);
+  color: #cfe6f7;
+  background: color-mix(in srgb, var(--v2-pdx-c7) 16%, var(--vic-bg-card));
+}
+
+.v2-tsim-era-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.v2-tsim-tech-chip {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  padding: 5px 8px;
+  border-radius: 5px;
+  border: 1px solid color-mix(in srgb, var(--vic-border-subtle) 85%, transparent);
+  background: var(--vic-bg-card);
+  color: var(--vic-text-muted);
+  font-size: 12.5px;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.12s ease, background-color 0.12s ease;
+}
+
+.v2-tsim-tech-chip:hover {
+  border-color: var(--vic-border-accent);
+  color: var(--vic-text-primary);
+}
+
+.v2-tsim-tech-chip img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  flex: 0 0 20px;
+}
+
+.v2-tsim-tech-chip-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.v2-tsim-tech-chip.is-unlocked {
+  background: color-mix(in srgb, var(--vic-positive) 16%, var(--vic-bg-card));
+  border-color: color-mix(in srgb, var(--vic-positive) 48%, var(--vic-border-subtle));
+  color: var(--vic-text-primary);
+}
+
+.v2-tsim-tech-chip.is-path-prereq:not(.is-unlocked) {
+  border-color: color-mix(in srgb, var(--v2-pdx-c7) 75%, var(--vic-border-subtle));
+  background: color-mix(in srgb, var(--v2-pdx-c7) 10%, var(--vic-bg-card));
+  color: var(--vic-text-primary);
+}
+
+.v2-tsim-tech-chip.is-target {
+  border-color: #f3e4bc;
+  box-shadow: inset 0 0 0 1px #f3e4bc;
+  background: color-mix(in srgb, var(--vic-accent) 18%, var(--vic-bg-card));
+  color: var(--vic-text-primary);
+  font-weight: 600;
+}
+
+.v2-tsim-chip-tag {
+  flex: 0 0 auto;
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-size: 12px;
+  line-height: 1.25;
+}
+
+.v2-tsim-chip-tag.is-done {
+  background: color-mix(in srgb, var(--vic-positive) 25%, var(--vic-bg-page));
+  color: #a6e3b2;
+}
+
+.v2-tsim-chip-tag.is-target {
+  background: color-mix(in srgb, var(--vic-accent) 26%, var(--vic-bg-page));
+  color: #f3e4bc;
+}
+
+.v2-tsim-chip-tag.is-queue {
+  background: color-mix(in srgb, var(--v2-pdx-c7) 26%, var(--vic-bg-page));
+  color: #cfe6f7;
+}
+
+.v2-tsim-picker-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--vic-text-muted);
+}
+
+.v2-tsim-legend-items {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.v2-tsim-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.v2-tsim-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.v2-tsim-swatch.is-unlocked {
+  background: color-mix(in srgb, var(--vic-positive) 28%, var(--vic-bg-card));
+  border: 1px solid color-mix(in srgb, var(--vic-positive) 72%, transparent);
+}
+
+.v2-tsim-swatch.is-target {
+  border: 2px solid #f3e4bc;
+  background: color-mix(in srgb, var(--vic-accent) 22%, var(--vic-bg-card));
+}
+
+.v2-tsim-swatch.is-prereq {
+  border: 1px solid var(--v2-pdx-c7);
+  background: color-mix(in srgb, var(--v2-pdx-c7) 18%, var(--vic-bg-card));
+}
+
+/* Main Bottom Split: Left Config + Right Live Results */
+.v2-tsim-workbench {
+  display: grid;
+  grid-template-columns: 440px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+
+.v2-tsim-controls-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.v2-tsim-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+}
+
+.v2-tsim-group.is-highlight {
+  border-color: color-mix(in srgb, var(--vic-accent) 44%, var(--vic-border-subtle));
+}
+
+.v2-tsim-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.v2-tsim-group-head h2 {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--vic-num-accent);
+}
+
+.v2-tsim-seg {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.v2-tsim-seg-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 8px 9px;
+  border-radius: 6px;
+  border: 1px solid var(--vic-border-subtle);
+  background: var(--vic-bg-page);
+  color: var(--vic-text-muted);
+  text-align: left;
+  cursor: pointer;
+}
+
+.v2-tsim-seg-btn strong {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--vic-text-primary);
+}
+
+.v2-tsim-seg-btn small {
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--vic-text-muted);
+}
+
+.v2-tsim-seg-btn:hover {
+  border-color: var(--vic-border-accent);
+}
+
+.v2-tsim-seg-btn.is-active {
+  border-color: var(--vic-accent);
+  background: color-mix(in srgb, var(--vic-accent) 14%, var(--vic-bg-card));
+}
+
+.v2-tsim-seg-btn.is-active strong {
+  color: var(--vic-num-accent);
+}
+
+/* Specified Spread Queue Builder */
+.v2-tsim-queue-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 7px;
+  border: 1px solid var(--vic-border-subtle);
+  background: var(--vic-bg-page);
+}
+
+.v2-tsim-queue-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.v2-tsim-queue-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.v2-tsim-queue-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 7px;
+  border-radius: 5px;
+  border: 1px solid var(--vic-border-subtle);
+  background: var(--vic-bg-card);
+  font-size: 12px;
+}
+
+.v2-tsim-queue-item img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+
+.v2-tsim-queue-item-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.v2-tsim-queue-wait-tag {
+  flex: 0 0 auto;
+  padding: 1px 5px;
+  border-radius: 3px;
+  border: 1px solid color-mix(in srgb, var(--vic-accent) 45%, transparent);
+  background: color-mix(in srgb, var(--vic-accent) 12%, var(--vic-bg-page));
+  color: var(--vic-num-accent);
+  font-size: 12px;
+}
+
+.v2-tsim-queue-done-tag {
+  flex: 0 0 auto;
+  padding: 1px 5px;
+  border-radius: 3px;
+  border: 1px solid color-mix(in srgb, var(--vic-positive) 50%, transparent);
+  background: color-mix(in srgb, var(--vic-positive) 14%, var(--vic-bg-page));
+  color: var(--vic-positive);
+  font-size: 12px;
+}
+
+.v2-tsim-queue-idle-tag {
+  flex: 0 0 auto;
+  padding: 1px 5px;
+  border-radius: 3px;
+  border: 1px solid var(--vic-border-subtle);
+  background: var(--vic-bg-page);
+  color: var(--vic-text-muted);
+  font-size: 12px;
+}
+
+.v2-tsim-queue-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.v2-tsim-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  border: 1px solid var(--vic-border-subtle);
+  background: var(--vic-bg-page);
+  color: var(--vic-text-muted);
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.v2-tsim-icon-btn:hover:not(:disabled) {
+  color: var(--vic-text-primary);
+  border-color: var(--vic-border-accent);
+}
+
+.v2-tsim-icon-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* Shared Form Controls */
+.v2-tsim-field-inline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  font-size: 12px;
+  color: var(--vic-text-muted);
+}
+
+.v2-tsim-field-inline .v2-select {
+  height: 30px;
+  min-width: 135px;
+}
+
+.v2-tsim-slider-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.v2-tsim-slider-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12.5px;
+  color: var(--vic-text-muted);
+}
+
+.v2-tsim-slider-head strong {
+  color: var(--vic-text-primary);
+  font-size: 14px;
+}
+
+.v2-tsim-slider-block input[type="range"] {
+  width: 100%;
+  accent-color: var(--vic-accent);
+}
+
+.v2-tsim-preset-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.v2-tsim-preset-btn {
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 4px;
+  border: 1px solid var(--vic-border-subtle);
+  background: var(--vic-bg-page);
+  color: var(--vic-text-muted);
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.v2-tsim-preset-btn:hover {
+  color: var(--vic-text-primary);
+  border-color: var(--vic-border-accent);
+}
+
+.v2-tsim-preset-btn.is-active {
+  border-color: var(--vic-accent);
+  background: color-mix(in srgb, var(--vic-accent) 16%, var(--vic-bg-card));
+  color: var(--vic-num-accent);
+}
+
+.v2-tsim-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.v2-tsim-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--vic-text-muted);
+}
+
+.v2-tsim-field .v2-input,
+.v2-tsim-field .v2-select {
+  height: 32px;
+  font-size: 12.5px;
+}
+
+.v2-tsim-tier-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.v2-tsim-tier-row .v2-btn {
+  justify-content: center;
+  padding: 0 6px;
+  height: 30px;
+  font-size: 12px;
+}
+
+.v2-tsim-school-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.v2-tsim-pb-effects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.v2-tsim-effect-pill {
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  border: 1px solid var(--vic-border-subtle);
+  background: var(--vic-bg-page);
+}
+
+.v2-tsim-effect-pill.is-pos {
+  border-color: color-mix(in srgb, var(--vic-positive) 45%, transparent);
+  color: var(--vic-positive);
+}
+
+.v2-tsim-effect-pill.is-accent {
+  border-color: color-mix(in srgb, var(--vic-accent) 48%, transparent);
+  color: var(--vic-num-accent);
+}
+
+.v2-tsim-subhint {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--vic-text-muted);
+}
+
+.v2-tsim-preset-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.v2-tsim-preset-cat {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.v2-tsim-preset-cat-label {
+  font-size: 12.5px;
+  color: var(--vic-text-muted);
+}
+
+.v2-tsim-chip-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.v2-tsim-preset-chip {
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 5px;
+  border: 1px solid var(--vic-border-subtle);
+  background: var(--vic-bg-page);
+  color: var(--vic-text-muted);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.v2-tsim-preset-chip:hover {
+  color: var(--vic-text-primary);
+  border-color: var(--vic-border-accent);
+}
+
+.v2-tsim-preset-chip.is-active {
+  border-color: var(--vic-accent);
+  background: color-mix(in srgb, var(--vic-accent) 16%, var(--vic-bg-card));
+  color: var(--vic-text-primary);
+}
+
+.v2-tsim-custom-details {
+  border-top: 1px solid var(--vic-border-subtle);
+  padding-top: 8px;
+}
+
+.v2-tsim-custom-details summary {
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--vic-num-accent);
+  user-select: none;
+}
+
+.v2-tsim-custom-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+
+/* Right Results Column */
+.v2-tsim-results-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.v2-tsim-result-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+}
+
+.v2-tsim-result-target {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.v2-tsim-result-target img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+
+.v2-tsim-result-target h2 {
+  margin: 0;
+  font-size: 16px;
+  color: var(--vic-text-primary);
+}
+
+.v2-tsim-result-target p {
+  margin: 2px 0 0;
+  font-size: 12px;
+}
+
+.v2-tsim-result-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.v2-tsim-target-select {
+  height: 32px;
+  min-width: 170px;
+  font-size: 12.5px;
+}
+
+.v2-tsim-compare-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding: 10px 12px;
+}
+
+.v2-tsim-compare-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--vic-border-subtle);
+  background: var(--vic-bg-page);
+  color: var(--vic-text-muted);
+  text-align: left;
+  cursor: pointer;
+}
+
+.v2-tsim-compare-cell:hover {
+  border-color: var(--vic-border-accent);
+}
+
+.v2-tsim-compare-cell.is-active {
+  border-color: var(--vic-accent);
+  background: color-mix(in srgb, var(--vic-accent) 12%, var(--vic-bg-card));
+}
+
+.v2-tsim-compare-cell > span {
+  font-size: 12.5px;
+}
+
+.v2-tsim-compare-cell strong {
+  font-size: 13.5px;
+  color: var(--vic-text-primary);
+}
+
+.v2-tsim-compare-cell .is-saved {
+  color: var(--vic-positive);
+  font-weight: 600;
+}
+
+.v2-tsim-reroll-btn {
+  border-color: var(--vic-accent);
+  background: color-mix(in srgb, var(--vic-accent) 16%, var(--vic-bg-card));
+  color: var(--vic-num-accent);
+}
+
+.v2-tsim-kpis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.v2-tsim-kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+}
+
+.v2-tsim-kpi.is-primary {
+  border-color: color-mix(in srgb, var(--vic-accent) 55%, var(--vic-border-subtle));
+  background: color-mix(in srgb, var(--vic-accent) 7%, var(--vic-bg-card));
+}
+
+.v2-tsim-kpi.is-penalty strong {
+  color: var(--vic-negative);
+}
+
+.v2-tsim-kpi > span {
+  font-size: 12px;
+}
+
+.v2-tsim-kpi strong {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--vic-text-primary);
+}
+
+.v2-tsim-kpi.is-primary strong {
+  color: var(--vic-num-accent);
+}
+
+.v2-tsim-kpi strong small {
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--vic-text-muted);
+}
+
+.v2-tsim-kpi > small {
+  font-size: 12.5px;
+  color: var(--vic-text-muted);
+  line-height: 1.4;
+}
+
+.v2-tsim-table-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+}
+
+.v2-tsim-table-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.v2-tsim-table-head h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--vic-text-primary);
+}
+
+.v2-tsim-table-scroll {
+  overflow-x: auto;
+}
+
+.v2-tsim-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+.v2-tsim-table th,
+.v2-tsim-table td {
+  padding: 7px 8px;
+  border-bottom: 1px solid color-mix(in srgb, var(--vic-border-subtle) 65%, transparent);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.v2-tsim-table th {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--vic-text-muted);
+}
+
+.v2-tsim-table th.is-num,
+.v2-tsim-table td.is-num {
+  text-align: right;
+}
+
+.v2-tsim-table tr.is-target {
+  background: color-mix(in srgb, var(--vic-accent) 10%, transparent);
+}
+
+.v2-tsim-table tr.is-auxiliary {
+  opacity: 0.85;
+}
+
+.v2-tsim-tech-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.v2-tsim-tech-cell img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  flex: 0 0 22px;
+}
+
+.v2-tsim-src-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 4px;
+  font-size: 12px;
+  border: 1px solid var(--vic-border-subtle);
+}
+
+.v2-tsim-src-badge.is-active {
+  border-color: color-mix(in srgb, var(--v2-pdx-c7) 55%, transparent);
+  background: color-mix(in srgb, var(--v2-pdx-c7) 14%, transparent);
+  color: #cfe6f7;
+}
+
+.v2-tsim-src-badge.is-spread-path {
+  border-color: color-mix(in srgb, var(--vic-positive) 55%, transparent);
+  background: color-mix(in srgb, var(--vic-positive) 16%, transparent);
+  color: var(--vic-positive);
+}
+
+.v2-tsim-src-badge.is-spread-clear {
+  border-color: color-mix(in srgb, var(--vic-positive) 38%, transparent);
+  background: color-mix(in srgb, var(--vic-positive) 8%, transparent);
+  color: #a8d8b2;
+}
+
+.v2-tsim-table td.is-penalty-val {
+  color: var(--vic-negative);
+}
+
+.v2-tsim-gap-note {
+  margin-left: 3px;
+  font-size: 12px;
+  color: var(--vic-text-muted);
+}
+
+.v2-tsim-formula-note {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--vic-text-muted);
+  opacity: 0.85;
+}
+
+.v2-tsim-shell small {
+  font-size: 12px;
+}
+
+@media (max-width: 1160px) {
+  .v2-tsim-era-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .v2-tsim-workbench {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .v2-tsim-era-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .v2-tsim-kpis,
+  .v2-tsim-seg,
+  .v2-tsim-compare-strip {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .v2-tsim-toolbar-actions {
+    margin-left: 0;
+  }
+}

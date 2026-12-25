@@ -1,0 +1,433 @@
+/* ==========================================================================
+   Vic3 Database 2.x — Unified Design Tokens & Frozen Entity Pill Language
+   Strictly aligned with DESIGN.md & docs/DESIGN_LANGUAGE.md
+   Zero !important, zero body[data-*] coupling.
+   ========================================================================== */
+
+:root {
+  /* Typography & Scale (foundation.css) */
+  --font-body: "Source Han Serif SC", "Noto Serif CJK SC", "思源宋体", "Songti SC", SimSun, serif;
+  --font-ui: var(--font-body);
+  --font-mono: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+}
+
+html[lang="zh-Hant"] {
+  --font-body: "Source Han Serif TC", "Noto Serif CJK TC", "Noto Serif TC", "PingFang TC", "PMingLiU", "Microsoft JhengHei", serif;
+  --font-ui: var(--font-body);
+}
+
+html[lang="ja"] {
+  --font-body: "Source Han Serif JP", "Noto Serif CJK JP", "Yu Mincho", "Hiragino Mincho ProN", serif;
+  --font-ui: var(--font-body);
+}
+
+html[lang="ko"] {
+  --font-body: "Source Han Serif K", "Noto Serif CJK KR", "Batang", "Malgun Gothic", serif;
+  --font-ui: var(--font-body);
+}
+
+html[lang="en"],
+html[lang="ru"],
+html[lang="de"],
+html[lang="fr"],
+html[lang="es"],
+html[lang="pl"],
+html[lang="pt-BR"],
+html[lang="tr"] {
+  --font-body: Georgia, "Noto Serif", "Times New Roman", "Source Han Serif SC", "Noto Serif CJK SC", serif;
+  --font-ui: var(--font-body);
+}
+
+:root {
+
+  --text-title: 25px;
+  --text-lg: 20px;
+  --text-base: 17px;
+  --text-sm: 15px;
+  --text-xs: 14px;
+
+  --line-body: 1.62;
+  --line-ui: 1.35;
+  --line-interpreter: 1.9;
+
+  /* Geometry & Rhythm */
+  --card-radius: 8px;
+  --control-radius: 6px;
+  --pill-radius: 5px;
+  --control-height: 36px;
+  --chip-height: 26px;
+  --card-gap: 10px;
+  --layout-gap: 12px;
+  --section-gap: 20px;
+
+  /* Frozen 11-Color Entity System (docs/DESIGN_LANGUAGE.md) */
+  /* 11-color Frozen Entity Pill Palette (docs/DESIGN_LANGUAGE.md)
+     Namespaced as --v2-pdx-c* so lazy-loaded 1.x pdx-interpreter.css (:root --pdx-c* RGB tuples)
+     can never clobber 2.x EntityPill color-mix() tokens. */
+  --v2-pdx-c1: #d9806a;  /* 主权国家 · 赤陶暖红 */
+  --v2-pdx-c2: #7fb08a;  /* 地理与自然 · 青松鼠尾草绿 */
+  --v2-pdx-c3: #d9985a;  /* 产业与贸易 · 红铜暖琥珀 */
+  --v2-pdx-c4: #cfb15e;  /* 制度与法令 · 古典黄铜金 */
+  --v2-pdx-c5: #8f95e0;  /* 内政派系 · 皇家靛蓝 */
+  --v2-pdx-c6: #62b4bd;  /* 外交与国际 · 深海青 */
+  --v2-pdx-c7: #7eb6dc;  /* 科技 · 青瓷天蓝 */
+  --v2-pdx-c8: #9aa65a;  /* 军事与动员 · 战地橄榄军绿 */
+  --v2-pdx-c9: #b58bbd;  /* 思潮与角色 · 烟熏梅紫 */
+  --v2-pdx-c10: #c79aa9; /* 人文与社会 · 暖藕荷丁香 */
+  --v2-pdx-c11: #b9ae96; /* 叙事、目标与系统 · 羊皮纸暖灰 */
+
+  /* Frozen W2 Weight Card Colors */
+  --pdx-weight-pos: #8fd196;
+  --pdx-weight-neg: #eb8c83;
+  --pdx-weight-neu: #eee8dd;
+
+  /* Neutral attribute/status tag tokens */
+  --tag-neutral-bg: rgba(185, 174, 150, 0.12);
+  --tag-neutral-border: rgba(185, 174, 150, 0.28);
+  --tag-neutral-text: #dcd6c8;
+
+  /* Stance polarity colors (frozen special rule on Law & Ideology boards) */
+  --stance-strongly-approve: #68b473;
+  --stance-approve: #8ec793;
+  --stance-neutral: #b9ae96;
+  --stance-disapprove: #d98e6a;
+  --stance-strongly-disapprove: #d66862;
+}
+
+/* ---------- Five-Site Semantic Color Themes ---------- */
+
+[data-site="vanilla"] {
+  --vic-title-bar: #243038;
+  --vic-sub-header: #202b32;
+  --vic-nav-bar: #252627;
+  --vic-bg-page: #1a1a19;
+  --vic-bg-card: #252524;
+  --vic-bg-pill: #1e1e1d;
+  --vic-bg-hover: #30302e;
+  --vic-bg-disabled: #212120;
+  --vic-border-accent: #8c744a;
+  --vic-border-subtle: #3d3c3a;
+  --vic-text-primary: #f0eadc;
+  --vic-text-muted: #a6a29a;
+  --vic-text-disabled: #726f69;
+  --vic-num-base: #f7f2e7;
+  --vic-num-accent: #d9b56a;
+  --vic-accent: #c49f56;
+  --vic-accent-text: #19150f;
+  --vic-secondary: #96aab5;
+  --vic-positive: #78b37c;
+  --vic-negative: #d6746a;
+}
+
+[data-site="vc"] {
+  --vic-title-bar: #451e25;
+  --vic-sub-header: #381a20;
+  --vic-nav-bar: #262424;
+  --vic-bg-page: #1a1919;
+  --vic-bg-card: #252424;
+  --vic-bg-pill: #1e1d1d;
+  --vic-bg-hover: #302e2e;
+  --vic-bg-disabled: #212020;
+  --vic-border-accent: #8f754c;
+  --vic-border-subtle: #3c3939;
+  --vic-text-primary: #f0eadc;
+  --vic-text-muted: #a6a09d;
+  --vic-text-disabled: #756f6d;
+  --vic-num-base: #f7f2e6;
+  --vic-num-accent: #d9b56a;
+  --vic-accent: #c8a258;
+  --vic-accent-text: #1a150f;
+  --vic-secondary: #c4727a;
+  --vic-positive: #78b37c;
+  --vic-negative: #d6746a;
+}
+
+[data-site="erwr"] {
+  --vic-title-bar: #1f3026;
+  --vic-sub-header: #1b2921;
+  --vic-nav-bar: #232624;
+  --vic-bg-page: #181a19;
+  --vic-bg-card: #232725;
+  --vic-bg-pill: #1c1f1d;
+  --vic-bg-hover: #2d3330;
+  --vic-bg-disabled: #1f2220;
+  --vic-border-accent: #6c856d;
+  --vic-border-subtle: #383f3b;
+  --vic-text-primary: #eeede6;
+  --vic-text-muted: #9fa8a1;
+  --vic-text-disabled: #6f7772;
+  --vic-num-base: #f5f3ea;
+  --vic-num-accent: #dbb363;
+  --vic-accent: #6f9c74;
+  --vic-accent-text: #121a13;
+  --vic-secondary: #dbb363;
+  --vic-positive: #7fb883;
+  --vic-negative: #d4746a;
+}
+
+[data-site="ra"] {
+  --vic-title-bar: #342618;
+  --vic-sub-header: #291e14;
+  --vic-nav-bar: #23201d;
+  --vic-bg-page: #161514;
+  --vic-bg-card: #22201e;
+  --vic-bg-pill: #1b1918;
+  --vic-bg-hover: #2d2925;
+  --vic-bg-disabled: #1f1d1b;
+  --vic-border-accent: #9a7740;
+  --vic-border-subtle: #3a3530;
+  --vic-text-primary: #f1ebdd;
+  --vic-text-muted: #a89f92;
+  --vic-text-disabled: #736c62;
+  --vic-num-base: #f7f1e3;
+  --vic-num-accent: #ebb954;
+  --vic-accent: #d6a23e;
+  --vic-accent-text: #18130b;
+  --vic-secondary: #d9743c;
+  --vic-positive: #78b37c;
+  --vic-negative: #d6746a;
+}
+
+[data-site="trrr"] {
+  --vic-title-bar: #262138;
+  --vic-sub-header: #1f1b2e;
+  --vic-nav-bar: #252230;
+  --vic-bg-page: #18161f;
+  --vic-bg-card: #221f2c;
+  --vic-bg-pill: #1c1925;
+  --vic-bg-hover: #2d293a;
+  --vic-bg-disabled: #1e1c26;
+  --vic-border-accent: #6a608f;
+  --vic-border-subtle: #3a354b;
+  --vic-text-primary: #f2f0f5;
+  --vic-text-muted: #a69fba;
+  --vic-text-disabled: #726c85;
+  --vic-num-base: #faf9fc;
+  --vic-num-accent: #d4b068;
+  --vic-accent: #c59e52;
+  --vic-accent-text: #1b1629;
+  --vic-secondary: #9c8fd1;
+  --vic-positive: #7fb883;
+  --vic-negative: #d6746a;
+}
+
+/* Legacy variable aliases for seamless PDX interpreter reuse */
+[data-site] {
+  color-scheme: dark;
+  --bg: var(--vic-bg-page);
+  --surface: var(--vic-bg-card);
+  --surface-raised: var(--vic-bg-hover);
+  --panel: var(--vic-sub-header);
+  --line: var(--vic-border-subtle);
+  --ink: var(--vic-text-primary);
+  --muted: var(--vic-text-muted);
+  --accent: var(--vic-accent);
+  --accent-2: var(--vic-secondary);
+  --good: var(--vic-positive);
+  --warn: var(--vic-num-accent);
+  --positive: var(--vic-positive);
+  --negative: var(--vic-negative);
+  --gold: var(--vic-accent);
+  --chip-bg: var(--vic-bg-pill);
+}
+
+/* ---------- Base Reset ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  scrollbar-color: var(--vic-border-accent) var(--vic-bg-pill);
+  scrollbar-width: thin;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--vic-bg-page);
+  color: var(--vic-text-primary);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: var(--line-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-weight: 700;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--vic-accent) 78%, transparent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Frozen Entity Pills (.pdx-pill) ---------- */
+
+.pdx-pill {
+  --pill-color: var(--v2-pdx-c11);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: var(--pill-radius);
+  border: 1px solid color-mix(in srgb, var(--pill-color) 37%, transparent);
+  background: color-mix(in srgb, var(--pill-color) 16%, transparent);
+  color: color-mix(in srgb, var(--pill-color) 45%, #eee8dd);
+  font-size: 14.5px;
+  line-height: 1;
+  vertical-align: middle;
+  position: relative;
+  top: -1.5px;
+  text-decoration: none;
+  white-space: nowrap;
+  max-width: 100%;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+/* Higher specificity than lazy-loaded legacy pdx-interpreter.css (.pdx-pill / a.pdx-pill:hover) */
+.pdx-pill[data-color-group] {
+  border: 1px solid color-mix(in srgb, var(--pill-color) 37%, transparent);
+  background: color-mix(in srgb, var(--pill-color) 16%, transparent);
+  color: color-mix(in srgb, var(--pill-color) 45%, #eee8dd);
+}
+
+.pdx-pill > span {
+  display: inline-block;
+  line-height: 1.38;
+  padding: 1px 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pdx-pill-link {
+  cursor: pointer;
+}
+
+a.pdx-pill[data-color-group].pdx-pill-link:hover,
+a.pdx-pill[data-color-group].pdx-pill-link:focus-visible,
+.pdx-pill-link:hover,
+.pdx-pill-link:focus-visible {
+  background: color-mix(in srgb, var(--pill-color) 28%, transparent);
+  border-color: color-mix(in srgb, var(--pill-color) 70%, transparent);
+  color: #fff8e6;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+
+.pdx-pill img,
+.pdx-ico-img {
+  height: 19px;
+  width: auto;
+  max-width: 76px;
+  object-fit: contain;
+  flex-shrink: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* Country flag pills: lock to 30x18 (exact 1/8 integer divisor of 240x144 5:3 source) for crisp rendering */
+.pdx-pill[data-color-group="1"] img {
+  width: 30px;
+  height: 18px;
+  object-fit: cover;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+}
+
+.pdx-pill[data-color-group="1"] { --pill-color: var(--v2-pdx-c1); }
+.pdx-pill[data-color-group="2"] { --pill-color: var(--v2-pdx-c2); }
+.pdx-pill[data-color-group="3"] { --pill-color: var(--v2-pdx-c3); }
+.pdx-pill[data-color-group="4"] { --pill-color: var(--v2-pdx-c4); }
+.pdx-pill[data-color-group="5"] { --pill-color: var(--v2-pdx-c5); }
+.pdx-pill[data-color-group="6"] { --pill-color: var(--v2-pdx-c6); }
+.pdx-pill[data-color-group="7"] { --pill-color: var(--v2-pdx-c7); }
+.pdx-pill[data-color-group="8"] { --pill-color: var(--v2-pdx-c8); }
+.pdx-pill[data-color-group="9"] { --pill-color: var(--v2-pdx-c9); }
+.pdx-pill[data-color-group="10"] { --pill-color: var(--v2-pdx-c10); }
+.pdx-pill[data-color-group="11"] { --pill-color: var(--v2-pdx-c11); }
+
+/* Neutral status / attribute badge */
+.v2-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: var(--pill-radius);
+  border: 1px solid var(--tag-neutral-border);
+  background: var(--tag-neutral-bg);
+  color: var(--tag-neutral-text);
+  font-size: var(--text-xs);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.v2-tag.is-positive {
+  border-color: color-mix(in srgb, var(--vic-positive) 45%, transparent);
+  background: color-mix(in srgb, var(--vic-positive) 16%, transparent);
+  color: color-mix(in srgb, var(--vic-positive) 55%, #f0eadc);
+}
+
+.v2-tag.is-negative {
+  border-color: color-mix(in srgb, var(--vic-negative) 45%, transparent);
+  background: color-mix(in srgb, var(--vic-negative) 16%, transparent);
+  color: color-mix(in srgb, var(--vic-negative) 55%, #f0eadc);
+}
+
+.v2-tag.is-accent {
+  border-color: color-mix(in srgb, var(--vic-accent) 50%, transparent);
+  background: color-mix(in srgb, var(--vic-accent) 18%, transparent);
+  color: var(--vic-num-accent);
+}
+
+/* Lucide icon via CSS mask so icons always inherit currentColor */
+.v2-lucide {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  background-color: currentColor;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+}

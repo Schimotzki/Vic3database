@@ -1,0 +1,4 @@
+{
+  "_comment": "Optional exact-key Traditional Chinese overrides (highest priority over OpenCC + Vic3 rules).",
+  "overrides": {}
+}

@@ -1,0 +1,39 @@
+[Unit]
+Description=Victoria 3 Database Lightweight Telemetry & Ops Stats Server (Python 3.11 + SQLite WAL)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=vicdata
+Group=vicdata
+WorkingDirectory=/var/www/vicdata
+StateDirectory=vicdata-telemetry
+StateDirectoryMode=0750
+ExecStart=/usr/bin/python3 -B /var/www/vicdata/server/telemetry-server.py --host 127.0.0.1 --port 4190 --db /var/lib/vicdata-telemetry/telemetry.db --retention-days 90
+Restart=always
+RestartSec=3
+TimeoutStopSec=15
+KillSignal=SIGTERM
+
+# 内存硬约束（纯 Python 3.11 标准库 + SQLite WAL，常驻内存通常 16~28 MB）
+MemoryMax=64M
+MemoryHigh=48M
+StandardOutput=journal
+StandardError=journal
+
+# 最小权限与文件系统隔离（对齐 vicdata-meta.service 加固风格）
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+ReadOnlyPaths=/var/www/vicdata
+ReadWritePaths=/var/lib/vicdata-telemetry
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,125 @@
+.map-tool-mobile-nav { display: none; }
+
+.state-statistics-calculator [data-state-statistics-start].is-dirty {
+  border-color: var(--vic-border-accent, #c8a45b);
+  background: var(--vic-accent, #c8a45b);
+  color: var(--vic-accent-text, #211c12);
+  font-weight: 700;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--vic-accent, #c8a45b) 25%, transparent);
+}
+.state-statistics-calculator [data-state-statistics-start].is-dirty:hover {
+  background: var(--vic-num-accent, #dbb96f);
+}
+.state-statistics-calculator [data-state-statistics-start]:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+.state-statistics-description, .state-statistics-guide { margin: .5rem 0; }
+body[data-view="region"][data-state-statistics="true"] #resourceMapLegend {
+  line-height: 1.35;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .state-statistics-calculator [data-state-statistics-start].is-dirty {
+    animation: state-statistics-dirty-glow 1.8s ease-in-out infinite;
+  }
+}
+@keyframes state-statistics-dirty-glow {
+  50% { box-shadow: 0 0 0 4px rgba(200, 164, 91, .4); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .state-statistics-calculator [data-state-statistics-start] {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* An inactive calculator must stay hidden even when its layout changes. */
+#stateStatisticsPanel[hidden],
+#cultureIncorporationPanel[hidden] { display: none !important; }
+
+@media (max-width: 991px), (max-aspect-ratio: 3 / 2) {
+  body[data-view="region"][data-state-statistics="true"] .layout,
+  body[data-view="culture"][data-culture-incorporation="true"] .layout {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    min-height: calc(100vh - var(--chrome-height));
+    overflow: visible;
+    padding-top: 0;
+  }
+
+  body[data-view="region"][data-state-statistics="true"] .map-tool-mobile-nav,
+  body[data-view="culture"][data-culture-incorporation="true"] .map-tool-mobile-nav {
+    display: flex;
+    order: 0;
+    gap: 4px;
+    margin: 10px 10px 0;
+    padding: 4px;
+    border: 1px solid var(--vic-border-subtle, var(--line));
+    border-radius: 8px;
+    background: var(--vic-bg-pill, #1e1e1d);
+  }
+  .map-tool-mobile-nav button {
+    flex: 1;
+    min-height: 44px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--vic-text-muted, var(--ink));
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+  }
+  .map-tool-mobile-nav button[aria-pressed="true"] {
+    border-color: color-mix(in srgb, var(--vic-border-accent, var(--accent)) 65%, transparent);
+    background: color-mix(in srgb, var(--vic-accent, var(--accent)) 22%, var(--vic-bg-card, var(--surface)));
+    color: var(--vic-num-accent, var(--ink));
+  }
+
+  body[data-view="region"][data-state-statistics="true"] .filters,
+  body[data-view="culture"][data-culture-incorporation="true"] .filters {
+    display: block;
+    position: relative;
+    inset: auto;
+    order: 2;
+    width: auto;
+    height: auto;
+    max-height: none;
+    margin: 10px;
+    transform: none !important;
+  }
+  body[data-view="culture"][data-culture-incorporation="true"] .mobile-culture-toolbar,
+  body[data-view="culture"][data-culture-incorporation="true"] .mobile-culture-filter-panel,
+  body[data-view="culture"][data-culture-incorporation="true"] .filters > :not(#cultureIncorporationPanel),
+  body[data-view="region"][data-state-statistics="true"] .filters > :not(#stateStatisticsPanel) { display: none !important; }
+
+  body[data-view="region"][data-state-statistics="true"] .map-panel,
+  body[data-view="culture"][data-culture-incorporation="true"] .map-panel {
+    display: block;
+    position: relative;
+    inset: auto;
+    order: 1;
+    width: auto;
+    height: min(65vh, 520px);
+    min-height: 300px;
+    margin: 10px;
+  }
+  body[data-view="region"][data-state-statistics="true"]:not([data-map-tool-mobile-view="map"]) .map-panel,
+  body[data-view="culture"][data-culture-incorporation="true"]:not([data-map-tool-mobile-view="map"]) .map-panel,
+  body[data-view="region"][data-state-statistics="true"][data-map-tool-mobile-view="map"] .filters,
+  body[data-view="culture"][data-culture-incorporation="true"][data-map-tool-mobile-view="map"] .filters { display: none !important; }
+  body[data-view="region"][data-state-statistics="true"][data-map-tool-mobile-view="result"] .state-statistics-calculator > :not([data-state-statistics-result]):not([data-state-statistics-regions-ranking]):not([data-state-statistics-country-breakdown]),
+  body[data-view="region"][data-state-statistics="true"][data-map-tool-mobile-view="config"] :is([data-state-statistics-result], [data-state-statistics-regions-ranking], [data-state-statistics-country-breakdown]) { display: none; }
+
+  body[data-view="region"][data-state-statistics="true"] .state-statistics-selected-tag,
+  body[data-view="culture"][data-culture-incorporation="true"] .culture-incorporation-selected-tag {
+    height: auto;
+    min-height: 44px;
+    padding: 6px 10px;
+  }
+  body[data-view="region"][data-state-statistics="true"] .mt-kpi-grid,
+  body[data-view="culture"][data-culture-incorporation="true"] .mt-kpi-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

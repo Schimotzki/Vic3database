@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VC 水晶宫浅色主题 · 临时预览</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; font-family: "Microsoft YaHei", "Segoe UI", sans-serif; background: #e6e9e7; }
+    .preview-bar { display: flex; align-items: center; gap: 14px; min-height: 54px; padding: 8px 16px; color: #233137; background: #f3f0e8; border-bottom: 1px solid #b8c8ca; }
+    .preview-bar strong { font-size: 14px; white-space: nowrap; }
+    .preview-bar nav { display: flex; gap: 5px; flex-wrap: wrap; }
+    .preview-bar button { min-height: 34px; padding: 5px 12px; border: 1px solid #a8bdc1; border-radius: 5px; background: #fffdf8; color: #233137; font: inherit; font-size: 13px; }
+    .preview-bar button[aria-current="page"] { border-color: #705531; background: #d9e7e9; color: #705531; font-weight: 700; }
+    .preview-bar small { margin-left: auto; color: #62757b; white-space: nowrap; }
+    iframe { display: block; width: 100%; height: calc(100% - 54px); border: 0; background: #f3f0e8; }
+    @media (max-width: 700px) { .preview-bar { align-items: flex-start; flex-wrap: wrap; } .preview-bar small { display: none; } iframe { height: calc(100% - 90px); } }
+  </style>
+</head>
+<body>
+  <header class="preview-bar">
+    <strong>VC 水晶宫主题预览</strong>
+    <nav aria-label="预览页面">
+      <button type="button" data-route="home">首页</button>
+      <button type="button" data-route="company">公司</button>
+      <button type="button" data-route="country">国家与地图</button>
+      <button type="button" data-route="technology">科技</button>
+    </nav>
+    <small>临时配色 · 原站数据与交互</small>
+  </header>
+  <iframe id="vc-preview" title="Victorian Century 实际页面预览"></iframe>
+  <script>
+    const frame = document.getElementById("vc-preview");
+    const routes = new Set(["home", "company", "country", "technology"]);
+    const currentRoute = () => routes.has(location.hash.slice(1)) ? location.hash.slice(1) : "home";
+    function showRoute() {
+      const route = currentRoute();
+      document.querySelectorAll("[data-route]").forEach(button => button.setAttribute("aria-current", button.dataset.route === route ? "page" : "false"));
+      frame.src = `/vc/?lang=zh-Hans#/${route}`;
+    }
+    frame.addEventListener("load", () => {
+      const doc = frame.contentDocument;
+      if (!doc) return;
+      const stylesheet = doc.createElement("link");
+      stylesheet.rel = "stylesheet";
+      stylesheet.href = "/preview-vc-crystal/theme.css";
+      doc.head.appendChild(stylesheet);
+    });
+    document.querySelectorAll("[data-route]").forEach(button => button.addEventListener("click", () => { location.hash = button.dataset.route; }));
+    addEventListener("hashchange", showRoute);
+    showRoute();
+  </script>
+</body>
+</html>

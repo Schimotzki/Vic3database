@@ -1,0 +1,31 @@
+{
+  "schema_version": 2,
+  "window_title_pattern": "Victoria 3",
+  "expected_client_size": [1920, 1080],
+  "studio_window_rect": [570, 18, 780, 1044],
+  "portrait_crop_rect": [590, 30, 740, 925],
+  "pixel_bar": {
+    "origin_client": [766, 988],
+    "cell_size": 24,
+    "cell_gap": 4,
+    "sample_box_size": 10,
+    "bit_count": 12,
+    "has_sync_anchors": true,
+    "white_luma_min": 190.0,
+    "black_luma_max": 65.0
+  },
+  "buttons": {
+    "next_click_client": [840, 1035],
+    "reset_click_client": [1020, 1035],
+    "close_click_client": [1140, 1035]
+  },
+  "timing": {
+    "min_settle_ms": 350,
+    "sample_interval_ms": 150,
+    "stable_mae_threshold": 2.5,
+    "stable_timeout_ms": 4500,
+    "advance_poll_ms": 80,
+    "advance_timeout_ms": 4000,
+    "max_retries": 1
+  }
+}

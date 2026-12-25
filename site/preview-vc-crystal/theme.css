@@ -1,0 +1,185 @@
+/* Temporary preview only. Loaded into the existing VC pages by preview-vc-crystal/index.html. */
+:root {
+  --vc-bg: #f3f0e8;
+  --vc-surface: #fffdf8;
+  --vc-surface-raised: #edf3f2;
+  --vc-line: #a9bdc0;
+  --vc-ink: #233137;
+  --vc-muted: #536a70;
+  --vc-wine: #d9e7e9;
+  --vc-wine-deep: #bfd4d8;
+  --vc-plum: #a9c5ca;
+  --vc-evergreen: #dce9e8;
+  --vc-evergreen-deep: #d3e2e3;
+  --vc-evergreen-light: #6e8c96;
+  --vc-gold: #705531;
+  --vc-gold-pale: #8c6b38;
+  --vc-bg-rgb: 243, 240, 232;
+  --vc-surface-rgb: 255, 253, 248;
+  --vc-evergreen-rgb: 220, 233, 232;
+  --vc-gold-rgb: 112, 85, 49;
+  --bg: var(--vc-bg);
+  --surface: var(--vc-surface);
+  --surface-raised: var(--vc-surface-raised);
+  --panel: var(--vc-evergreen-deep);
+  --line: var(--vc-line);
+  --ink: var(--vc-ink);
+  --ink-muted: var(--vc-muted);
+  --muted: var(--vc-muted);
+  --accent: var(--vc-gold);
+  --gold: var(--vc-gold);
+  --accent-2: var(--vc-plum);
+  --accent-blue: var(--vc-evergreen);
+  --good: #286657;
+  --warn: #8c5d21;
+  --blue: #315d69;
+  --chip-bg: rgba(112, 85, 49, .09);
+  --panel-glass: rgba(255, 253, 248, .97);
+  --panel-glass-strong: rgba(255, 253, 248, .99);
+  --shadow: 0 3px 16px rgba(44, 72, 78, .11);
+}
+body, body[data-view="home"] .layout, body[data-view="interest-group"] .layout {
+  color: var(--ink);
+  background: linear-gradient(145deg, #f3f0e8, #eaf0ef 70%, #f3f0e8);
+}
+.topbar { border-bottom-color: #a9bdc0; background: linear-gradient(180deg, #e7f0ef, #d9e7e9); color: var(--ink); }
+.topbar-nav-summary, .topbar-icon-button, .topbar-link, .topbar-icon-select { color: var(--ink); }
+.topbar-nav-group.is-current > .topbar-nav-summary, .topbar-nav-summary:hover, .topbar-nav-group[open] > .topbar-nav-summary,
+.topbar-nav-item:hover, .topbar-nav-item[aria-current="true"] { background: #bfd6d9; color: #233137; border-color: #8babad; }
+.filters, .results, .detail, .map-toolbar, .map-tooltip { border-color: #a9bdc0; background: var(--panel-glass); box-shadow: var(--shadow); }
+.panel-head, .list-section-title { color: var(--ink); background: linear-gradient(180deg, #e5eeee, #d9e7e9); border-color: #a9bdc0; }
+button, select, input { color: var(--ink); background: #fffdf8; border-color: #a9bdc0; }
+button:hover, select:hover { border-color: #6e8c96; }
+.country-row, .culture-row, .region-row, .company-row, .rule-item, .interest-group-trait-card { color: var(--ink); background: #fffdf8; border-color: #c5d3d3; box-shadow: 0 1px 3px rgba(35, 49, 55, .08); }
+.country-row:hover, .culture-row:hover, .region-row:hover, .company-row:hover { background: #edf4f3; border-color: #6e8c96; }
+.country-row[aria-current="true"], .culture-row[aria-current="true"], .region-row[aria-current="true"], .company-row[aria-current="true"] { background: #e1eeed; border-color: #8c6b38; box-shadow: inset 3px 0 #8c6b38; }
+.pill, .tag-pill, .filter-token { color: #233137; background: #eef3f2; border-color: #b9caca; }
+.results .pill, .detail .pill, .map-tooltip .pill { color: #34535a; background: #e8f0ef; border-color: #a9c0c2; box-shadow: none; }
+.results .pill.good, .detail .pill.good, .results .pill.tag-effect { color: #286657; background: #e5f0eb; border-color: #9fc2b1; }
+.results .pill.warn, .detail .pill.warn, .results .pill.tag-vc, .detail .pill.tag-vc { color: #705531; background: #f1e9d9; border-color: #ccb888; }
+.results .pill.special, .detail .pill.special { color: #6a4174; background: #eee6f0; border-color: #bea9c3; }
+.results .pill.tag-muted, .detail .pill.tag-muted { color: #536a70; background: #e9eeee; border-color: #bac9ca; }
+.results .pill.tag-type, .results .pill.tag-sea, .results .pill.tag-technology { color: #315d69; background: #e2eff0; border-color: #a9c7cb; }
+.results .pill.tag-region, .results .pill.tag-journal { color: #705531; background: #f1e9d9; border-color: #ccb888; }
+.results .pill.tag-ig-added, .detail .pill.tag-ig-added { color: #286657; background: #e5f0eb; border-color: #9fc2b1; }
+.results .pill.tag-ig-removed, .detail .pill.tag-ig-removed { color: #87413c; background: #f3e8e5; border-color: #d3ada9; }
+.results .pill.tag-ig-changed, .detail .pill.tag-ig-changed { color: #705531; background: #f1e9d9; border-color: #ccb888; }
+.pill.tag-technology { color: #315d69; background: #deecee; border-color: #a5c5c9; }
+.home-welcome { color: var(--ink); border-color: #a9bdc0; background: linear-gradient(115deg, #fffdf8, #e8f0ef); box-shadow: var(--shadow); }
+.home-welcome h1, .home-welcome h2, .home-welcome p { color: var(--ink); }
+.home-tools, .home-category-card { color: var(--ink); background: #fffdf8; border-color: #c5d3d3; box-shadow: var(--shadow); }
+.home-tools-heading, .home-category-heading { color: var(--ink); background: linear-gradient(180deg, #e5eeee, #d9e7e9); border-color: #a9bdc0; }
+.home-tool-card, .home-entry, .home-board-card, .home-news-card, .home-section, .home-section-card { color: var(--ink); background: #fffdf8; border-color: #c5d3d3; }
+.home-tool-icon, .home-tool-arrow, .topbar-icon-button .lucide-icon { color: #705531; }
+.home-tool-card:hover, .home-board-card:hover { background: #edf4f3; }
+body[data-view="building"] .results, body[data-view="goods"] .results { background: var(--surface); }
+.economy-toolbar { background: linear-gradient(180deg, var(--surface) 76%, rgba(255,253,248,0)); }
+.economy-search input { background: #fffdf8; border-color: #a9bdc0; }
+.economy-search button, .economy-resource-map { color: #233137; background: #d9e7e9; border-color: #9ab4b8; }
+.technology-home-heading { color: var(--ink); background: #e3eeee; border-color: #9ab4b8; border-left-color: #a78343; }
+.technology-home-card { color: var(--ink); background: #fffdf8; border-color: #b9caca; border-left-color: #a78343; box-shadow: var(--shadow); }
+.technology-home-card::after { border-color: rgba(167, 131, 67, .35); }
+.technology-home-card h3, .technology-home-card p { color: var(--ink); }
+.technology-list-card, .technology-detail-overview, .technology-related-item, .technology-research-result { color: var(--ink); background: #fffdf8; border-color: #c5d3d3; }
+.technology-graph-viewport { background: #eaf1ef; border-color: #a9bdc0; }
+.technology-node { color: var(--ink); background: #fffdf8; border-color: #9ab4b8; }
+.technology-controls select, .technology-controls input, .technology-controls button, .technology-detail button { color: var(--ink); background: #fffdf8; border-color: #a9bdc0; }
+.technology-detail-header { background: rgba(255,253,248,.97); }
+.technology-detail-overview-card { background: #edf4f3; border-color: #c5d3d3; }
+.technology-effect-chip, .technology-vc-effect, .technology-effect-row.technology-vc-effect strong { color: #705531 !important; }
+.technology-effect-flow { background: #eef3f2; }
+.topbar-icon-button, .topbar-icon-button .lucide-icon, .home-tool-icon, .home-tool-arrow, .back-to-top-button { color: #705531; }
+.topbar-icon-button, .back-to-top-button { background: #fffdf8; border-color: #a9bdc0; }
+.topbar-icon-button:hover, .back-to-top-button:hover { background: #edf4f3; border-color: #8babad; }
+.home-tools .home-tool-card { color: #233137; }
+/* Dense country detail: the shared dark theme has fixed dark card fills. */
+.country-detail-overview, .country-detail-tabs, .country-flag-variant-card,
+.country-overview-card, .country-resource-overview > div, .country-starting-technology-era,
+.country-interest-group-potential-item, .rule-item, .detail .field-grid,
+.detail .mini-grid, .detail .script-details pre {
+  color: #233137;
+  background: #fffdf8;
+  border-color: #bacbcc;
+}
+.country-detail-overview, .country-detail-tabs { background: #edf4f3; }
+.country-overview-card, .country-resource-overview > div { background: #fffdf8; }
+.country-flag-variant-card { box-shadow: 0 1px 3px rgba(35,49,55,.08); }
+.country-flag-variant-card strong, .country-flag-variant-card dd,
+.country-flag-variant-card .minor, .country-overview-value,
+.country-resource-overview strong, .rule-item strong { color: #233137; }
+.country-flag-variant-card dt, .country-overview-label,
+.country-resource-overview span { color: #536a70; }
+.country-detail-tabs button { color: #445f65; }
+.country-detail-tabs button[aria-selected="true"], .country-detail-tabs button:hover { color: #233137; background: #d9e7e9; border-color: #8babad; }
+.country-interest-group-status-badge.is-vc { color: #315d69; border-color: #9ab4b8; }
+.country-starting-technology-researched { color: #286657; background: #e5f0eb; }
+.country-detail-data-status.is-unavailable { color: #87413c; }
+/* Preview the company list at desktop width instead of its inherited 1120px cap. */
+body[data-view="company"]:not(.detail-page):not([data-company-solver="true"]):not([data-company-composer="true"]) .results {
+  width: auto;
+  right: 12px;
+}
+body[data-view="company"]:not(.detail-page):not([data-company-solver="true"]):not([data-company-composer="true"]) .company-list {
+  max-width: none;
+}
+/* Shared shell rules target every tag by semantic class and otherwise win over
+   the light preview. Preserve their meanings with dark text on pale fills. */
+.detail .pill,
+.country-detail-overview .pill,
+.country-flag-variant-card .pill {
+  color: #34535a;
+  background: #e8f0ef;
+  border-color: #a9c0c2;
+}
+.detail .pill.tag-type,
+.detail .pill.tag-dlc,
+.detail .pill.tag-technology,
+.detail .pill.tag-ideology,
+.country-detail-overview .pill.tag-type,
+.country-detail-overview .pill.tag-dlc,
+.country-detail-overview .pill.tag-technology,
+.country-detail-overview .pill.tag-ideology { color: #315d69; background: #e2eff0; border-color: #a9c7cb; }
+.detail .pill.tag-tier,
+.detail .pill.tag-company-ownership,
+.detail .pill.tag-good,
+.detail .pill.tag-vc,
+.detail .pill.warn,
+.country-detail-overview .pill.tag-tier,
+.country-detail-overview .pill.tag-company-ownership,
+.country-detail-overview .pill.tag-good,
+.country-detail-overview .pill.tag-vc,
+.country-detail-overview .pill.warn { color: #705531; background: #f1e9d9; border-color: #ccb888; }
+.detail .pill.tag-region,
+.detail .pill.tag-arable,
+.detail .pill.tag-industry,
+.detail .pill.tag-effect,
+.detail .pill.good,
+.country-detail-overview .pill.tag-region,
+.country-detail-overview .pill.tag-arable,
+.country-detail-overview .pill.tag-industry,
+.country-detail-overview .pill.tag-effect,
+.country-detail-overview .pill.good { color: #286657; background: #e5f0eb; border-color: #9fc2b1; }
+.detail .pill.tag-special,
+.detail .pill.tag-dual,
+.detail .pill.special,
+.country-detail-overview .pill.tag-special,
+.country-detail-overview .pill.tag-dual,
+.country-detail-overview .pill.special { color: #6a4174; background: #eee6f0; border-color: #bea9c3; }
+.detail .pill.tag-heritage,
+.detail .pill.tag-language,
+.detail .pill.tag-sea,
+.detail .law-pill,
+.country-detail-overview .pill.tag-heritage,
+.country-detail-overview .pill.tag-language,
+.country-detail-overview .pill.tag-sea { color: #315d69; background: #e2eff0; border-color: #a9c7cb; }
+.detail .pill.tag-muted,
+.detail .pill.tag-more,
+.detail .pill.tag-release,
+.country-detail-overview .pill.tag-muted,
+.country-detail-overview .pill.tag-more,
+.country-detail-overview .pill.tag-release { color: #536a70; background: #e9eeee; border-color: #bac9ca; }
+.detail .pill:not([class*="tag-"]):not(.good):not(.warn):not(.special) { color: #34535a; background: #e8f0ef; border-color: #a9c0c2; }
+.row-detail-button, .detail-back-button { color: #705531; background: #f4ecdc; border-color: #c8b68f; }
+.row-detail-button:hover, .row-detail-button:focus-visible, .detail-back-button:hover { color: #233137; background: #e1eeed; border-color: #8babad; }
+.lucide-icon, .home-tool-icon, .home-tool-arrow, .technology-control-icon { filter: brightness(0) saturate(100%) invert(25%) sepia(16%) saturate(950%) hue-rotate(150deg); }
+/* Map data colors remain untouched; only surrounding controls are themed. */
