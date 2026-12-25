@@ -77,7 +77,7 @@ vic3database/
 ├── deploy/               # Nginx 2.x 配置与 systemd 服务单元模板
 ├── site/                 # 站点入口、静态基础资源与公告数据（大型生成数据分片由 .gitignore 管理）
 ├── brand/                # 五站品牌图标与视觉源文件
-└── docs/                 # 架构设计、设计规范（DESIGN.md / DESIGN_LANGUAGE.md）与发布指南
+└── docs/                 # 架构设计与设计规范（DESIGN.md / DESIGN_LANGUAGE.md）
 ```
 
 ---
