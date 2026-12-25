@@ -1,9 +1,6 @@
-name: Deploy Vicdata site
+name: Deploy Vicdata site (Legacy Manual Only)
 
 on:
-  push:
-    branches:
-      - main
   workflow_dispatch:
 
 permissions:
